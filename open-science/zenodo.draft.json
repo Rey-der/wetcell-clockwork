@@ -1,0 +1,15 @@
+{
+  "_note": "DRAFT. Zenodo reads a file named .zenodo.json at the repository root; this file has another name on purpose, so nothing is deposited by accident. Before use: enter the creator's name (the ORCID iD is the one the owner supplied), remove this note, rename and move the file, and only with the owner's release. If a .zenodo.json exists, Zenodo ignores CITATION.cff for the record.",
+  "title": "wetCell Clockwork",
+  "upload_type": "software",
+  "description": "A deterministic adaptive layout engine for the web and a research project around it (working title: Kepler's Clockwork): engine in progress, research cockpit, measuring chain, protocols, raw data and bounded findings. Early research prototype; no hypothesis is confirmed.",
+  "creators": [
+    {"name": "TO BE NAMED BY THE OWNER", "orcid": "0009-0003-8075-6720"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["responsive layout", "deterministic layout engine", "design systems", "multimodal models", "research software"],
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "https://github.com/Rey-der/wetcell-clockwork", "resource_type": "software"}
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.3/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "about": {
+        "@id": "./"
+      },
+      "description": "Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate."
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "wetCell Clockwork",
+      "alternateName": "Kepler's Clockwork",
+      "description": "From human aesthetic intent to deterministic mathematical systems. A layout computed from available width and height, measured content need, semantic relations and design rules, derived from an explicit design profile that a multimodal model proposes at development time and people calibrate. Mandatory content, grouping, operability and technical quality must survive. No model runs at runtime.",
+      "datePublished": "2026-12-06",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT"
+      },
+      "version": "0.1.0",
+      "url": "https://github.com/Rey-der/wetcell-clockwork",
+      "author": [
+        {
+          "@id": "https://orcid.org/0009-0003-8075-6720"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "src/"
+        },
+        {
+          "@id": "cockpit/"
+        },
+        {
+          "@id": "experiments/"
+        },
+        {
+          "@id": "data/"
+        },
+        {
+          "@id": "research/"
+        },
+        {
+          "@id": "experiments/data/R-0001/raw.json"
+        },
+        {
+          "@id": "experiments/data/R-0002/raw.json"
+        },
+        {
+          "@id": "experiments/data/R-0003/raw.json"
+        },
+        {
+          "@id": "experiments/data/R-0004/raw.json"
+        },
+        {
+          "@id": "experiments/data/R-0005/raw.json"
+        },
+        {
+          "@id": "experiments/data/R-0006/raw.json"
+        },
+        {
+          "@id": "experiments/data/R-0007/raw.json"
+        }
+      ]
+    },
+    {
+      "@id": "https://spdx.org/licenses/MIT",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "identifier": "MIT"
+    },
+    {
+      "@id": "https://orcid.org/0009-0003-8075-6720",
+      "@type": "Person",
+      "alternateName": "Rey-der",
+      "description": "Listed by GitHub handle; no name has been stated for the repository."
+    },
+    {
+      "@id": "src/",
+      "@type": "Dataset",
+      "name": "Layout engine",
+      "description": "Source of the deterministic layout engine (in progress)."
+    },
+    {
+      "@id": "cockpit/",
+      "@type": "Dataset",
+      "name": "Research cockpit",
+      "description": "Read-only interface and status logic over the project data."
+    },
+    {
+      "@id": "experiments/",
+      "@type": "Dataset",
+      "name": "Measuring chain",
+      "description": "Geometry sets, measuring methods, evaluation, runner and the raw data of every run under experiments/data/."
+    },
+    {
+      "@id": "data/",
+      "@type": "Dataset",
+      "name": "Project data",
+      "description": "Questions, hypotheses, methods, protocols, run records, findings, decisions, milestones, standards register, requirements and contributions."
+    },
+    {
+      "@id": "research/",
+      "@type": "Dataset",
+      "name": "Research documents",
+      "description": "Hypotheses, protocol, state of the art, bibliography, limitations and source records."
+    },
+    {
+      "@id": "experiments/data/R-0001/raw.json",
+      "@type": "File",
+      "name": "Raw data of run R-0001",
+      "description": "Control cases for MV-vis-dom. Protocol P-VIS-1 version 2, commit 18cc671, valid.",
+      "encodingFormat": "application/json",
+      "dateCreated": "2026-12-06T21:23:38.128Z"
+    },
+    {
+      "@id": "experiments/data/R-0002/raw.json",
+      "@type": "File",
+      "name": "Raw data of run R-0002",
+      "description": "Control cases for MV-vis-pixel. Protocol P-VIS-1 version 2, commit 18cc671, valid.",
+      "encodingFormat": "application/json",
+      "dateCreated": "2026-12-06T21:23:39.185Z"
+    },
+    {
+      "@id": "experiments/data/R-0003/raw.json",
+      "@type": "File",
+      "name": "Raw data of run R-0003",
+      "description": "Pilot on the development set (procedure check, not part of the comparison). Protocol P-VIS-1 version 2, commit 18cc671, valid.",
+      "encodingFormat": "application/json",
+      "dateCreated": "2026-12-06T21:23:50.534Z"
+    },
+    {
+      "@id": "experiments/data/R-0004/raw.json",
+      "@type": "File",
+      "name": "Raw data of run R-0004",
+      "description": "Comparison A1 against A2 on the holdout and extreme sets, layout boxes. Protocol P-VIS-1 version 2, commit 18cc671, valid.",
+      "encodingFormat": "application/json",
+      "dateCreated": "2026-12-06T21:24:19.872Z"
+    },
+    {
+      "@id": "experiments/data/R-0005/raw.json",
+      "@type": "File",
+      "name": "Raw data of run R-0005",
+      "description": "Comparison A1 against A2 on the holdout and extreme sets, pixel census. Protocol P-VIS-1 version 2, commit 18cc671, valid.",
+      "encodingFormat": "application/json",
+      "dateCreated": "2026-12-06T21:25:04.017Z"
+    },
+    {
+      "@id": "experiments/data/R-0006/raw.json",
+      "@type": "File",
+      "name": "Raw data of run R-0006",
+      "description": "Comparison A1 against A2 on the holdout and extreme sets, layout boxes, second pass. Protocol P-VIS-1 version 2, commit 18cc671, valid.",
+      "encodingFormat": "application/json",
+      "dateCreated": "2026-12-06T21:25:23.819Z"
+    },
+    {
+      "@id": "experiments/data/R-0007/raw.json",
+      "@type": "File",
+      "name": "Raw data of run R-0007",
+      "description": "Comparison A1 against A2 on the holdout and extreme sets, pixel census, second pass. Protocol P-VIS-1 version 2, commit 18cc671, valid.",
+      "encodingFormat": "application/json",
+      "dateCreated": "2026-12-06T21:26:07.336Z"
+    }
+  ]
+}

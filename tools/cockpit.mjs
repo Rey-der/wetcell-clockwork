@@ -4,7 +4,8 @@
 //
 //   node tools/cockpit.mjs evaluate [--offline]     derive state (files, commits, re-checks, git), append derived events
 //   node tools/cockpit.mjs docs                     regenerate TASKS.md, PROJECT_STATE.md, HANDOVER.md, DECISION_LOG.md,
-//                                                   research/RESULTS.md, research/EXPERIMENT_LOG.md, research/NEGATIVE_RESULTS.md
+//                                                   research/RESULTS.md, research/EXPERIMENT_LOG.md, research/NEGATIVE_RESULTS.md,
+//                                                   QUALITY.md and ro-crate-metadata.json
 //   node tools/cockpit.mjs check --id ID --title T [--paths a,b] -- <command ...>   run a command and record the result
 //   node tools/cockpit.mjs event --type T --title T --question Q --change C --evidence ref,ref --uncertainty U --consequence K --next N
 //   node tools/cockpit.mjs report [--session-end]   write a summary of unreported events if one is due
@@ -13,7 +14,7 @@ import {readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'n
 import {execFileSync, spawnSync} from 'node:child_process';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {DATA_FILES, buildDb, deriveEvents, evaluateRoadmap, overview, taskView, nextTask, hypothesisStatus, reportDue, buildReport, unreportedEvents} from '../cockpit/logic.js';
+import {DATA_FILES, buildDb, allEvidenceRefs, standardsView, requirementsView, traceability, deriveEvents, evaluateRoadmap, overview, taskView, nextTask, hypothesisStatus, reportDue, buildReport, unreportedEvents} from '../cockpit/logic.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
@@ -31,14 +32,7 @@ export function loadRaw(root = ROOT) {
   return raw;
 }
 
-function allRefs(raw) {
-  const refs = new Set();
-  const take = list => { for (const e of list || []) if (e?.ref) refs.add(e.ref); };
-  for (const m of raw.milestones.items) for (const c of m.criteria) take(c.evidence);
-  for (const t of raw.tasks.items) take(t.evidence);
-  for (const e of raw.events.items) take(e.evidence);
-  return [...refs];
-}
+const allRefs = raw => allEvidenceRefs(buildDb(raw));
 
 function evaluate(args) {
   const raw = loadRaw(), now = new Date().toISOString();
@@ -85,7 +79,7 @@ function check(args) {
   if (!id || !command.length) { console.error('usage: check --id ID --title T [--paths a,b] -- <command ...>'); process.exit(2); }
   const started = Date.now(), result = spawnSync(command.join(' '), {cwd: ROOT, shell: true, encoding: 'utf8'});
   const output = ((result.stdout || '') + (result.stderr || '')).trim().split('\n');
-  const record = {id, title, at: new Date().toISOString(), commit: git('rev-parse', '--short', 'HEAD'), dirty: !!git('status', '--porcelain'), command: command.join(' '), exitCode: result.status ?? 1,
+  const record = {id, title, at: new Date().toISOString(), commit: git('rev-parse', '--short', 'HEAD'), dirty: !!git('status', '--porcelain', '--', '.', ':(exclude)data/checks.json'), command: command.join(' '), exitCode: result.status ?? 1,
     seconds: Math.round((Date.now() - started) / 100) / 10, summary: output.slice(-6).join('\n').slice(0, 600), codePaths: (option(own, 'paths') || '').split(',').filter(Boolean), kind: 'code-check'};
   const checks = read('checks'); checks.items.push(record); write('checks', checks);
   console.log(`${id}: exit code ${record.exitCode} at ${record.commit}${record.dirty ? ' + uncommitted changes' : ''}`);
@@ -116,6 +110,8 @@ function status() {
   for (const m of o.roadmap.milestones) console.log(`${m.id} ${m.reached ? 'reached' : 'open'} ${m.met}/${m.total} ${m.title}`);
   console.log(`current milestone: ${o.roadmap.current || 'none'}; next task: ${o.next ? o.next.id + ' ' + o.next.title : 'none'}`);
   console.log(`tasks ${o.tasks.done}/${o.tasks.total} done; runs ${o.runs.research} research, ${o.runs.total} in all; findings ${o.findings}`);
+  const t = traceability(buildDb(loadRaw()));
+  console.log(`quality: ${o.quality.standards} standards, ${o.quality.met} of ${o.quality.requirementsOfStandards} requirements shown as met, ${o.quality.unsupported.length} unsupported status; project requirements ${o.quality.verified}/${o.quality.projectRequirements} verified; traceability ${t.gaps.length} gaps, ${t.broken.length} broken references`);
 }
 
 // ---- generated documents -------------------------------------------------------------------------------
@@ -143,8 +139,9 @@ function docs() {
     ...o.roadmap.milestones.flatMap(m => [`### ${m.id} ${m.title}: ${m.reached ? 'reached' : m.allMet ? `criteria met, waiting for ${m.waitingFor.join(', ')}` : 'open'} (${m.met} of ${m.total} criteria have evidence)`, '',
       ...m.criteria.map(c => `- [${c.met ? 'x' : ' '}] ${c.text}${c.evidence.length ? ': ' + c.evidence.map(refText).join(', ') : ': no evidence yet'}${c.needsRecheck ? ' (marked for a re-check)' : ''}`), '']),
     '## Hypotheses', '', '| ID | Hypothesis | Status | Findings |', '| --- | --- | --- | --- |', ...hyp, '', 'A status of `supported` means that findings support it within their stated limits. It never means confirmed.', '',
-    '## What has actually been executed', '', `Runs: ${o.runs.total} (${o.runs.research} research runs, the rest control cases). Findings: ${o.findings}.`, '',
+    '## What has actually been executed', '', `Runs: ${o.runs.total} (${o.runs.research} research runs, the rest control cases or pilots). Findings: ${o.findings}.`, '',
     passed.length ? ['| Check | Result | Code state | When |', '| --- | --- | --- | --- |', ...passed.map(c => `| ${c.id} ${esc(c.title)} | ${c.exitCode === 0 ? 'passed' : 'FAILED'} | \`${c.commit}\`${c.dirty ? ' + uncommitted' : ''} | ${c.at.slice(0, 16).replace('T', ' ')} |`)].join('\n') : 'No check has been recorded yet.', '',
+    '## Quality', '', `${o.quality.standards} reference standards with ${o.quality.requirementsOfStandards} requirements: ${o.quality.met} shown as met, ${o.quality.unsupported.length} with a status the records do not support. Project requirements: ${o.quality.verified} of ${o.quality.projectRequirements} verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).`, '',
     '## Blockers', '', o.blockers.length ? o.blockers.map(b => `- ${b}`).join('\n') : 'None.', '',
     '## Open questions for the owner (none blocks the work)', '', ...(db.handover.ownerQuestions || []).map((q, i) => `${i + 1}. ${q}`)].join('\n'));
 
@@ -172,7 +169,54 @@ function docs() {
   out('research/NEGATIVE_RESULTS.md', ['# Negative results', '', 'Failed hypotheses, approaches that did not work, limits and things that could not be shown. Recorded with the same care as successes.', '',
     negative.length ? negative.map(e => [`## ${e.title} (${e.at.slice(0, 10)}, ${e.type})`, '', `- Question: ${e.question}`, `- What happened: ${e.change}`, `- Evidence: ${(e.evidence || []).map(x => '`' + x.ref + '`').join(', ') || 'none'}`, `- Uncertainty: ${e.uncertainty}`, `- Consequence: ${e.consequence}`, ''].join('\n')).join('\n') : 'None yet.'].join('\n'));
 
-  console.log('generated TASKS.md, PROJECT_STATE.md, HANDOVER.md, DECISION_LOG.md, research/RESULTS.md, research/EXPERIMENT_LOG.md, research/NEGATIVE_RESULTS.md');
+  // QUALITY.md
+  const standards = standardsView(db), requirements = requirementsView(db), trace = traceability(db);
+  const label = id => db.standardStatuses.find(x => x.id === id)?.label || id;
+  out('QUALITY.md', ['# Quality register', '', stamp, '',
+    '**No conformity with any standard, no certification and no independent validation is claimed.** The standards below are references the project orients itself by. A requirement is the project\'s own short statement of what a standard asks for. Its status is shown only as far as the records support it: above "implementation planned" it needs evidence that resolves, "met" also needs wording that was read and no open deviation, and "independently reviewed" needs a review by a person who did not do the work. Versions, sources and what was read: [research/sources/2026-12-06-standards-verification.md](research/sources/2026-12-06-standards-verification.md). The same register, with filters, is in the cockpit.', '',
+    '## Standards', '', '| Standard | Version | Access; what was read | Status (least advanced requirement) | Last checked |', '| --- | --- | --- | --- | --- |',
+    ...standards.map(x => `| ${esc(x.name)} | ${esc(x.version)} | ${esc(x.access)}; ${esc(x.readLevel)} | ${label(x.status)} | ${x.lastChecked} |`), '',
+    ...standards.flatMap(x => [`### ${x.id} ${x.name}: ${x.title}`, '', `- Scope: ${x.scope}`, `- Why chosen: ${x.reason}`, `- Applies to: ${x.applicability}`, `- Limits: ${x.limits}`, `- Sources: ${x.sources.join(' ; ')}`, '',
+      '| Requirement | What the project does | Acceptance criterion | Status | Evidence | Open deviations |', '| --- | --- | --- | --- | --- | --- |',
+      ...x.requirements.map(r => `| ${r.id} (${esc(r.clause)}): ${esc(r.text)} | ${esc(r.implementation)} | ${esc(r.acceptance)} | ${label(r.effective)}${r.supported ? '' : ` (claimed: ${label(r.claimed)}; ${esc(r.reason)})`}${r.plan ? `; plan: ${r.plan}` : ''} | ${r.evidence.map(refText).join(', ') || 'none'} | ${esc((r.deviations || []).join('; ')) || 'none'} |`), '']),
+    '## Requirements of the project', '', 'Verified means: every verification named for the requirement resolves. Open means: not verified yet, with the reason.', '',
+    '| ID | Requirement | Source | Verification | Status |', '| --- | --- | --- | --- | --- |',
+    ...requirements.map(r => `| ${r.id} | ${esc(r.text)} | ${esc(r.source)} | ${esc(r.how || '')}${r.verification.length ? ' ' + r.verification.map(refText).join(', ') : ''} | ${r.status}${r.why ? ': ' + esc(r.why) : ''} |`), '',
+    '## Traceability', '', 'From each hypothesis and measurement question to its protocols, runs, counter-checks, findings, decisions and milestones. An empty cell means that this step has not happened.', '',
+    '| Question | Requirements | Protocols | Runs | Counter-checks | Findings | Decisions | Milestones |', '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...trace.chains.map(c => `| ${c.id} ${esc(c.title)} | ${c.requirements.join(', ')} | ${c.protocols.join(', ')} | ${c.runs.join(', ')} | ${c.counterChecks.map(x => `${x.id} (${x.kind})`).join(', ')} | ${c.findings.join(', ')} | ${c.decisions.join(', ')} | ${c.milestones.join(', ')} |`), '',
+    `### Gaps (${trace.gaps.length})`, '', ...(trace.gaps.length ? trace.gaps.map(g => `- ${g.subject}: ${g.text}`) : ['None.']), '',
+    `### References to records that do not exist (${trace.broken.length})`, '', ...(trace.broken.length ? trace.broken.map(b => `- ${b.from} names ${b.ref}`) : ['None.']), '',
+    '## Contributions', '', 'Human contributions by CRediT role (ANSI/NISO Z39.104-2022). Roles are proposals until the contributor confirms them.', '',
+    ...db.people.flatMap(p => [`### ${p.handle || p.name} (${p.confirmedByContributor ? 'confirmed by the contributor' : 'not yet confirmed by the contributor'})`, '', ...(p.roles || []).map(r => `- **${r.role}**: ${r.what} Basis: ${r.basis}.`), '', p.notRecorded ? `Not recorded: ${p.notRecorded}` : '', '']),
+    '## AI assistance', '', 'Recorded separately. An AI tool is not a contributor in the sense of CRediT and not an author.', '',
+    '| ID | Model | Tasks | Outputs | Human decision |', '| --- | --- | --- | --- | --- |',
+    ...db.aiAssistance.map(a => `| ${a.id} | ${esc(a.model)}${a.modelId ? ` (\`${a.modelId}\`)` : ''}; ${esc(a.versionNote)} | ${esc(a.tasks.join('; '))} | ${esc(a.outputs.join(', '))} | ${esc(a.humanDecision)} |`), '',
+    '| Part of the work | Kind | Validated |', '| --- | --- | --- |', ...db.classification.map(c => `| ${esc(c.part)} | ${esc(c.kind)} (${c.by.join(', ')}) | ${esc(c.validated)} |`)].join('\n'));
+
+  // ro-crate-metadata.json (RO-Crate 1.3): what the repository contains, generated so that it cannot drift from the data
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')), licence = `https://spdx.org/licenses/${pkg.license}`;
+  const part = (id, type, name, description) => ({'@id': id, '@type': type, name, description});
+  const parts = [
+    part('src/', 'Dataset', 'Layout engine', 'Source of the deterministic layout engine (in progress).'),
+    part('cockpit/', 'Dataset', 'Research cockpit', 'Read-only interface and status logic over the project data.'),
+    part('experiments/', 'Dataset', 'Measuring chain', 'Geometry sets, measuring methods, evaluation, runner and the raw data of every run under experiments/data/.'),
+    part('data/', 'Dataset', 'Project data', 'Questions, hypotheses, methods, protocols, run records, findings, decisions, milestones, standards register, requirements and contributions.'),
+    part('research/', 'Dataset', 'Research documents', 'Hypotheses, protocol, state of the art, bibliography, limitations and source records.'),
+    ...db.runList.map(r => ({...part(`${r.data}raw.json`, 'File', `Raw data of run ${r.id}`, `${r.title}. Protocol ${r.protocol} version ${r.protocolVersion}, commit ${r.commit}, ${r.validity}.`), encodingFormat: 'application/json', dateCreated: r.at})),
+  ];
+  // a person appears as author only with an ORCID iD they supplied; the name only if they stated one
+  const authors = db.people.filter(x => x.orcid).map(x => ({'@id': x.orcid, '@type': 'Person', ...(x.name ? {name: x.name} : {}), alternateName: x.handle,
+    description: x.name ? undefined : 'Listed by GitHub handle; no name has been stated for the repository.'}));
+  const crate = {'@context': 'https://w3id.org/ro/crate/1.3/context', '@graph': [
+    {'@id': 'ro-crate-metadata.json', '@type': 'CreativeWork', conformsTo: {'@id': 'https://w3id.org/ro/crate/1.3'}, about: {'@id': './'}, description: 'Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate.'},
+    {'@id': './', '@type': 'Dataset', name: db.project.name, alternateName: db.project.workingTitle, description: `${db.project.tagline}. ${db.project.goal}`, datePublished: (meta?.lastLocalCommit?.at || new Date().toISOString()).slice(0, 10),
+      license: {'@id': licence}, version: pkg.version, url: db.project.repository, ...(authors.length ? {author: authors.map(a => ({'@id': a['@id']}))} : {}), hasPart: parts.map(x => ({'@id': x['@id']}))},
+    {'@id': licence, '@type': 'CreativeWork', name: `${pkg.license} License`, identifier: pkg.license},
+    ...authors, ...parts]};
+  writeFileSync(join(ROOT, 'ro-crate-metadata.json'), JSON.stringify(crate, null, 2) + '\n', 'utf8');
+
+  console.log('generated TASKS.md, PROJECT_STATE.md, HANDOVER.md, DECISION_LOG.md, research/RESULTS.md, research/EXPERIMENT_LOG.md, research/NEGATIVE_RESULTS.md, QUALITY.md, ro-crate-metadata.json');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

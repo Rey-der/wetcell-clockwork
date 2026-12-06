@@ -1,0 +1,243 @@
+{
+  "schema": "cw/standards@1",
+  "note": "Reference standards the project orients itself by. This register claims no conformity, no certification and no independent validation. A requirement here is the project's own short statement of what a standard asks for, with the place it comes from; for standards whose wording was not read (wordingRead false) it rests on the public table of contents only and can never be shown as met. A status above 'implementation-planned' counts only with evidence that resolves; 'independently-reviewed' needs a recorded review by a person who did not do the work. Versions and sources: research/sources/2026-12-06-standards-verification.md.",
+  "statuses": [
+    {"id": "identified", "label": "Standard identified", "labelDe": "Standard identifiziert", "needs": "nothing yet"},
+    {"id": "applicability-checked", "label": "Applicability checked", "labelDe": "Anwendbarkeit geprüft", "needs": "a statement of where it applies and where not"},
+    {"id": "implementation-planned", "label": "Implementation planned", "labelDe": "Umsetzung geplant", "needs": "a task that exists"},
+    {"id": "partially-implemented", "label": "Partially implemented", "labelDe": "Teilweise umgesetzt", "needs": "evidence that resolves and a list of what is missing"},
+    {"id": "requirement-met", "label": "Requirement demonstrably met", "labelDe": "Anforderung nachweislich erfüllt", "needs": "an acceptance criterion, evidence that resolves, no open deviation, and wording that was read"},
+    {"id": "independently-reviewed", "label": "Independently reviewed", "labelDe": "Unabhängig überprüft", "needs": "all of the above and a review by a person who did not do the work"},
+    {"id": "not-applicable", "label": "Not applicable", "labelDe": "Nicht anwendbar", "needs": "a reason"}
+  ],
+  "items": [
+    {
+      "id": "STD-42010", "name": "ISO/IEC/IEEE 42010:2022", "title": "Software, systems and enterprise: Architecture description",
+      "version": "Edition 2, 2022-11", "issuer": "ISO/IEC JTC 1/SC 7 and IEEE", "access": "paid; public preview with table of contents", "wordingRead": false, "readLevel": "catalogue record and table of contents",
+      "sources": ["https://committee.iso.org/standard/74393.html", "https://standards.ieee.org/standard/42010-2022.html"],
+      "scope": "Requirements for the structure and expression of an architecture description: stakeholders, concerns, viewpoints, views, correspondences, decisions and rationale. It says how an architecture is described, not what a good architecture is, and excludes methods, notations and tools.",
+      "limits": "Normative wording not read. Conformance is declared by the author against clause 4, which was not read.",
+      "reason": "The project has two parts (engine, cockpit) and several readers with different concerns. An outline that separates concerns, views and decisions keeps ARCHITECTURE.md checkable.",
+      "applicability": "Applies to ARCHITECTURE.md and the decision log. Not applied to framework or description-language clauses (7, 8): the project defines neither.",
+      "requirements": [
+        {"id": "STD-42010.r1", "clause": "6.1 to 6.4 (table of contents)", "text": "The architecture description says what it describes, who its stakeholders are and which concerns they have.", "implementation": "ARCHITECTURE.md describes the division of labour, data, one solve, measurement and failure behaviour. Stakeholders and concerns are not listed.", "acceptance": "ARCHITECTURE.md has a section naming each stakeholder group and its concerns, and every later section names the concerns it answers.", "status": "implementation-planned", "plan": "QF.8", "evidence": [], "deviations": ["no stakeholder or concern list yet"]},
+        {"id": "STD-42010.r2", "clause": "6.6 to 6.8 (table of contents)", "text": "Views are organised by viewpoints that state which concerns they frame.", "implementation": "Not done: ARCHITECTURE.md is one narrative.", "acceptance": "Each view in ARCHITECTURE.md names its viewpoint and the concerns it frames.", "status": "implementation-planned", "plan": "QF.8", "evidence": [], "deviations": ["no viewpoints yet"]},
+        {"id": "STD-42010.r3", "clause": "6.10 (table of contents)", "text": "Architecture decisions are recorded with their rationale.", "implementation": "data/decisions.json holds each decision with its text, what would make the project revisit it and what it is based on; DECISION_LOG.md is generated from it.", "acceptance": "Every decision has a text, a revisit condition and, where it rests on results, references that resolve (checked by tests/unit/traceability.test.js).", "status": "partially-implemented", "evidence": [{"ref": "file:data/decisions.json"}, {"ref": "check:CHK-unit"}], "deviations": ["decisions are not yet linked to the concerns they address", "normative wording not read"]},
+        {"id": "STD-42010.r4", "clause": "6.9 (table of contents)", "text": "Correspondences between the elements of the description are recorded and kept consistent.", "implementation": "Identifiers link questions, protocols, runs, findings, decisions and milestones, and a test checks that every reference resolves. Architecture elements themselves have no identifiers yet.", "acceptance": "Modules named in ARCHITECTURE.md carry identifiers that requirements and decisions refer to.", "status": "implementation-planned", "plan": "QF.8", "evidence": [], "deviations": ["no identifiers for architecture elements"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-29148", "name": "ISO/IEC/IEEE 29148:2018", "title": "Systems and software engineering: Life cycle processes: Requirements engineering",
+      "version": "Edition 2, 2018-11; confirmed 2024; marked 'to be revised' since 2026-02, a draft successor is listed", "issuer": "ISO/IEC JTC 1/SC 7 and IEEE", "access": "paid; public preview with table of contents", "wordingRead": false, "readLevel": "catalogue record and table of contents",
+      "sources": ["https://committee.iso.org/standard/72089.html", "https://webstore.iec.ch/publication/64315"],
+      "scope": "Processes and information items of requirements engineering; characteristics of individual requirements and of sets of requirements; requirement attributes.",
+      "limits": "The names of the characteristics are not in the public preview and were not verified. The edition is about to be replaced. Written for life-cycle processes of organisations; tailoring is allowed.",
+      "reason": "The project's hard rules come from five briefs. Recording them once, with a source and a way to verify each, keeps them from drifting.",
+      "applicability": "Applies to data/requirements.json. The specification documents of clause 9 are not produced: the project is too small for them.",
+      "requirements": [
+        {"id": "STD-29148.r1", "clause": "5.2.8 (table of contents)", "text": "Each requirement is recorded on its own, with an identifier and attributes such as source and rationale.", "implementation": "data/requirements.json: one entry per requirement with a stable identifier, the brief it comes from, a rationale and its verification.", "acceptance": "Every requirement has an identifier, a source, a rationale and a verification field (checked by tests/unit/traceability.test.js).", "status": "partially-implemented", "evidence": [{"ref": "file:data/requirements.json"}, {"ref": "check:CHK-unit"}], "deviations": ["a first set of the hard rules only; requirements of the engine's parts are not yet written", "characteristics of the standard not read"]},
+        {"id": "STD-29148.r2", "clause": "5.2.5, 5.2.6 (table of contents)", "text": "A requirement can be verified, and the record says how.", "implementation": "Each requirement names checks, runs or files as its verification; a requirement without resolving verification is shown as open, not as fulfilled.", "acceptance": "The cockpit shows a requirement as verified only if every verification reference resolves.", "status": "partially-implemented", "evidence": [{"ref": "check:CHK-unit"}], "deviations": ["several requirements are open because the engine is not built"]},
+        {"id": "STD-29148.r3", "clause": "5.2.8 (table of contents)", "text": "Requirements are traceable to their source and forward to what verifies them.", "implementation": "The traceability check walks from requirements, questions and hypotheses to protocols, runs, findings, decisions and milestones and lists every gap.", "acceptance": "tests/unit/traceability.test.js passes on the real data and the cockpit lists the gaps.", "status": "partially-implemented", "evidence": [{"ref": "check:CHK-unit"}], "deviations": ["no backward link from code modules to requirements"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-25010", "name": "ISO/IEC 25010:2023", "title": "Systems and software Quality Requirements and Evaluation (SQuaRE): Product quality model",
+      "version": "Edition 2, 2023-11-15", "issuer": "ISO/IEC JTC 1/SC 7", "access": "paid", "wordingRead": false, "readLevel": "catalogue record; six characteristic names from a secondary source",
+      "sources": ["https://committee.iso.org/standard/78176.html", "https://webstore.iec.ch/en/publication/90024"],
+      "scope": "A product quality model of nine characteristics with subcharacteristics, as a shared vocabulary for specifying, measuring and evaluating quality.",
+      "limits": "A vocabulary, not something to certify against. Only six of the nine names were verified, and those from a secondary source: functional suitability, performance efficiency, compatibility, interaction capability, reliability, security.",
+      "reason": "A shared vocabulary for sorting requirements and measures by the kind of quality they concern.",
+      "applicability": "Used as vocabulary only, and only with the six verified names.",
+      "requirements": [
+        {"id": "STD-25010.r1", "clause": "model as a whole", "text": "Quality requirements name the quality characteristic they concern.", "implementation": "Requirements carry a 'quality' field that uses one of the six verified names or is empty.", "acceptance": "Every 'quality' value in data/requirements.json is one of the six verified names (checked by tests/unit/traceability.test.js).", "status": "partially-implemented", "evidence": [{"ref": "file:data/requirements.json"}, {"ref": "check:CHK-unit"}], "deviations": ["three characteristic names unverified and therefore unused", "measures in the method catalogue are not mapped to characteristics"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-29119", "name": "ISO/IEC/IEEE 29119", "title": "Software and systems engineering: Software testing (parts 1 to 4; technical reports 6 and 11)",
+      "version": "29119-1:2022, 29119-2:2021, 29119-3:2021, 29119-4:2021; TR 29119-6:2021; TR 29119-11:2020 (from search summaries)", "issuer": "ISO/IEC JTC 1/SC 7 and IEEE", "access": "paid", "wordingRead": false, "readLevel": "catalogue records",
+      "sources": ["https://committee.iso.org/standard/81291.html", "https://committee.iso.org/standard/79428.html", "https://committee.iso.org/standard/79429.html", "https://committee.iso.org/standard/79430.html"],
+      "scope": "Generic, tailorable test concepts, processes, documentation templates and techniques.",
+      "limits": "Written for organisations and projects; nothing beyond the catalogue records was read. Part 11 on AI-based systems is a technical report and was not opened.",
+      "reason": "The project's claims rest on tests and measurements. Risk-based test design and recorded results are the two ideas taken from the series.",
+      "applicability": "Applies to the unit and browser tests and to the measuring chain. Process and documentation templates are not used.",
+      "requirements": [
+        {"id": "STD-29119.r1", "clause": "part 1, general concepts (catalogue record)", "text": "Tests are designed against stated risks.", "implementation": "The cockpit's five risks are named at the top of tests/unit/cockpit-logic.test.js and each test carries the number of the risk it addresses; the measuring chain has control cases with known answers.", "acceptance": "Each of the five risks has at least one test; control cases exist for each measuring method in use.", "status": "partially-implemented", "evidence": [{"ref": "check:CHK-unit"}, {"ref": "run:R-0001"}, {"ref": "run:R-0002"}], "deviations": ["no written test plan", "only two of eleven catalogued methods have control cases", "wording of the standard not read"]},
+        {"id": "STD-29119.r2", "clause": "part 3, test documentation (catalogue record)", "text": "Test results are recorded together with what was tested and on which state of the code.", "implementation": "data/checks.json records command, exit code, time, commit and whether the tree was clean; a later commit to the tested paths marks the check for a re-run.", "acceptance": "Every check record names command, exit code, time and commit.", "status": "partially-implemented", "evidence": [{"ref": "file:data/checks.json"}, {"ref": "check:CHK-unit"}], "deviations": ["no documentation by the templates of part 3", "tests run on one machine and one browser"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-9241-210", "name": "ISO 9241-210:2019", "title": "Ergonomics of human-system interaction: Human-centred design for interactive systems",
+      "version": "Edition 2, 2019-07; confirmed 2025-05", "issuer": "ISO/TC 159/SC 4", "access": "paid; table of contents public", "wordingRead": false, "readLevel": "catalogue record and table of contents",
+      "sources": ["https://committee.iso.org/standard/77520.html"],
+      "scope": "Principles and activities of human-centred design across the life cycle of interactive systems: understanding the context of use, specifying user requirements, producing design solutions, evaluating them with users, iterating.",
+      "limits": "Aimed at those managing design processes; methods are not detailed. Wording not read.",
+      "reason": "The research question is about human aesthetic preference, and the cockpit is meant to be read by people. Both need real users at some point.",
+      "applicability": "Applies to the cockpit and to the preference experiments. So far no user other than the owner has been involved, and nothing has been evaluated with a user.",
+      "requirements": [
+        {"id": "STD-9241-210.r1", "clause": "5.3, 5.4, 7.5 (table of contents)", "text": "Users are involved, and the design is refined by evaluation with them.", "implementation": "Not done. The cockpit was checked by automated tests and by the assistant looking at screenshots.", "acceptance": "A recorded evaluation of the cockpit with at least one reader who did not build it, and changes traced to it.", "status": "implementation-planned", "plan": "QF.7", "evidence": [], "deviations": ["no user involved yet"]},
+        {"id": "STD-9241-210.r2", "clause": "7.2, 7.3 (table of contents)", "text": "The context of use and the user requirements are specified.", "implementation": "The cockpit brief names the readers (owner, reviewers, funders) and what they need to see; this is not yet written down in the repository as a context of use.", "acceptance": "A short context-of-use section names readers, tasks and environments, and cockpit requirements refer to it.", "status": "applicability-checked", "evidence": [], "deviations": ["not specified in the repository"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-WCAG22", "name": "WCAG 2.2", "title": "Web Content Accessibility Guidelines 2.2",
+      "version": "W3C Recommendation, 12 December 2024", "issuer": "W3C", "access": "free", "wordingRead": true, "readLevel": "conformance section and list of new success criteria",
+      "sources": ["https://www.w3.org/TR/WCAG22/", "https://www.w3.org/WAI/test-evaluate/"],
+      "scope": "Success criteria at levels A, AA and AAA for web content; conformance is per full page and complete process.",
+      "limits": "W3C: no tool alone can determine whether a site meets the guidelines; knowledgeable human evaluation is required. A conformance claim is optional and self-made.",
+      "reason": "The engine moves and compacts content, which is exactly where reflow, target size and focus rules can break. The cockpit is a web page for readers.",
+      "applicability": "Level AA is the target for the cockpit, the demo and the engine's output. No conformance claim is made: no page has been evaluated criterion by criterion by a person.",
+      "requirements": [
+        {"id": "STD-WCAG22.r1", "clause": "level A and AA success criteria", "text": "The cockpit and the demo page satisfy the level A and AA success criteria.", "implementation": "Browser tests cover keyboard reachability of the views, a skip link, a restrictive content security policy and no sideways overflow at 360 px. Contrast was judged by eye.", "acceptance": "A recorded evaluation per success criterion by a person, with automated checks as support.", "status": "partially-implemented", "plan": "QF.9", "evidence": [{"ref": "check:CHK-cockpit-browser"}], "deviations": ["no evaluation per success criterion", "no screen-reader test", "contrast not measured", "reflow checked at 360 px, not at 320 px", "only one browser"]},
+        {"id": "STD-WCAG22.r2", "clause": "1.4.4, 1.4.10, 2.4.11, 2.5.8", "text": "The engine keeps text resizable to 200 %, content reflowing at 320 CSS px, focus not obscured and targets at least 24 by 24 px, as hard rules that no soft goal can trade away.", "implementation": "Planned as hard rules of the engine; the engine is not built.", "acceptance": "Engine tests that fail when any of these is violated in any state of the holdout and extreme sets.", "status": "implementation-planned", "plan": "P3.2", "evidence": [], "deviations": ["engine not built"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-FAIR4RS", "name": "FAIR4RS Principles 1.0", "title": "FAIR Principles for Research Software",
+      "version": "1.0, 24 May 2022, DOI 10.15497/RDA00068", "issuer": "RDA FAIR4RS working group (RDA, FORCE11, ReSA)", "access": "free, CC BY 4.0", "wordingRead": true, "readLevel": "the principles (table 1) read in full",
+      "sources": ["https://doi.org/10.15497/RDA00068", "https://zenodo.org/records/6623556"],
+      "scope": "Findable, accessible, interoperable and reusable research software and its metadata.",
+      "limits": "Aspirational principles; there is no certification.",
+      "reason": "The engine, the measuring chain and the cockpit are research software that others should be able to find, cite and rerun.",
+      "applicability": "Applies to the repository as a whole.",
+      "requirements": [
+        {"id": "STD-FAIR4RS.F1", "clause": "F1, F1.2", "text": "The software has a globally unique and persistent identifier, and each version its own.", "implementation": "None yet. A GitHub address is not persistent. An archive deposit with a DOI is prepared and waits for the owner's release.", "acceptance": "A version DOI and a concept DOI exist and are named in CITATION.cff.", "status": "implementation-planned", "plan": "QF.5", "evidence": [], "deviations": ["no persistent identifier"]},
+        {"id": "STD-FAIR4RS.F2", "clause": "F2, F3", "text": "The software is described with rich metadata that include its identifier.", "implementation": "CITATION.cff and ro-crate-metadata.json describe title, licence, repository, version and description.", "acceptance": "Both files exist, pass the structural tests and name the identifier.", "status": "partially-implemented", "evidence": [{"ref": "file:CITATION.cff"}, {"ref": "file:ro-crate-metadata.json"}, {"ref": "check:CHK-unit"}], "deviations": ["no identifier to include yet", "authors are a placeholder entity until the owner names them"]},
+        {"id": "STD-FAIR4RS.R1.1", "clause": "R1.1", "text": "The software is given a clear and accessible licence.", "implementation": "MIT licence in LICENSE at the repository root, named in package.json, CITATION.cff and the research object metadata.", "acceptance": "LICENSE exists at the root and the same licence is named in the metadata files (checked by tests/unit/open-science.test.js).", "status": "requirement-met", "evidence": [{"ref": "file:LICENSE"}, {"ref": "file:CITATION.cff"}, {"ref": "check:CHK-unit"}], "deviations": []},
+        {"id": "STD-FAIR4RS.R1.2", "clause": "R1.2", "text": "The software is associated with detailed provenance.", "implementation": "Git history; every run record names commit, command, parameters, seed and environment; AI assistance is recorded with model, task, inputs and outputs.", "acceptance": "Every run record names commit, command and environment (checked by tests/unit/traceability.test.js), and the AI assistance record exists.", "status": "partially-implemented", "evidence": [{"ref": "check:CHK-unit"}, {"ref": "file:data/contributions.json"}], "deviations": ["runs are not described in a machine-readable provenance profile", "the exact versions of the sub-agent models were not logged"]},
+        {"id": "STD-FAIR4RS.R3", "clause": "I1, R3", "text": "The software meets community standards of its domain.", "implementation": "Plain ES modules, JSON data, CSS; BibTeX for references; Citation File Format and RO-Crate for metadata.", "acceptance": "Named standards are listed in this register with their own status.", "status": "partially-implemented", "evidence": [{"ref": "file:data/standards.json"}], "deviations": ["no community standard for layout-experiment data was looked for"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-NIST", "name": "NIST/SEMATECH e-Handbook of Statistical Methods", "title": "Chapter 2, Measurement Process Characterization",
+      "version": "online edition, last updated 2022-04-27, DOI 10.18434/M32189", "issuer": "NIST", "access": "free", "wordingRead": false, "readLevel": "chapter outline and one page (repeatability)",
+      "sources": ["https://www.itl.nist.gov/div898/handbook/", "https://www.itl.nist.gov/div898/handbook/mpc/mpc.htm"],
+      "scope": "Characterising a measurement process: check standards, bias, short-term and long-term variability, gauge studies, uncertainty analysis.",
+      "limits": "A handbook, not a normative standard. Only the outline and one page were read; a definition of reproducibility was not found in what was read.",
+      "reason": "The project measures layouts. A measuring method should be characterised before its numbers are believed.",
+      "applicability": "Applies to every method in the catalogue (data/methods.json). The terms repetition, counter-measurement and complementary perspective are the project's own.",
+      "requirements": [
+        {"id": "STD-NIST.r1", "clause": "2.1, 2.2, 2.4 (outline)", "text": "A measuring method is characterised before use: known cases, bias, repeatability.", "implementation": "For the two visibility methods: six control cases with known answers (R-0001, R-0002) and a second pass of the whole comparison (R-0006, R-0007).", "acceptance": "Each method in use has control runs and a repetition on record.", "status": "partially-implemented", "evidence": [{"ref": "run:R-0001"}, {"ref": "run:R-0002"}, {"ref": "run:R-0006"}, {"ref": "run:R-0007"}, {"ref": "finding:F-001"}], "deviations": ["two of eleven catalogued methods characterised", "no variability over days, machines or browsers", "handbook wording not read"]},
+        {"id": "STD-NIST.r2", "clause": "2.5 (outline)", "text": "A result is stated with its uncertainty.", "implementation": "The method catalogue states resolution, scatter and known bias per method; finding F-002 states a bootstrap interval and what it does not cover.", "acceptance": "Every finding from a run states an interval or the resolution of its measure, and its limits.", "status": "partially-implemented", "evidence": [{"ref": "finding:F-002"}, {"ref": "file:data/methods.json"}], "deviations": ["no error budget", "the interval covers sampling of window sizes only, not other pages, browsers or authors"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-DFG", "name": "DFG Code of Conduct", "title": "Guidelines for Safeguarding Good Research Practice",
+      "version": "1.2, status September 2024 (English translation; the German text prevails), DOI 10.5281/zenodo.14281892", "issuer": "Deutsche Forschungsgemeinschaft", "access": "free, CC BY-SA 4.0", "wordingRead": true, "readLevel": "guidelines 7, 11 to 14 and 17 in the English translation",
+      "sources": ["https://zenodo.org/records/14281892", "https://www.dfg.de/en/basics-topics/basics-and-principles-of-funding/good-research-practice"],
+      "scope": "Nineteen guidelines on good research practice for researchers and institutions.",
+      "limits": "Several guidelines address institutions (ombudspersons, procedures) and do not fit a one-person project. Version 1.2 does not mention AI in the English text; the DFG's separate guidance on AI was not checked.",
+      "reason": "It is the reference for good research practice in Germany, and it speaks directly about research software, negative results and authorship.",
+      "applicability": "Guidelines 7, 12, 13, 14 and 17 are applied. Guidelines on institutional duties and misconduct procedures are not applicable to this project.",
+      "requirements": [
+        {"id": "STD-DFG.g12", "clause": "guideline 12", "text": "Documentation includes results that do not support the hypothesis; results are not selected.", "implementation": "Every run has an immutable record whether valid or not; the experiment log and the list of negative results are generated from all records; an exploratory reading is marked as such (F-004).", "acceptance": "Every run file appears in the generated experiment log; invalid runs are listed with their cause (checked by tests/unit/traceability.test.js).", "status": "partially-implemented", "evidence": [{"ref": "file:research/NEGATIVE_RESULTS.md"}, {"ref": "file:research/EXPERIMENT_LOG.md"}, {"ref": "check:CHK-unit"}], "deviations": ["not yet exercised by a result that contradicts a hypothesis: no hypothesis has been tested"]},
+        {"id": "STD-DFG.g13", "clause": "guideline 13", "text": "Software programmed for the research is made publicly available with its source code and an appropriate licence.", "implementation": "Public repository with the full source under the MIT licence.", "acceptance": "The repository is public and LICENSE is at its root.", "status": "requirement-met", "evidence": [{"ref": "file:LICENSE"}, {"ref": "decision:D-009"}], "deviations": []},
+        {"id": "STD-DFG.g7", "clause": "guideline 7", "text": "The source code of publicly available software is persistent, citable and documented.", "implementation": "Documented (README, ARCHITECTURE, comments) and citable through CITATION.cff. Not persistent: no archive deposit yet.", "acceptance": "An archived release with a DOI, a citation file naming it, and documentation of every public module.", "status": "partially-implemented", "plan": "QF.5", "evidence": [{"ref": "file:CITATION.cff"}, {"ref": "file:ARCHITECTURE.md"}], "deviations": ["not persistent: no archive, no DOI"]},
+        {"id": "STD-DFG.g14", "clause": "guideline 14", "text": "Authorship rests on a genuine, identifiable contribution; there is no honorary authorship.", "implementation": "Human contributions are recorded by role in data/contributions.json as proposals; AI assistance is recorded separately and is not authorship.", "acceptance": "Every listed contributor has confirmed the roles recorded for them.", "status": "partially-implemented", "evidence": [{"ref": "file:data/contributions.json"}], "deviations": ["roles are the assistant's proposal and are not confirmed by the contributor"]},
+        {"id": "STD-DFG.g17", "clause": "guideline 17", "text": "Research data and the software used are archived, raw data for ten years as a rule.", "implementation": "Raw data of every run is committed next to its record. There is no archive outside GitHub.", "acceptance": "Releases with raw data are deposited in a long-term archive.", "status": "implementation-planned", "plan": "QF.5", "evidence": [], "deviations": ["a code host is not an archive"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-ALLEA", "name": "ALLEA Code of Conduct", "title": "The European Code of Conduct for Research Integrity",
+      "version": "Revised Edition 2023, DOI 10.26356/ECOC", "issuer": "ALLEA (All European Academies)", "access": "free", "wordingRead": true, "readLevel": "principles and the passages on AI, data and software, authorship",
+      "sources": ["https://allea.org/code-of-conduct/", "https://allea.org/wp-content/uploads/2023/06/European-Code-of-Conduct-Revised-Edition-2023.pdf"],
+      "scope": "Principles (reliability, honesty, respect, accountability) and good practices for research, including disclosure of AI and automated tools.",
+      "limits": "A code of conduct for researchers and institutions; it is not something a project is certified against.",
+      "reason": "Most of this project's text, code and analysis is produced with AI assistance. The 2023 edition says how that must be disclosed.",
+      "applicability": "Applies to all outputs of the project.",
+      "requirements": [
+        {"id": "STD-ALLEA.r1", "clause": "good research practices: research procedures; violations", "text": "The use of AI and automated tools is reported in a way that allows verification, and is not hidden.", "implementation": "README states that the work is done with AI assistance; data/contributions.json records per piece of work the model, the task, the inputs, the outputs and the human decision about it; commits made with assistance carry a trailer.", "acceptance": "Every AI-assisted work package appears in the assistance record with model, task, inputs, outputs and a human decision field, and the README says so (checked by tests/unit/open-science.test.js).", "status": "partially-implemented", "evidence": [{"ref": "file:data/contributions.json"}, {"ref": "check:CHK-unit"}], "deviations": ["no output has been validated by a person yet, so every human decision field says so", "exact sub-agent model versions were not logged"]},
+        {"id": "STD-ALLEA.r2", "clause": "good research practices: data practices and management", "text": "Data, protocols, code and software are curated, preserved and treated as citable products, as open as possible.", "implementation": "Protocols, raw data, code and findings are public in one repository with a citation file.", "acceptance": "As STD-DFG.g7 and STD-DFG.g17.", "status": "partially-implemented", "evidence": [{"ref": "file:CITATION.cff"}, {"ref": "decision:D-009"}], "deviations": ["not preserved outside the code host"]},
+        {"id": "STD-ALLEA.r3", "clause": "good research practices: publication and dissemination", "text": "Negative results are reported as carefully as positive ones, and authorship follows stated contributions.", "implementation": "See STD-DFG.g12 and STD-DFG.g14.", "acceptance": "As STD-DFG.g12 and STD-DFG.g14.", "status": "partially-implemented", "evidence": [{"ref": "file:research/NEGATIVE_RESULTS.md"}, {"ref": "file:data/contributions.json"}], "deviations": ["no publication exists yet"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-OSF", "name": "OSF Preregistration", "title": "Preregistration of study plans at the Open Science Framework",
+      "version": "service documentation as of 2026-12-06", "issuer": "Center for Open Science", "access": "free according to secondary sources; not confirmed on the service's own pages", "wordingRead": true, "readLevel": "help article on registrations",
+      "sources": ["https://help.osf.io/article/330-welcome-to-registrations", "https://www.cos.io/initiatives/prereg"],
+      "scope": "A time-stamped, read-only copy of a study plan, filed before data collection or analysis; embargo up to four years; withdrawal leaves a trace.",
+      "limits": "A registration cannot be edited afterwards and eventually becomes public. It needs an account of a person.",
+      "reason": "Hypotheses and thresholds are only credible if they were fixed before the data existed, in a place the project cannot rewrite.",
+      "applicability": "Applies to experiments E1 to E9 before they run. The first comparison P-VIS-1 was fixed in the public git history only.",
+      "requirements": [
+        {"id": "STD-OSF.r1", "clause": "definition of a preregistration", "text": "Hypotheses, measures, thresholds and analysis are fixed, time-stamped and read-only before data is collected.", "implementation": "Hypotheses and protocols are committed and pushed to the public repository before their runs; protocol P-VIS-1 version 2 is in commit 18cc671, its first run came after. The project does not rewrite history. This is not a registration with a third party.", "acceptance": "A public registration of the protocol for E1 to E9 exists before their first run.", "status": "partially-implemented", "plan": "QF.5", "evidence": [{"ref": "commit:18cc671"}, {"ref": "file:research/HYPOTHESES.md"}, {"ref": "file:data/protocols.json"}], "deviations": ["no third-party registration: a git history can be rewritten by its owner", "registration needs the owner's account and release"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-ROCRATE", "name": "RO-Crate 1.3", "title": "Research Object Crate Metadata Specification",
+      "version": "1.3, Recommendation, 22 June 2026", "issuer": "RO-Crate community (researchobject.org)", "access": "free", "wordingRead": true, "readLevel": "introduction and root data entity pages",
+      "sources": ["https://www.researchobject.org/ro-crate/specification/1.3/index.html"],
+      "scope": "A JSON-LD file, ro-crate-metadata.json, that describes a collection of research files with schema.org terms.",
+      "limits": "Only the minimum structure was read. Profiles for runs (Process Run Crate 0.6) were identified, not read.",
+      "reason": "One machine-readable description of what the repository contains: software, protocols, raw data, findings.",
+      "applicability": "Applies to the repository root. Describing each run by the Process Run Crate profile is identified as a later step.",
+      "requirements": [
+        {"id": "STD-ROCRATE.r1", "clause": "metadata descriptor and root data entity", "text": "The crate has a file ro-crate-metadata.json with a metadata descriptor that points to a root dataset, which carries a publication date and should carry name, description and licence.", "implementation": "ro-crate-metadata.json is generated from the project data by tools/cockpit.mjs docs, so it cannot drift from it.", "acceptance": "The file has the descriptor, the root dataset and the named properties (checked by tests/unit/open-science.test.js) and passes an external RO-Crate validator.", "status": "partially-implemented", "evidence": [{"ref": "file:ro-crate-metadata.json"}, {"ref": "check:CHK-unit"}], "deviations": ["not run through an external validator", "runs are listed as files, not described by a run profile"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-CREDIT", "name": "CRediT, ANSI/NISO Z39.104-2022", "title": "Contributor Roles Taxonomy",
+      "version": "ANSI/NISO Z39.104-2022, published 2022-02-08", "issuer": "NISO", "access": "free, CC BY 4.0", "wordingRead": true, "readLevel": "role list and NISO overview page",
+      "sources": ["https://credit.niso.org/", "https://www.niso.org/publications/z39104-2022-credit", "https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html"],
+      "scope": "Fourteen roles that describe what each contributor did. NISO: it is not a definition of authorship.",
+      "limits": "The taxonomy says nothing about AI. The ICMJE recommendation that AI tools are not listed as authors is a separate source; COPE's statement was not verified on its own page.",
+      "reason": "It separates who conceived, who supervised and who validated from what tools produced.",
+      "applicability": "Applies to human contributors. AI assistance is recorded separately and is given no role.",
+      "requirements": [
+        {"id": "STD-CREDIT.r1", "clause": "the 14 roles", "text": "Each human contribution is described with roles of the taxonomy.", "implementation": "data/contributions.json lists the owner's roles with what each rests on. They are the assistant's proposal.", "acceptance": "Only roles of the taxonomy are used (checked by tests/unit/open-science.test.js) and each contributor has confirmed their own.", "status": "partially-implemented", "evidence": [{"ref": "file:data/contributions.json"}, {"ref": "check:CHK-unit"}], "deviations": ["not confirmed by the contributor"]},
+        {"id": "STD-CREDIT.r2", "clause": "NISO overview; ICMJE on AI-assisted tools", "text": "AI tools are not listed as authors or given contributor roles; their use is recorded separately.", "implementation": "The assistance record is a separate list without roles; CITATION.cff names no AI tool as author. Commit trailers name the assistant for disclosure only.", "acceptance": "No AI tool appears among the authors of CITATION.cff or among the people of data/contributions.json (checked by tests/unit/open-science.test.js).", "status": "requirement-met", "evidence": [{"ref": "file:data/contributions.json"}, {"ref": "file:CITATION.cff"}, {"ref": "check:CHK-unit"}], "deviations": []}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-CFF", "name": "Citation File Format 1.2.0", "title": "CITATION.cff",
+      "version": "schema 1.2.0, released 2021-08-09", "issuer": "Citation File Format project", "access": "free", "wordingRead": true, "readLevel": "schema guide",
+      "sources": ["https://citation-file-format.github.io/", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files"],
+      "scope": "A plain-text file that says how to cite software; required keys are cff-version, message, title and authors.",
+      "limits": "GitHub reads the file on the default branch only.",
+      "reason": "It makes the software citable today, before any archive deposit.",
+      "applicability": "Applies to the repository root.",
+      "requirements": [
+        {"id": "STD-CFF.r1", "clause": "schema guide, required keys", "text": "CITATION.cff exists at the repository root with cff-version, message, title and authors.", "implementation": "CITATION.cff with the four required keys, licence and repository address. The author is an entity, 'The wetCell Clockwork authors', until the owner names the persons.", "acceptance": "The four keys are present (checked by tests/unit/open-science.test.js), the file passes the reference validator and GitHub shows the citation link.", "status": "partially-implemented", "evidence": [{"ref": "file:CITATION.cff"}, {"ref": "check:CHK-unit"}], "deviations": ["not run through the reference validator", "on the development branch only, so GitHub does not show it yet", "no person and no ORCID named"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-ZENODO", "name": "Zenodo software archiving", "title": "Archived releases with DOIs",
+      "version": "service documentation as of 2026-12-06", "issuer": "CERN / OpenAIRE", "access": "free to use according to its funding statement; no explicit price statement found", "wordingRead": true, "readLevel": "help pages on GitHub releases, versioning and policies",
+      "sources": ["https://help.zenodo.org/docs/vcs/enable-repository/", "https://help.zenodo.org/docs/vcs/describe-software/", "https://about.zenodo.org/policies/"],
+      "scope": "Archives each GitHub release of a linked repository, with a DOI per version and a concept DOI for all versions.",
+      "limits": "A published record can be removed by its owner only within 30 days; afterwards a tombstone remains. A .zenodo.json overrides CITATION.cff for the record.",
+      "reason": "It gives the persistence that a code host does not.",
+      "applicability": "Applies from the first release. Linking the account and publishing are the owner's actions and need the owner's release.",
+      "requirements": [
+        {"id": "STD-ZENODO.r1", "clause": "help: enable repository; versioning", "text": "Each release is archived with a version DOI under one concept DOI.", "implementation": "Prepared only: draft metadata in open-science/zenodo.draft.json. Nothing is linked and nothing is published.", "acceptance": "A release exists on Zenodo and its DOI is named in CITATION.cff.", "status": "implementation-planned", "plan": "QF.5", "evidence": [], "deviations": ["waits for the owner's release; a deposit cannot be undone after 30 days"]}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    },
+    {
+      "id": "STD-ORCID", "name": "ORCID iD", "title": "Persistent identifiers for contributors",
+      "version": "service documentation as of 2026-12-06", "issuer": "ORCID", "access": "free for individuals", "wordingRead": true, "readLevel": "information page for researchers",
+      "sources": ["https://info.orcid.org/researchers/"],
+      "scope": "A persistent identifier for a person who takes part in research.",
+      "limits": "Only the person can register and decide what the record shows.",
+      "reason": "It ties a contribution to a person without relying on a name.",
+      "applicability": "Applies to human contributors who want to be named. The project does not register anyone and does not read or change a person's ORCID record.",
+      "requirements": [
+        {"id": "STD-ORCID.r1", "clause": "information page", "text": "Named human contributors are identified by an ORCID iD in the citation metadata.", "implementation": "The owner supplied an ORCID iD on 2026-12-06. It stands in CITATION.cff, in data/contributions.json and, as the identifier of the author, in ro-crate-metadata.json. A test verifies the check digit (ISO 7064 MOD 11-2) and that the three places agree. The ORCID record itself was not opened.", "acceptance": "Each named person in CITATION.cff carries an ORCID iD they supplied.", "status": "requirement-met", "evidence": [{"ref": "file:CITATION.cff"}, {"ref": "file:data/contributions.json"}, {"ref": "check:CHK-open-science"}], "deviations": []}
+      ],
+      "lastChecked": "2026-12-06", "checkedBy": "AI assistant (web research), see the source record"
+    }
+  ]
+}

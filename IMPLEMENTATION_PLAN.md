@@ -236,3 +236,27 @@ Recording rules: a run is immutable and names its protocol version, code state (
 Updates: events that change a decision, the trust in a statement or the next question are recorded at once (milestone reached or revised, threshold exceeded, contradiction between measurements, refuted hypothesis, limit found, regression, blocker, change of direction, failure with its cause). Summaries are written after three completed experiments or 60 minutes of active work and at the end of a session, only when there is something new; these intervals are working defaults. Nothing is sent anywhere by the tools.
 
 Current state: [PROJECT_STATE.md](PROJECT_STATE.md). Next executable step: [HANDOVER.md](HANDOVER.md).
+
+## 14. Quality framework (standards, traceability, contributions, open science)
+
+Lean on purpose: the standards are orientation for the way of working, and the register records what is actually done. The project states no conformity, certification or independent validation.
+
+| ID | Package | Result | Acceptance |
+| --- | --- | --- | --- |
+| QF.1 | standards register | `data/standards.json`: per standard version, issuer, source, access, what was read, scope, limits; per requirement implementation, acceptance, evidence, deviations, status | versions and sources come from a dated source record; what was not read is stated |
+| QF.2 | register in the cockpit | view "Quality" with filters, supported status, evidence and deviations | browser tests on real and demo data |
+| QF.3 | traceability | `data/requirements.json` (REQ-001 …), chains from each question to protocol, run, counter-check, finding, decision and milestone; gaps listed | automated test: no broken reference; every gap named |
+| QF.4 | contributions | `data/contributions.json`: people with CRediT roles (proposals until confirmed), AI assistance as a separate record, classification of the work | automated test: no AI tool as author; every assistance record names model, tasks, inputs, outputs, human decision |
+| QF.5 | open-science files | `CITATION.cff`, generated `ro-crate-metadata.json`, `open-science/` with what is prepared and what waits | automated test: files consistent with each other; nothing claims a DOI, deposit or registration |
+| QF.6 | roadmap and updates | quality milestones Q1 to Q3 computed from evidence; events for deviations, validations and method improvements | re-evaluation creates no duplicate event |
+| QF.7 | review by a person | a person who did not do the work reviews one area | a review record with what was independent; needs the owner |
+| QF.8 | architecture description | stakeholders, concerns and viewpoints following the public outline of ISO/IEC/IEEE 42010 | modules carry identifiers that requirements refer to |
+| QF.9 | accessibility evaluation | cockpit and demo against WCAG 2.2 A and AA, criterion by criterion | automated checks as support, judgement by a person |
+
+Status vocabulary of the register, in this order: standard identified, applicability checked, implementation planned, partially implemented, requirement demonstrably met, independently reviewed; and not applicable. The cockpit shows the status that the records support, next to the one that was entered:
+
+- above "implementation planned" a status needs evidence that resolves (a file that exists, a check that ran and passed, a run, a finding, a decision, a review);
+- "met" also needs an acceptance criterion, no open deviation, and a standard whose wording was actually read. No requirement of a standard that was only read as a public summary can be shown as met;
+- "independently reviewed" needs a review record by a person who did not do the work. A second AI assistant is a second check, and it is recorded as not independent.
+
+External steps (preregistration, archive deposit with a DOI, a continuous-integration job) are prepared in `open-science/` and happen only with the owner's release. The owner's ORCID iD is entered as supplied; the project opens or changes nobody's ORCID record.

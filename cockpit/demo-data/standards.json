@@ -1,0 +1,50 @@
+{
+  "schema": "cw/standards@1",
+  "demo": true,
+  "note": "Demo data. Not project results.",
+  "statuses": [
+    {
+      "id": "identified",
+      "label": "Standard identified",
+      "labelDe": "Standard identifiziert",
+      "needs": "nothing yet"
+    },
+    {
+      "id": "applicability-checked",
+      "label": "Applicability checked",
+      "labelDe": "Anwendbarkeit geprüft",
+      "needs": "a statement of where it applies and where not"
+    },
+    {
+      "id": "implementation-planned",
+      "label": "Implementation planned",
+      "labelDe": "Umsetzung geplant",
+      "needs": "a task that exists"
+    },
+    {
+      "id": "partially-implemented",
+      "label": "Partially implemented",
+      "labelDe": "Teilweise umgesetzt",
+      "needs": "evidence that resolves and a list of what is missing"
+    },
+    {
+      "id": "requirement-met",
+      "label": "Requirement demonstrably met",
+      "labelDe": "Anforderung nachweislich erfüllt",
+      "needs": "an acceptance criterion, evidence that resolves, no open deviation, and wording that was read"
+    },
+    {
+      "id": "independently-reviewed",
+      "label": "Independently reviewed",
+      "labelDe": "Unabhängig überprüft",
+      "needs": "all of the above and a review by a person who did not do the work"
+    },
+    {
+      "id": "not-applicable",
+      "label": "Not applicable",
+      "labelDe": "Nicht anwendbar",
+      "needs": "a reason"
+    }
+  ],
+  "items": []
+}

@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-06 21:32 UTC at code state `30132bb` with uncommitted changes.
-Last local commit `30132bb` (2026-12-06T22:30:06+01:00). Remote `develop` checked 2026-12-06 21:32 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
+Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted changes.
+Last local commit `6289358` (2026-12-06T22:32:34+01:00). Remote `develop` checked 2026-12-06 21:44 UTC: matches the local commit. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
@@ -47,6 +47,27 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 - [ ] Failures and limits are listed next to the successes: no evidence yet
 - [ ] The presentation view shows the time of the data and the state of the code: no evidence yet
 
+### Q1 Quality framework introduced: open (1 of 4 criteria have evidence)
+
+- [x] The reference standards are recorded with verified version, source, scope and access, and with what was not verified: `file:data/standards.json`, `file:research/sources/2026-12-06-standards-verification.md`
+- [ ] The register is part of the cockpit and shows, per requirement, the supported status, the evidence and the open deviations: no evidence yet
+- [ ] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, MISSING `check:CHK-open-science` (this check has never been run)
+- [ ] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, MISSING `file:ro-crate-metadata.json` (file is missing), `file:open-science/README.md`, MISSING `check:CHK-open-science` (this check has never been run)
+
+### Q2 Quality procedures checked: open (1 of 4 criteria have evidence)
+
+- [ ] References between questions, protocols, runs, findings, decisions, milestones, requirements and standards are checked automatically and none is broken: MISSING `check:CHK-traceability` (this check has never been run)
+- [ ] Every number of the findings is recomputed from the raw data by an automated test: MISSING `check:CHK-reproduce` (this check has never been run)
+- [ ] No status in the register goes beyond its evidence: MISSING `check:CHK-traceability` (this check has never been run)
+- [x] A second check of someone else's work is on record, with what was and what was not independent: `review:RV-001`
+
+### Q3 Quality procedures independently reviewed and improved: open (0 of 4 criteria have evidence)
+
+- [ ] A person who did not do the work has reviewed at least one area, and the review is on record: no evidence yet
+- [ ] What that review found is resolved or recorded as an open deviation: no evidence yet
+- [ ] A procedure was changed because of a recorded deviation, and the change is in the chronicle: no evidence yet
+- [ ] The owner has decided the release steps: authors named, preregistration and archive deposit done or declined: no evidence yet
+
 ## Hypotheses
 
 | ID | Hypothesis | Status | Findings |
@@ -62,12 +83,16 @@ A status of `supported` means that findings support it within their stated limit
 
 ## What has actually been executed
 
-Runs: 7 (4 research runs, the rest control cases). Findings: 4.
+Runs: 7 (4 research runs, the rest control cases or pilots). Findings: 4.
 
 | Check | Result | Code state | When |
 | --- | --- | --- | --- |
 | CHK-unit Unit tests: status logic, data integrity, measuring chain, reproducibility of findings | passed | `30132bb` | 2026-12-06 21:30 |
 | CHK-cockpit-browser Cockpit in the browser: real data in five views, roadmap agrees with the status logic, honest empty states, evidence links resolve | passed | `30132bb` + uncommitted | 2026-12-06 21:31 |
+
+## Quality
+
+16 reference standards with 36 requirements: 3 shown as met, 3 with a status the records do not support. Project requirements: 13 of 18 verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).
 
 ## Blockers
 
@@ -79,3 +104,8 @@ None.
 2. Should the paper's working title follow the project name (wetCell Clockwork) or stay 'Kepler's Clockwork'?
 3. Is there a moodboard or a set of visual references that may be analysed (outside the repository)?
 4. Who can take part in the pairwise comparisons, and when?
+5. Under which name should you be cited in CITATION.cff? Your ORCID iD is entered; the name is not, because you have not stated one for the repository.
+6. Do you confirm or correct the contributor roles proposed for you (QUALITY.md, section Contributions)?
+7. Who could review one area as a person who did not do the work (task QF.7)? Until then nothing can be shown as independently reviewed.
+8. Do you release the external steps, and when: preregistration of E1 to E9, an archive deposit with a DOI (it cannot be undone after 30 days)?
+9. Should a continuous-integration job run on GitHub? It needs an access token with the workflow scope; the example is in open-science/.

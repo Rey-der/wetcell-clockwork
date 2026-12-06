@@ -8,16 +8,33 @@
     "src/core/harmony.js and geometry.js exist but have no tests yet."
   ],
   "commands": [
-    {"cmd": "npm test", "what": "unit tests of core and cockpit logic"},
-    {"cmd": "npm run evaluate", "what": "evaluate milestones, append derived events, write data/derived/"},
-    {"cmd": "npm run docs", "what": "regenerate the status documents from data/"},
-    {"cmd": "npm run demo", "what": "serve the repository on http://127.0.0.1:4173/ (cockpit at /cockpit/, demo at /demo/)"}
+    {
+      "cmd": "npm test",
+      "what": "unit tests of core and cockpit logic"
+    },
+    {
+      "cmd": "npm run evaluate",
+      "what": "evaluate milestones, append derived events, write data/derived/"
+    },
+    {
+      "cmd": "npm run docs",
+      "what": "regenerate the status documents from data/"
+    },
+    {
+      "cmd": "npm run demo",
+      "what": "serve the repository on http://127.0.0.1:4173/ (cockpit at /cockpit/, demo at /demo/)"
+    }
   ],
   "blockers": [],
   "ownerQuestions": [
     "Which name should stand in the copyright line of LICENSE?",
     "Should the paper's working title follow the project name (wetCell Clockwork) or stay 'Kepler's Clockwork'?",
     "Is there a moodboard or a set of visual references that may be analysed (outside the repository)?",
-    "Who can take part in the pairwise comparisons, and when?"
+    "Who can take part in the pairwise comparisons, and when?",
+    "Under which name should you be cited in CITATION.cff? Your ORCID iD is entered; the name is not, because you have not stated one for the repository.",
+    "Do you confirm or correct the contributor roles proposed for you (QUALITY.md, section Contributions)?",
+    "Who could review one area as a person who did not do the work (task QF.7)? Until then nothing can be shown as independently reviewed.",
+    "Do you release the external steps, and when: preregistration of E1 to E9, an archive deposit with a DOI (it cannot be undone after 30 days)?",
+    "Should a continuous-integration job run on GitHub? It needs an access token with the workflow scope; the example is in open-science/."
   ]
 }

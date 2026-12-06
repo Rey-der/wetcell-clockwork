@@ -1,0 +1,69 @@
+{
+  "schema": "cw/contributions@1",
+  "note": "Who did what. Human contributions use the roles of CRediT (ANSI/NISO Z39.104-2022) and are proposals until the contributor confirms them. AI assistance is a separate record without roles: an AI tool is not a contributor in the sense of CRediT and not an author. The last list sorts the project's work into human conception, AI proposal, implementation and empirical validation.",
+  "creditRoles": ["Conceptualization", "Data curation", "Formal analysis", "Funding acquisition", "Investigation", "Methodology", "Project administration", "Resources", "Software", "Supervision", "Validation", "Visualization", "Writing – original draft", "Writing – review & editing"],
+  "people": [
+    {
+      "id": "P-001", "handle": "Rey-der", "name": null, "orcid": "https://orcid.org/0009-0003-8075-6720", "affiliation": null,
+      "confirmedByContributor": false,
+      "note": "Owner of the project and of the repository. The owner supplied the ORCID iD on 2026-12-06; it is entered as given, its check digit is verified by a test, and the ORCID record itself was not opened. Listed by GitHub handle because the owner has not stated a name for the repository. The roles below were proposed by the assistant from the briefs and must be confirmed or corrected by the owner.",
+      "roles": [
+        {"role": "Conceptualization", "what": "The idea of a deterministic layout system whose design profile is proposed by a multimodal model and calibrated by people; the research question; the requirement that hypotheses stay refutable.", "basis": "the layout briefs and the research brief of 2026-12-06", "evidence": [{"ref": "file:FABLE_ADAPTIVE_LAYOUT_PROMPT.md"}, {"ref": "file:ADAPTIVE_LAYOUT_REVIEW.md"}]},
+        {"role": "Methodology", "what": "The frame of the method: five architectures to compare, ablations, evaluation without an overall score, documented negative results, a research cockpit with evidence-based milestones, the terms repetition, counter-measurement and complementary perspective, the reference standards.", "basis": "the research, cockpit and standards briefs; the detailed protocols were proposed by the assistant", "evidence": [{"ref": "file:KEPLERS_CLOCKWORK_RESEARCH_COCKPIT_PROMPT.md"}]},
+        {"role": "Project administration", "what": "Direction and priorities: cockpit first, the repository's name, the decision to make it public.", "basis": "instructions of 2026-12-06", "evidence": [{"ref": "decision:D-009"}, {"ref": "decision:D-010"}]},
+        {"role": "Resources", "what": "The machine, the accounts and the repository.", "basis": "the work ran on the owner's machine and account", "evidence": []},
+        {"role": "Supervision", "what": "Oversight of the AI-assisted work through the briefs and their rules.", "basis": "the briefs", "evidence": []}
+      ],
+      "notRecorded": "Validation: as of 2026-12-06 no result, text or code of the project has been checked by the owner or any other person. Software, Formal analysis, Investigation, Visualization and Writing were carried out with AI assistance and are listed in the assistance record."
+    }
+  ],
+  "aiAssistance": [
+    {"id": "AI-001", "date": "2026-12-06", "tool": "Claude Code", "model": "Claude Fable 5.2", "modelId": "claude-fable-5-2", "versionNote": "model identifier as reported by the tool", "mode": "coordinating assistant working in the owner's session",
+      "tasks": ["integrated plan, hypotheses with thresholds, experimental protocol", "data model and status logic of the cockpit, command-line tools, generated documents", "demo section and native CSS baseline A2", "measuring chain for visible share: box method, pixel census, PNG decoder, evaluation, runner", "protocol P-VIS-1, execution of runs R-0001 to R-0007, findings F-001 to F-004, decision D-013", "standards register, requirements, traceability and open-science files", "review and integration of the sub-agents' work"],
+      "inputs": ["the owner's five briefs", "reports of the sub-agents listed below"],
+      "outputs": ["IMPLEMENTATION_PLAN.md", "research/HYPOTHESES.md", "research/EXPERIMENTAL_PROTOCOL.md", "cockpit/logic.js", "tools/", "experiments/", "demo/", "baselines/a2-native.css", "data/", "tests/unit/"],
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-002", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Sonnet (alias 'sonnet')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant",
+      "tasks": ["verification of scientific attributions against primary sources", "check which Anthropic programmes exist"],
+      "inputs": ["a list of candidate attributions; no project material"],
+      "outputs": ["research/sources/2026-12-06-credits-verification.md", "research/sources/2026-12-06-anthropic-programmes.md"],
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-003", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Sonnet (alias 'sonnet')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant",
+      "tasks": ["literature survey by web search and record lookups (abstract level)"],
+      "inputs": ["the research question and the seven parts of the experimental architecture"],
+      "outputs": ["the survey that research/STATE_OF_THE_ART.md and research/BIBLIOGRAPHY.bib are built on"],
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-004", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Opus (alias 'opus')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant",
+      "tasks": ["state of the art, novelty analysis and bibliography written from the survey and the verification record"],
+      "inputs": ["the survey of AI-003", "research/sources/2026-12-06-credits-verification.md", "the project's plan and hypotheses"],
+      "outputs": ["research/STATE_OF_THE_ART.md", "research/NOVELTY_ANALYSIS.md", "research/BIBLIOGRAPHY.bib"],
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-005", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Sonnet (alias 'sonnet')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant",
+      "tasks": ["cockpit interface and its browser tests"],
+      "inputs": ["the cockpit brief", "cockpit/logic.js and the data files"],
+      "outputs": ["cockpit/index.html", "cockpit/cockpit.css", "cockpit/app.js", "cockpit/demo-data/", "tests/browser/cockpit.spec.js"],
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-006", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Sonnet (alias 'sonnet')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant, without sight of baseline A2 or the measuring tools",
+      "tasks": ["breakpoint baseline A1"],
+      "inputs": ["demo/index.html and demo/base.css"],
+      "outputs": ["baselines/a1-breakpoints.css"],
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-007", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Sonnet (alias 'sonnet')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant",
+      "tasks": ["versions, sources, scope and access of the reference standards", "spot check of 20 bibliography entries against primary records"],
+      "inputs": ["the list of standards; 20 entry keys drawn with seed 1619"],
+      "outputs": ["research/sources/2026-12-06-standards-verification.md", "research/sources/2026-12-06-bibliography-spot-check.md"],
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-008", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Sonnet (alias 'sonnet')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant",
+      "tasks": ["audit of the owner's website for a later trial; kept outside the repository"],
+      "inputs": ["the owner's website workspace (private)"],
+      "outputs": ["a private audit note outside the repository"],
+      "humanDecision": "none yet: not reviewed by a person"}
+  ],
+  "classification": [
+    {"part": "Research question, goal, rules of conduct, choice of reference standards", "kind": "human conception", "by": ["P-001"], "validated": "set by the owner"},
+    {"part": "Hypotheses H1 to H6 with thresholds, experiments E1 to E9, protocol P-VIS-1", "kind": "AI proposal within the owner's frame", "by": ["AI-001"], "validated": "not yet reviewed by a person"},
+    {"part": "Cockpit, measuring chain, demo section, baselines", "kind": "implementation with AI assistance", "by": ["AI-001", "AI-005", "AI-006"], "validated": "automated tests only; not yet reviewed by a person"},
+    {"part": "Runs R-0001 to R-0007 and findings F-001 to F-004", "kind": "empirical validation by measurement, executed with AI assistance", "by": ["AI-001"], "validated": "reproducible from raw data by an automated test; counter-measured by a second method; not yet reviewed by a person"},
+    {"part": "State of the art, novelty analysis, bibliography, source records", "kind": "AI-assisted literature work at abstract level", "by": ["AI-002", "AI-003", "AI-004", "AI-007"], "validated": "20 of 163 entries re-checked by a second assistant; not yet reviewed by a person"}
+  ]
+}

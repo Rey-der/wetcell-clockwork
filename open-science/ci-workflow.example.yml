@@ -1,0 +1,32 @@
+# EXAMPLE, not active. GitHub runs workflows only from .github/workflows/. This file lives here because the
+# access token used for the project's automated pushes has no `workflow` scope, and that limit is respected.
+# To activate: copy to .github/workflows/ci.yml and push with a token that may change workflows.
+#
+# What it would check on every push and pull request:
+#   - unit tests: status logic, data integrity, measuring chain, traceability, repository hygiene,
+#     and the recomputation of every finding from the raw data (reproducibility of the analysis)
+#   - the cockpit in a real browser
+name: checks
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # evidence references name commits; the history must be there
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run evaluate -- --offline   # the cockpit reads the derived state
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env:
+          CW_BROWSER_CHANNEL: chromium

@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Results
 
-Data evaluated 2026-12-06 21:32 UTC at code state `30132bb` with uncommitted changes.
+Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted changes.
 
 Findings per hypothesis. Each finding is bounded and names its runs. Simulated or synthetic evidence never changes the status of a hypothesis.
 

@@ -3,6 +3,12 @@
 
 Newest first. Each entry: what was decided, why, what it would take to revisit.
 
+## D-014 A quality track in the roadmap; a status in the standards register is a claim that needs evidence (2026-12-06)
+
+The standards brief adds reference standards, traceability, contribution records and open-science files. They join the one roadmap as a second track, Q1 to Q3 (introduced, checked, independently reviewed and improved), computed from evidence like M0 to M5; the criteria of M0 to M5 are unchanged. The register uses seven statuses. Above 'implementation planned' a status counts only with evidence that resolves; 'met' also needs an acceptance criterion, no open deviation and a standard whose wording was read, so no requirement of a paid ISO standard can be shown as met; 'independently reviewed' needs a review by a person who did not do the work, which a second AI assistant is not. No conformity, certification or independent validation is stated anywhere. External steps (ORCID, preregistration, archive deposit, authors' names) are prepared and wait for the owner's release.
+
+Revisit: if the owner buys or supplies the text of a paid standard, if a person reviews an area, or if the owner releases an external step.
+
 ## D-013 Measurement basis for visible share: layout boxes, with the pixel census kept as counter-measurement (2026-12-06)
 
 The rule fixed in protocol P-VIS-1 is met: all control cases passed for both methods (F-001) and the methods agree within 0.02 on 100 % of 576 component-states, against a required 95 % (F-003). The box method MV-vis-dom becomes the basis for the visible share: it is cheaper and gives the supplementary measures. The pixel census MV-vis-pixel stays in use as the counter-measurement and is run again whenever a page gains what boxes cannot see: undeclared overlays, transforms, text that leaves its box.

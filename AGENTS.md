@@ -8,10 +8,10 @@
 
 ## One place per fact
 
-Status lives in `data/*.json`: tasks, milestones and their evidence, decisions, runs, findings, checks, events, reports, handover notes. The cockpit (`npm run cockpit`, then http://127.0.0.1:4173/cockpit/) shows it.
+Status lives in `data/*.json`: tasks, milestones and their evidence, decisions, runs, findings, checks, events, reports, handover notes, the standards register, requirements, contributions and reviews. The cockpit (`npm run cockpit`, then http://127.0.0.1:4173/cockpit/) shows it.
 
 - Change status by changing the data, then run `npm run evaluate` and `npm run docs`.
-- Never edit the generated files by hand: TASKS.md, PROJECT_STATE.md, HANDOVER.md, DECISION_LOG.md, research/RESULTS.md, research/EXPERIMENT_LOG.md, research/NEGATIVE_RESULTS.md.
+- Never edit the generated files by hand: TASKS.md, PROJECT_STATE.md, HANDOVER.md, DECISION_LOG.md, QUALITY.md, ro-crate-metadata.json, research/RESULTS.md, research/EXPERIMENT_LOG.md, research/NEGATIVE_RESULTS.md.
 - Record an executed test with `node tools/cockpit.mjs check --id ... --title ... --paths ... -- <command>`; record an event with `node tools/cockpit.mjs event ...`; write a summary with `node tools/cockpit.mjs report --session-end` before an interruption.
 - A milestone is reached by computation from evidence. There is no field to type it in.
 - Hand-written and authoritative: IMPLEMENTATION_PLAN.md (scope, packages, acceptance), ARCHITECTURE.md, research/HYPOTHESES.md (thresholds), research/EXPERIMENTAL_PROTOCOL.md, BENCHMARKS.md, SCIENTIFIC_CREDITS.md.
@@ -29,6 +29,9 @@ Do not copy a fact into a second file. Link to it.
 - Simulated preference data is labelled as simulated wherever it appears.
 - The repository is public (released by the owner on 6 Dec 2026): every push is published at once. Nothing from the owner's website, no private moodboard, no credential and no personal data enters it. Check each commit for such material before pushing.
 - No application to any programme is submitted by an agent.
+- A status in the standards register is a claim. Enter one only with the evidence that carries it; never write that the project conforms to a standard, is certified or was independently validated. A check by another AI assistant is recorded as a review that is not independent.
+- People are named only as they named themselves. AI assistance is recorded in `data/contributions.json` (model, tasks, inputs, outputs, human decision) and never as an author or a CRediT role.
+- External registrations and deposits (preregistration, DOI archive, continuous-integration job, anything under another account) are prepared and wait for the owner's explicit release.
 
 ## Code
 

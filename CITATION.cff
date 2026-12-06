@@ -1,0 +1,27 @@
+# Citation metadata, Citation File Format 1.2.0.
+# The author is listed by GitHub handle and the ORCID iD the owner supplied; the owner has not stated a
+# name for the repository yet. There is no DOI and no release yet;
+# what is prepared and what waits for the owner's release is listed in open-science/README.md.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "wetCell Clockwork"
+type: software
+abstract: >-
+  A deterministic adaptive layout engine for the web and a research project around it (working
+  title: Kepler's Clockwork). A multimodal model proposes an explicit design profile at development
+  time, a small engine chooses among admissible arrangements with hard rules first, and people
+  calibrate the profile. The repository holds the engine in progress, a research cockpit, the
+  measuring chain, protocols, raw data and bounded findings. Early research prototype.
+authors:
+  - alias: "Rey-der"
+    orcid: "https://orcid.org/0009-0003-8075-6720"
+    website: "https://github.com/Rey-der"
+repository-code: "https://github.com/Rey-der/wetcell-clockwork"
+license: MIT
+version: 0.1.0
+keywords:
+  - responsive layout
+  - deterministic layout engine
+  - design systems
+  - multimodal models
+  - research software

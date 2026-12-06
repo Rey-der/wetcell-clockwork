@@ -6,14 +6,16 @@ import {existsSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadRaw} from '../../tools/cockpit.mjs';
-import {buildDb, compareMethods} from '../../cockpit/logic.js';
+import {buildDb, compareMethods, allEvidenceRefs} from '../../cockpit/logic.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const raw = loadRaw(ROOT), db = buildDb(raw);
 const unique = (list, what) => assert.equal(new Set(list).size, list.length, `${what}: duplicate id in ${list.filter((x, i) => list.indexOf(x) !== i)}`);
 
 test('ids are unique', () => {
-  for (const name of ['questions', 'methods', 'protocols', 'tasks', 'milestones', 'decisions', 'events', 'reports']) unique(raw[name].items.map(x => x.id), name);
+  for (const name of ['questions', 'methods', 'protocols', 'tasks', 'milestones', 'decisions', 'events', 'reports', 'standards', 'requirements', 'reviews']) unique(raw[name].items.map(x => x.id), name);
+  unique(raw.standards.items.flatMap(s => s.requirements.map(r => r.id)), 'requirements of standards');
+  unique([...raw.contributions.people, ...raw.contributions.aiAssistance].map(x => x.id), 'contributions');
   unique(raw.milestones.items.flatMap(m => m.criteria.map(c => c.id)), 'criteria');
   unique(raw.runs.map(r => r.id), 'runs');
 });
@@ -42,14 +44,15 @@ test('references between records resolve', () => {
 });
 
 test('evidence references have a known kind and point to existing records or files', () => {
-  const refs = [...raw.milestones.items.flatMap(m => m.criteria.flatMap(c => c.evidence)), ...raw.tasks.items.flatMap(t => t.evidence || []), ...raw.events.items.flatMap(e => e.evidence || [])];
-  for (const {ref} of refs) {
+  for (const ref of allEvidenceRefs(db)) {
     const [kind, ...rest] = ref.split(':'), id = rest.join(':');
-    assert.ok(['file', 'commit', 'check', 'run', 'finding', 'decision'].includes(kind), `unknown kind in ${ref}`);
+    assert.ok(['file', 'commit', 'check', 'run', 'finding', 'decision', 'task', 'review'].includes(kind), `unknown kind in ${ref}`);
     if (kind === 'file') assert.ok(existsSync(join(ROOT, id)), `missing file ${id}`);
     if (kind === 'decision') assert.ok(db.decisions.has(id), `unknown decision ${id}`);
     if (kind === 'run') assert.ok(db.runs.has(id), `unknown run ${id}`);
     if (kind === 'finding') assert.ok(db.findingById.has(id), `unknown finding ${id}`);
+    if (kind === 'task') assert.ok(db.taskById.has(id), `unknown task ${id}`);
+    if (kind === 'review') assert.ok(db.reviews.has(id), `unknown review ${id}`);
   }
 });
 
@@ -71,7 +74,7 @@ test('every method can be compared with its counter-check', () => {
 
 test('generated documents are not hand-edited: they carry the generator mark', async () => {
   const {readFileSync} = await import('node:fs');
-  for (const file of ['TASKS.md', 'PROJECT_STATE.md', 'HANDOVER.md', 'DECISION_LOG.md', 'research/RESULTS.md', 'research/EXPERIMENT_LOG.md', 'research/NEGATIVE_RESULTS.md']) {
+  for (const file of ['TASKS.md', 'PROJECT_STATE.md', 'HANDOVER.md', 'DECISION_LOG.md', 'research/RESULTS.md', 'research/EXPERIMENT_LOG.md', 'research/NEGATIVE_RESULTS.md', 'QUALITY.md']) {
     assert.match(readFileSync(join(ROOT, file), 'utf8'), /^<!-- Generated from data\//, file);
   }
 });

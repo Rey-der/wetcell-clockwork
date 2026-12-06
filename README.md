@@ -13,8 +13,9 @@ The research question: can multimodal foundation models discover, formulate and 
 Requires Node 22 or newer. No install is needed to run the engine or the unit tests.
 
 ```sh
-npm test            # unit tests of the core (node:test)
-npm run demo        # serves the demo on http://127.0.0.1:4173/demo/
+npm test            # unit tests (node:test): engine core, status logic, data, reproducibility
+npm run demo        # serves the repository: demo at http://127.0.0.1:4173/demo/, research cockpit at /cockpit/
+npm run status      # the current state in a few lines, computed from data/
 npm install         # only for the browser tests (Playwright)
 npm run test:browser
 ```
@@ -28,7 +29,14 @@ npm run test:browser
 | how the system is built | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | the research frame | [research/RESEARCH_AGENDA.md](research/RESEARCH_AGENDA.md), [research/HYPOTHESES.md](research/HYPOTHESES.md) |
 | whose work this builds on | [SCIENTIFIC_CREDITS.md](SCIENTIFIC_CREDITS.md) |
+| results, runs and what did not work | [research/RESULTS.md](research/RESULTS.md), [research/EXPERIMENT_LOG.md](research/EXPERIMENT_LOG.md), [research/NEGATIVE_RESULTS.md](research/NEGATIVE_RESULTS.md) |
+| reference standards, traceability, who did what | [QUALITY.md](QUALITY.md) |
+| how to cite, and what is prepared for archiving | [CITATION.cff](CITATION.cff), [open-science/README.md](open-science/README.md) |
 | rules for people and agents who change the code | [AGENTS.md](AGENTS.md) |
+
+## AI assistance and review
+
+Most of the code, the texts and the analyses in this repository were written with AI assistance (Claude models in Claude Code), under the owner's briefs. Which model did what, from which inputs, is recorded in `data/contributions.json` and shown in [QUALITY.md](QUALITY.md). An AI tool is not listed as an author or as a contributor. As of this state no person has reviewed the results; the quality register therefore shows nothing as independently reviewed, and it makes no statement of conformity with any standard.
 
 ## Licence
 

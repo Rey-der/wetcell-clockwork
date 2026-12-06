@@ -1,0 +1,7 @@
+{
+  "schema": "cw/reviews@1",
+  "note": "Checks of one party's work by another. 'independent' is true only for a person who did not do the work and is named; a second AI assistant from the same model family is a second check, not an independent review, and cannot lift a requirement to 'independently reviewed'. Fields: id, date, subject, reviewerKind (person|ai-assistant), reviewer, independent, independence, scope, outcome, record.",
+  "items": [
+    {"id": "RV-001", "date": "2026-12-06", "subject": "research/BIBLIOGRAPHY.bib", "reviewerKind": "ai-assistant", "reviewer": "AI-007", "independent": false, "independence": "A separate assistant instance without access to the author's reasoning looked each entry up at its primary record. Same model family as the author; no person involved.", "scope": "20 of 163 entries, drawn by a shuffle with seed 1619; every field compared with Crossref, arXiv, the GitHub interface or the publisher's page", "outcome": "20 match, 0 differ, 0 could not be checked. Notes: one online-first year, three entries with omitted volume or pages, one page without an author line.", "record": "research/sources/2026-12-06-bibliography-spot-check.md"}
+  ]
+}

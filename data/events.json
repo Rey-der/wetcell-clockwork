@@ -16,7 +16,10 @@
     "counter-contradiction",
     "hypothesis-refuted",
     "hypothesis-supported",
-    "run-invalid"
+    "run-invalid",
+    "quality-deviation",
+    "quality-validation",
+    "method-improvement"
   ],
   "reportable": [
     "direction-change",
@@ -31,7 +34,10 @@
     "counter-contradiction",
     "hypothesis-refuted",
     "hypothesis-supported",
-    "run-invalid"
+    "run-invalid",
+    "quality-deviation",
+    "quality-validation",
+    "method-improvement"
   ],
   "items": [
     {
@@ -303,6 +309,120 @@
       "uncertainty": "Exploratory: seen after the run, no threshold fixed beforehand; one author's stylesheet.",
       "consequence": "This is a concrete case the engine has to solve: priority before proportion in low windows.",
       "next": "Fix it as a measure in a protocol before using it as a claim; then test the engine against it."
+    },
+    {
+      "id": "EV-STD-FAIR4RS.F2-unsupported-partially-implemented",
+      "at": "2026-12-06T21:44:13.134Z",
+      "type": "quality-deviation",
+      "title": "STD-FAIR4RS.F2: the status 'partially-implemented' is not supported",
+      "derived": true,
+      "subject": "STD-FAIR4RS.F2",
+      "question": "Does the record support the status of STD-FAIR4RS.F2 (FAIR4RS Principles 1.0)?",
+      "change": "Claimed 'partially-implemented', shown as 'applicability-checked': evidence does not count: file:ro-crate-metadata.json (file is missing).",
+      "evidence": [
+        {
+          "ref": "file:CITATION.cff"
+        },
+        {
+          "ref": "file:ro-crate-metadata.json"
+        },
+        {
+          "ref": "check:CHK-unit"
+        }
+      ],
+      "uncertainty": "The requirement text is the project's own statement of what the standard asks for.",
+      "consequence": "The register shows the supported status, not the claimed one.",
+      "next": "Supply the evidence or lower the claim."
+    },
+    {
+      "id": "EV-STD-FAIR4RS.R1.1-requirement-met",
+      "at": "2026-12-06T21:44:13.134Z",
+      "type": "quality-validation",
+      "title": "STD-FAIR4RS.R1.1 shown as met",
+      "derived": true,
+      "subject": "STD-FAIR4RS.R1.1",
+      "question": "Is the requirement STD-FAIR4RS.R1.1 of FAIR4RS Principles 1.0 met?",
+      "change": "The software is given a clear and accessible licence. Acceptance: LICENSE exists at the root and the same licence is named in the metadata files (checked by tests/unit/open-science.test.js).",
+      "evidence": [
+        {
+          "ref": "file:LICENSE"
+        },
+        {
+          "ref": "file:CITATION.cff"
+        },
+        {
+          "ref": "check:CHK-unit"
+        }
+      ],
+      "uncertainty": "This is one requirement as the project states it. It is not conformity with the standard and was not checked by an independent person unless the status says so.",
+      "consequence": "The requirement counts as met while its evidence holds.",
+      "next": "An independent review would be the next level."
+    },
+    {
+      "id": "EV-STD-DFG.g13-requirement-met",
+      "at": "2026-12-06T21:44:13.134Z",
+      "type": "quality-validation",
+      "title": "STD-DFG.g13 shown as met",
+      "derived": true,
+      "subject": "STD-DFG.g13",
+      "question": "Is the requirement STD-DFG.g13 of DFG Code of Conduct met?",
+      "change": "Software programmed for the research is made publicly available with its source code and an appropriate licence. Acceptance: The repository is public and LICENSE is at its root.",
+      "evidence": [
+        {
+          "ref": "file:LICENSE"
+        },
+        {
+          "ref": "decision:D-009"
+        }
+      ],
+      "uncertainty": "This is one requirement as the project states it. It is not conformity with the standard and was not checked by an independent person unless the status says so.",
+      "consequence": "The requirement counts as met while its evidence holds.",
+      "next": "An independent review would be the next level."
+    },
+    {
+      "id": "EV-STD-ROCRATE.r1-unsupported-partially-implemented",
+      "at": "2026-12-06T21:44:13.134Z",
+      "type": "quality-deviation",
+      "title": "STD-ROCRATE.r1: the status 'partially-implemented' is not supported",
+      "derived": true,
+      "subject": "STD-ROCRATE.r1",
+      "question": "Does the record support the status of STD-ROCRATE.r1 (RO-Crate 1.3)?",
+      "change": "Claimed 'partially-implemented', shown as 'applicability-checked': evidence does not count: file:ro-crate-metadata.json (file is missing).",
+      "evidence": [
+        {
+          "ref": "file:ro-crate-metadata.json"
+        },
+        {
+          "ref": "check:CHK-unit"
+        }
+      ],
+      "uncertainty": "The requirement text is the project's own statement of what the standard asks for.",
+      "consequence": "The register shows the supported status, not the claimed one.",
+      "next": "Supply the evidence or lower the claim."
+    },
+    {
+      "id": "EV-STD-CREDIT.r2-requirement-met",
+      "at": "2026-12-06T21:44:13.134Z",
+      "type": "quality-validation",
+      "title": "STD-CREDIT.r2 shown as met",
+      "derived": true,
+      "subject": "STD-CREDIT.r2",
+      "question": "Is the requirement STD-CREDIT.r2 of CRediT, ANSI/NISO Z39.104-2022 met?",
+      "change": "AI tools are not listed as authors or given contributor roles; their use is recorded separately. Acceptance: No AI tool appears among the authors of CITATION.cff or among the people of data/contributions.json (checked by tests/unit/open-science.test.js).",
+      "evidence": [
+        {
+          "ref": "file:data/contributions.json"
+        },
+        {
+          "ref": "file:CITATION.cff"
+        },
+        {
+          "ref": "check:CHK-unit"
+        }
+      ],
+      "uncertainty": "This is one requirement as the project states it. It is not conformity with the standard and was not checked by an independent person unless the status says so.",
+      "consequence": "The requirement counts as met while its evidence holds.",
+      "next": "An independent review would be the next level."
     }
   ]
 }
