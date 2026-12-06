@@ -1,0 +1,15 @@
+{
+  "schema": "cw/project@1",
+  "demo": true,
+  "name": "Demo: an invented research project",
+  "workingTitle": "Demo cockpit data",
+  "tagline": "Illustrative data, not project results",
+  "repository": "https://example.invalid/demo-project",
+  "goal": "Demo: this goal is invented so that every state of the cockpit can be seen: reached and open milestones, runs, findings, a failed check and a report.",
+  "approach": [
+    "Demo: state a claim and what would refute it before any run.",
+    "Demo: measure with one method and check with a second one.",
+    "Demo: record every outcome, including the negative ones."
+  ],
+  "limitsDoc": "cockpit/demo-data/LIMITATIONS.md"
+}

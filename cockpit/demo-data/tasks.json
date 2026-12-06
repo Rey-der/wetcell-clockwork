@@ -1,0 +1,93 @@
+{
+  "schema": "cw/tasks@1",
+  "demo": true,
+  "statuses": [
+    "planned",
+    "ready",
+    "in progress",
+    "in review",
+    "done",
+    "blocked",
+    "dropped"
+  ],
+  "items": [
+    {
+      "id": "DT-1",
+      "title": "Demo: set up the invented project",
+      "group": "infrastructure",
+      "status": "done",
+      "dependsOn": [],
+      "evidence": [
+        {
+          "ref": "file:README.md"
+        }
+      ],
+      "demo": true
+    },
+    {
+      "id": "DT-2",
+      "title": "Demo: a task marked done without any evidence",
+      "group": "research",
+      "status": "done",
+      "dependsOn": [],
+      "evidence": [],
+      "demo": true
+    },
+    {
+      "id": "DT-3",
+      "title": "Demo: write the demo protocol",
+      "group": "research",
+      "status": "done",
+      "dependsOn": [],
+      "evidence": [
+        {
+          "ref": "decision:DD-1"
+        }
+      ],
+      "demo": true
+    },
+    {
+      "id": "DT-4",
+      "title": "Demo: run the pilot",
+      "group": "research",
+      "status": "in progress",
+      "dependsOn": [
+        "DT-3"
+      ],
+      "evidence": [],
+      "demo": true
+    },
+    {
+      "id": "DT-5",
+      "title": "Demo: build the pixel counter",
+      "group": "engine",
+      "status": "ready",
+      "dependsOn": [
+        "DT-3"
+      ],
+      "evidence": [],
+      "demo": true
+    },
+    {
+      "id": "DT-6",
+      "title": "Demo: wait for a licence answer",
+      "group": "infrastructure",
+      "status": "blocked",
+      "dependsOn": [],
+      "evidence": [],
+      "note": "Demo: waiting for an invented answer",
+      "demo": true
+    },
+    {
+      "id": "DT-7",
+      "title": "Demo: write the summary",
+      "group": "research",
+      "status": "planned",
+      "dependsOn": [
+        "DT-4"
+      ],
+      "evidence": [],
+      "demo": true
+    }
+  ]
+}

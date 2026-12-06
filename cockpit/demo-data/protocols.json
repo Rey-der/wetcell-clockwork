@@ -1,0 +1,65 @@
+{
+  "schema": "cw/protocols@1",
+  "demo": true,
+  "items": [
+    {
+      "id": "DP-1",
+      "version": 2,
+      "fixedOn": "2026-01-15",
+      "demo": true,
+      "title": "Demo: label visibility at fixed widths",
+      "questions": [
+        "DMQ-visible"
+      ],
+      "hypotheses": [
+        "DH1",
+        "DH2"
+      ],
+      "purpose": "Demo: an invented protocol that shows the full structure.",
+      "hypothesis": "Demo: the label stays fully visible at every sampled width.",
+      "counterHypothesis": "Demo: at least one width hides part of the label.",
+      "variants": [
+        {
+          "id": "V1",
+          "what": "Demo: widget with a fixed label"
+        },
+        {
+          "id": "V2",
+          "what": "Demo: widget with a wrapping label"
+        }
+      ],
+      "primaryMeasure": {
+        "method": "DM-boxes",
+        "definition": "Demo: smallest visible share per width."
+      },
+      "supplementaryMeasures": [
+        "Demo: horizontal overflow in px"
+      ],
+      "counterMeasurement": {
+        "method": "DM-pixels",
+        "kind": "counter-measurement",
+        "definition": "Demo: the same share from a pixel count."
+      },
+      "tolerances": {
+        "methodAgreement": "Demo: shares differ by at most 0.02",
+        "practicalDifference": "Demo: 10 percentage points"
+      },
+      "decisionRules": [
+        "Demo: the box method becomes the basis if both methods agree on 95 % of the widths.",
+        "Demo: report the difference with a bootstrap interval."
+      ],
+      "cases": {
+        "controls": "Demo: three constructed cases",
+        "pilot": "Demo: 12 widths, not counted",
+        "comparison": "Demo: 40 widths"
+      },
+      "order": "Demo: shuffled with a fixed seed",
+      "repetition": "Demo: run twice",
+      "abortRule": "Demo: invalid if a control case fails",
+      "outliers": "none removed",
+      "environment": "Demo: recorded in the run",
+      "sampleSizeNote": "Demo: 40 widths of one widget",
+      "doc": null
+    }
+  ]
+}

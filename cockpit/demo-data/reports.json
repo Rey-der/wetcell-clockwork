@@ -1,0 +1,23 @@
+{
+  "schema": "cw/reports@1",
+  "demo": true,
+  "settings": {
+    "experimentsPerReport": 3,
+    "minutesPerReport": 60
+  },
+  "items": [
+    {
+      "id": "DREP-001",
+      "at": "2026-02-03T12:00:00Z",
+      "reason": "Demo: end of session",
+      "covers": [
+        "EV-DM0-reached-v1-0",
+        "EV-DH2-refutes-DF-2-v1",
+        "EV-DF-3-v1-contradicts-DF-1"
+      ],
+      "title": "Demo: 3 reportable events",
+      "text": "### Demo: DM0 reached\n\n- Question: Demo: is DM0 reached?\n- Change: Demo: all 2 criteria have valid evidence.\n- Next: Demo: work on DM1.\n\n### Demo: DH2 contradicted\n\n- Question: Demo: does the widget never cause a scrollbar?\n- Change: Demo: an overflow appeared at 6 of 40 widths.\n\n### Demo: DF-3 contradicts DF-1\n\n- Change: Demo: the pixel census gave a smaller share on two widths.",
+      "demo": true
+    }
+  ]
+}

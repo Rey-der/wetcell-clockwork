@@ -4,13 +4,17 @@
 // Principles:
 //   - A milestone is reached by computation from evidence, never by a typed status.
 //   - Evidence must resolve to a record that exists and is valid, and must be of a kind the criterion allows.
-//   - A synthetic control case validates a measuring chain; it cannot satisfy a research criterion.
+//   - A synthetic control case validates a measuring chain and a pilot checks a procedure; neither can satisfy a
+//     research criterion or count as an experiment.
 //   - A hypothesis has no stored status: it follows from findings, and "supported" never means "confirmed".
 //   - Derived events have deterministic ids, so evaluating twice never reports twice.
 
 export const DATA_FILES = Object.freeze(['project', 'questions', 'methods', 'protocols', 'tasks', 'milestones', 'decisions', 'findings', 'checks', 'events', 'reports', 'handover']);
 
 const byId = list => new Map((list || []).map(x => [x.id, x]));
+
+/** Kinds of evidence that validate the instrument or the procedure and are never a research result. */
+export const NOT_RESEARCH = Object.freeze({'synthetic-control': 'a synthetic control case', pilot: 'a pilot run'});
 
 /**
  * @param {Record<string, any>} raw  one entry per data file ({items: [...]}), plus `runs` (array) and `derived`
@@ -80,9 +84,11 @@ export function evaluateCriterion(db, criterion) {
     if (r.ok && criterion.allowed && !criterion.allowed.includes(r.kind)) return {...r, ok: false, why: `evidence of kind '${r.kind}' does not count here (needed: ${criterion.allowed.join(' or ')})`};
     if (r.ok && r.kind === 'run') {
       if (r.record.evidenceKind === 'synthetic-control' && !criterion.acceptsSyntheticControl) return {...r, ok: false, why: 'a synthetic control case cannot satisfy this criterion'};
+      if (r.record.evidenceKind === 'pilot' && !criterion.acceptsPilot) return {...r, ok: false, why: 'a pilot run checks the procedure; it cannot satisfy this criterion'};
       if (criterion.requiresCheckKind && r.record.checkKind !== criterion.requiresCheckKind) return {...r, ok: false, why: `needs a ${criterion.requiresCheckKind}; this run is labelled '${r.record.checkKind || 'none'}'`};
     }
     if (r.ok && r.kind === 'finding' && r.record.evidenceKind === 'synthetic-control' && !criterion.acceptsSyntheticControl) return {...r, ok: false, why: 'a finding from a synthetic control case cannot satisfy this criterion'};
+    if (r.ok && r.kind === 'finding' && r.record.evidenceKind === 'pilot' && !criterion.acceptsPilot) return {...r, ok: false, why: 'a finding from a pilot run cannot satisfy this criterion'};
     return r;
   });
   const met = evidence.length > 0 && evidence.every(e => e.ok);
@@ -234,7 +240,7 @@ export function unreportedEvents(db) {
 export function reportDue(db, when) {
   const pending = unreportedEvents(db), reportable = pending.filter(e => db.eventTypes.includes(e.type)), other = pending.filter(e => !db.eventTypes.includes(e.type));
   const last = db.reports[db.reports.length - 1], since = last ? Date.parse(last.at) : -Infinity;
-  const experiments = db.runList.filter(r => r.validity === 'valid' && r.evidenceKind !== 'synthetic-control' && Date.parse(r.at || 0) > since).length;
+  const experiments = db.runList.filter(r => r.validity === 'valid' && !(r.evidenceKind in NOT_RESEARCH) && Date.parse(r.at || 0) > since).length;
   const minutes = last ? (Date.parse(when.now) - since) / 60000 : Infinity;
   if (when.sessionEnd && pending.length) return {due: true, reason: 'end of session', reportable, other};
   if (!reportable.length) return {due: false, reason: 'no new reportable event', reportable, other};
@@ -265,7 +271,7 @@ export function overview(db) {
     roadmap, next: nextTask(db), blockers: [...(db.handover.blockers || []), ...tasks.filter(t => t.status === 'blocked').map(t => `${t.id}: ${t.note || t.title}`)],
     tasks: {total: tasks.length, done: count('done'), inProgress: count('in progress'), ready: count('ready'), blocked: count('blocked'), flagged: tasks.filter(t => t.doneWithoutEvidence).map(t => t.id)},
     hypotheses: [...db.questions.values()].filter(q => q.kind === 'hypothesis').map(q => ({id: q.id, title: q.title, ...hypothesisStatus(db, q.id)})),
-    runs: {total: db.runList.length, valid: db.runList.filter(r => r.validity === 'valid').length, research: db.runList.filter(r => r.validity === 'valid' && r.evidenceKind !== 'synthetic-control').length},
+    runs: {total: db.runList.length, valid: db.runList.filter(r => r.validity === 'valid').length, research: db.runList.filter(r => r.validity === 'valid' && !(r.evidenceKind in NOT_RESEARCH)).length},
     findings: db.findings.length, meta: db.derived.meta || null,
   };
 }

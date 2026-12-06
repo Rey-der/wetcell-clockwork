@@ -1,0 +1,63 @@
+{
+  "schema": "cw/questions@1",
+  "items": [
+    {
+      "id": "DQ",
+      "kind": "research-question",
+      "title": "Demo: does the invented widget keep its label visible?",
+      "text": "Demo: does an invented widget keep its label visible when the window shrinks? (Illustrative question, not the project question.)",
+      "demo": true
+    },
+    {
+      "id": "DH1",
+      "kind": "hypothesis",
+      "parent": "DQ",
+      "title": "Demo: label stays visible",
+      "claim": "Demo: the label of the invented widget is fully visible down to 320 px.",
+      "prediction": "Demo: at least 95 % of the sampled widths show the whole label.",
+      "refutedIf": "Demo: fewer than 95 % show the whole label.",
+      "protocols": [
+        "DP-1"
+      ],
+      "demo": true
+    },
+    {
+      "id": "DH2",
+      "kind": "hypothesis",
+      "parent": "DQ",
+      "title": "Demo: no scrollbar appears",
+      "claim": "Demo: the invented widget never causes a horizontal scrollbar.",
+      "prediction": "Demo: zero horizontal overflow in every sampled width.",
+      "refutedIf": "Demo: any overflow above 1 px.",
+      "protocols": [
+        "DP-1"
+      ],
+      "demo": true
+    },
+    {
+      "id": "DH3",
+      "kind": "hypothesis",
+      "parent": "DQ",
+      "title": "Demo: an open hypothesis",
+      "claim": "Demo: this hypothesis has no finding yet.",
+      "prediction": "Demo: not yet tested.",
+      "refutedIf": "Demo: not yet defined.",
+      "protocols": [],
+      "demo": true
+    },
+    {
+      "id": "DMQ-visible",
+      "kind": "measurement-question",
+      "title": "Demo: is the label visible?",
+      "text": "Demo: how much of the label is visible in the viewport?",
+      "demo": true
+    },
+    {
+      "id": "DMQ-speed",
+      "kind": "measurement-question",
+      "title": "Demo: how fast is it?",
+      "text": "Demo: how long does the invented widget take to draw?",
+      "demo": true
+    }
+  ]
+}

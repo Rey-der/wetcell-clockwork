@@ -43,15 +43,16 @@
       "decision": "pilot",
       "decisionReason": "cheap and exact for declared covers; adopted as the basis only if the pixel census agrees (protocol P-VIS-1)",
       "controlCases": [
-        {"id": "valid", "description": "a component fully inside the viewport, nothing on top: expected share 1"},
-        {"id": "violated", "description": "a component half below the bottom edge and partly under a fixed bar: expected share from construction"},
-        {"id": "near-tolerance", "description": "a component clipped by 2 % and by 3 % of its area: the method must separate the two around the tolerance"}
+        {"id": "valid", "description": "a box fully inside the viewport, nothing on top: expected share 1.00"},
+        {"id": "violated", "description": "three boxes: 30 of 100 rows under a fixed bar (0.70); 100 of 200 rows below the bottom edge (0.50); a box sized and placed by the viewport height, half below the edge (0.50)"},
+        {"id": "near-tolerance", "description": "two boxes clipped by 2 % (0.98) and by 3 % (0.97) at the bottom edge: the method must give both within 0.005 and tell them apart"}
       ],
-      "implementation": null
+      "implementation": {"measure": "experiments/visibility.js (measureBoxes)", "runner": "experiments/vis.mjs", "controls": "experiments/fixtures/visibility-controls.html"}
     },
     {
       "id": "MV-vis-pixel",
-      "version": 1,
+      "version": 2,
+      "changes": [{"version": 2, "date": "2026-12-06", "text": "Before any run: the denominator is counted in a picture of the whole page with the declared covers hidden, not taken from a layout box. The method now uses no layout box for its value."}],
       "title": "Visible share of a component by pixel census",
       "question": "MQ-geometry",
       "source": "own derivation; a rendering-based check in the spirit of visual regression testing",
@@ -59,22 +60,22 @@
         "name": "visible share of a component in the first viewport",
         "kind": "direct",
         "unit": "share of the component's pixels, 0..1",
-        "calculation": "the component is painted in a unique flat colour by a test stylesheet; pixels of that colour in a screenshot of the viewport, divided by the pixel count of the component's full box",
+        "calculation": "the component is painted in a unique flat colour by a test stylesheet; pixels of that colour in a picture of the viewport, divided by the pixels of that colour in a picture of the whole page taken with the declared covers hidden",
         "direction": "higher is better",
         "validity": "opaque components; counts whatever is really painted on top, declared or not"
       },
       "procedure": {
         "tool": "Playwright screenshot (PNG), pixel count in Node",
         "inputs": "as MV-vis-dom, plus a test stylesheet that flattens the component to one colour",
-        "conditions": "device scale factor 1, anti-aliasing excluded by counting exact colour matches inside the box and comparing with the integer box area",
+        "conditions": "device scale factor 1, scroll position 0, animations off; only exact colour matches are counted, so blended edge pixels drop out of both pictures alike; layout boxes are read before and after only to show that the stylesheet moved nothing",
         "evaluation": "per component and state one number"
       },
       "error": {
         "resolution": "one pixel; for a 200 × 100 box about 0.00005, at box edges up to (perimeter / area)",
         "scatter": "none expected; to be confirmed by repetition",
-        "confounders": "sub-pixel box edges, anti-aliased borders, the test stylesheet may change the layout if it touches more than colour",
-        "systematic": "undercounts by the edge pixels of fractional boxes",
-        "effort": "medium: one screenshot and a pixel pass per component and state"
+        "confounders": "sub-pixel box edges, anti-aliased borders, the test stylesheet may change the layout if it touches more than colour, a whole-page capture that changes the viewport would change viewport-sized content (control case vh-half), content of another component painted on top lowers both counts alike",
+        "systematic": "edge pixels of fractional boxes are counted in neither picture; a component hidden behind undeclared content everywhere has no pixels and gives no value",
+        "effort": "medium: two pictures and a pixel pass per state"
       },
       "tolerance": "as MV-vis-dom",
       "counterCheck": {
@@ -86,10 +87,10 @@
       "decisionReason": "slower, but sees real paint; serves as the counter-measurement for the box method",
       "controlCases": [
         {"id": "valid", "description": "as MV-vis-dom"},
-        {"id": "violated", "description": "as MV-vis-dom"},
+        {"id": "violated", "description": "as MV-vis-dom; the viewport-sized box also shows that photographing the whole page does not change the layout"},
         {"id": "near-tolerance", "description": "as MV-vis-dom"}
       ],
-      "implementation": null
+      "implementation": {"measure": "experiments/visibility.js (censusStyles) and experiments/png.js", "runner": "experiments/vis.mjs", "controls": "experiments/fixtures/visibility-controls.html", "tests": "tests/unit/vis-measure.test.js"}
     },
     {
       "id": "MV-geo-predict",

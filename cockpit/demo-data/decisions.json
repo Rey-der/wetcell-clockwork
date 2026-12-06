@@ -1,0 +1,17 @@
+{
+  "schema": "cw/decisions@1",
+  "demo": true,
+  "items": [
+    {
+      "id": "DD-1",
+      "date": "2026-01-14",
+      "title": "Demo: the box method is the basis",
+      "text": "Demo: an invented decision with an invented reason.",
+      "revisit": "Demo: if the pixel counter disagrees",
+      "basedOn": [
+        "file:README.md"
+      ],
+      "demo": true
+    }
+  ]
+}

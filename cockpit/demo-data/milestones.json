@@ -1,0 +1,167 @@
+{
+  "schema": "cw/milestones@1",
+  "demo": true,
+  "evidenceKinds": {},
+  "items": [
+    {
+      "id": "DM0",
+      "title": "Demo: cockpit visible",
+      "criteriaVersion": 1,
+      "dependsOn": [],
+      "criteria": [
+        {
+          "id": "DM0.c1",
+          "text": "Demo: the cockpit starts and shows data",
+          "allowed": [
+            "check"
+          ],
+          "evidence": [
+            {
+              "ref": "check:DC-start"
+            }
+          ]
+        },
+        {
+          "id": "DM0.c2",
+          "text": "Demo: a source file exists",
+          "allowed": [
+            "file"
+          ],
+          "evidence": [
+            {
+              "ref": "file:README.md"
+            }
+          ]
+        }
+      ],
+      "demo": true
+    },
+    {
+      "id": "DM1",
+      "title": "Demo: measurement basis defined",
+      "criteriaVersion": 1,
+      "dependsOn": [
+        "DM0"
+      ],
+      "criteria": [
+        {
+          "id": "DM1.c1",
+          "text": "Demo: control cases have been run",
+          "allowed": [
+            "run"
+          ],
+          "acceptsSyntheticControl": true,
+          "evidence": [
+            {
+              "ref": "run:DR-control"
+            }
+          ]
+        },
+        {
+          "id": "DM1.c2",
+          "text": "Demo: a real run exists (the only evidence offered is a synthetic control, which does not count)",
+          "allowed": [
+            "run"
+          ],
+          "evidence": [
+            {
+              "ref": "run:DR-control"
+            }
+          ]
+        },
+        {
+          "id": "DM1.c3",
+          "text": "Demo: a basis is chosen",
+          "allowed": [
+            "decision"
+          ],
+          "evidence": [
+            {
+              "ref": "decision:DD-1"
+            }
+          ]
+        },
+        {
+          "id": "DM1.c4",
+          "text": "Demo: a test passes (it failed)",
+          "allowed": [
+            "check"
+          ],
+          "evidence": [
+            {
+              "ref": "check:DC-fail"
+            }
+          ]
+        }
+      ],
+      "demo": true
+    },
+    {
+      "id": "DM2",
+      "title": "Demo: first comparison performed",
+      "criteriaVersion": 1,
+      "dependsOn": [
+        "DM1"
+      ],
+      "criteria": [
+        {
+          "id": "DM2.c1",
+          "text": "Demo: a real run with raw data",
+          "allowed": [
+            "run"
+          ],
+          "evidence": [
+            {
+              "ref": "run:DR-real"
+            }
+          ]
+        },
+        {
+          "id": "DM2.c2",
+          "text": "Demo: a bounded finding",
+          "allowed": [
+            "finding"
+          ],
+          "evidence": [
+            {
+              "ref": "finding:DF-1"
+            }
+          ]
+        },
+        {
+          "id": "DM2.c3",
+          "text": "Demo: a file that is missing",
+          "allowed": [
+            "file"
+          ],
+          "evidence": [
+            {
+              "ref": "file:does/not/exist.md"
+            }
+          ]
+        }
+      ],
+      "demo": true
+    },
+    {
+      "id": "DM3",
+      "title": "Demo: counter-check performed",
+      "criteriaVersion": 1,
+      "dependsOn": [
+        "DM2"
+      ],
+      "criteria": [
+        {
+          "id": "DM3.c1",
+          "text": "Demo: a counter-measurement",
+          "allowed": [
+            "run"
+          ],
+          "requiresCheckKind": "counter-measurement",
+          "evidence": []
+        }
+      ],
+      "demo": true
+    }
+  ]
+}

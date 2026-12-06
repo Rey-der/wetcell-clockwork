@@ -1,0 +1,56 @@
+/* Architecture A2: modern native CSS without an optimisation algorithm.
+   Container queries on the host, fluid type and spacing with clamp(), intrinsic sizing, and the height-aware
+   conditions CSS offers. Written once, before any measurement, and not tuned against results afterwards.
+   This is also what the page uses when the engine's script does not run. */
+
+.cw-host { container: host / inline-size; padding: clamp(1rem, 3cqi, 3rem); min-block-size: calc(100svh - var(--bar-block)); display: grid; align-content: center; }
+
+.cw-section {
+  --gap: clamp(0.9rem, 2.2cqi, 1.75rem);
+  display: grid; gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "claim" "action" "visual" "figures" "support" "details";
+  max-inline-size: 90rem; margin-inline: auto; inline-size: 100%;
+  font-size: clamp(1rem, 0.94rem + 0.3cqi, 1.125rem);
+}
+.cw-claim { grid-area: claim; } .cw-action { grid-area: action; } .cw-visual { grid-area: visual; }
+.cw-figures { grid-area: figures; } .cw-support { grid-area: support; } .cw-details { grid-area: details; }
+
+.cw-claim h1 { font-size: clamp(1.9rem, 1.2rem + 3.4cqi, 4rem); }
+.cw-visual { aspect-ratio: 3 / 2; max-block-size: 46svh; inline-size: 100%; }
+
+/* two columns once a text column and a picture both have room */
+@container host (min-width: 48rem) {
+  .cw-section {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas: "claim visual" "action visual" "figures visual" "support details";
+    align-items: start;
+  }
+  .cw-visual { aspect-ratio: auto; block-size: 100%; min-block-size: 14rem; max-block-size: 60svh; }
+}
+
+/* wide: the picture gets a full-height column, details move under the figures */
+@container host (min-width: 80rem) {
+  .cw-section {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    grid-template-areas: "claim visual" "action visual" "figures visual" "support visual" "details visual";
+  }
+  .cw-visual { max-block-size: 70svh; }
+}
+
+/* wide and flat: three columns, so that the height is used by width */
+@media (min-width: 60rem) and (max-height: 34rem) {
+  .cw-host { align-content: start; }
+  .cw-section {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4fr);
+    grid-template-areas: "claim visual figures" "action visual support" "details visual support";
+  }
+  .cw-claim h1 { font-size: clamp(1.6rem, 1rem + 2cqi, 2.6rem); }
+  .cw-visual { max-block-size: calc(100svh - var(--bar-block) - 4rem); min-block-size: 9rem; }
+}
+
+/* narrow and flat: keep the picture small so the statement and the action stay near the top */
+@media (max-width: 47.99rem) and (max-height: 34rem) {
+  .cw-host { align-content: start; }
+  .cw-visual { max-block-size: 30svh; }
+}

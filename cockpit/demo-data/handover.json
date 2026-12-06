@@ -1,0 +1,13 @@
+{
+  "schema": "cw/handover@1",
+  "demo": true,
+  "updated": "2026-02-04",
+  "notes": [
+    "Demo: invented notes."
+  ],
+  "commands": [],
+  "blockers": [
+    "Demo: the invented licence answer is missing"
+  ],
+  "ownerQuestions": []
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "cw/derived@1",
+  "demo": true,
+  "meta": {
+    "generatedAt": "2026-02-04T09:00:00.000Z",
+    "branch": "demo",
+    "head": "abc1234",
+    "dirty": true,
+    "lastLocalCommit": {
+      "hash": "abc1234",
+      "at": "2026-02-04T08:55:00+01:00"
+    },
+    "lastRemote": {
+      "branch": "demo",
+      "hash": "9999999",
+      "checkedAt": "2026-02-04T09:00:00.000Z",
+      "matchesLocal": false
+    }
+  },
+  "runFiles": [
+    "DR-control.json",
+    "DR-real.json",
+    "DR-bad.json"
+  ],
+  "files": {
+    "README.md": true,
+    "does/not/exist.md": false
+  },
+  "commits": {
+    "abc1234": true,
+    "def5678": false
+  },
+  "recheck": {
+    "run:DR-real": "Demo: 2 later commit(s) touch demo/boxes.js"
+  }
+}

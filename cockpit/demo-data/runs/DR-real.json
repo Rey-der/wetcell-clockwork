@@ -1,0 +1,23 @@
+{
+  "id": "DR-real",
+  "title": "Demo: comparison of two variants",
+  "protocol": "DP-1",
+  "protocolVersion": 2,
+  "at": "2026-02-01T10:00:00Z",
+  "commit": "abc1234",
+  "dirty": false,
+  "command": "Demo: node run.js",
+  "parameters": {
+    "seed": 1
+  },
+  "environment": {
+    "browser": "Demo browser"
+  },
+  "models": [],
+  "data": "Demo: raw data not included",
+  "validity": "valid",
+  "evidenceKind": "run",
+  "checkKind": "counter-measurement",
+  "outcome": "Demo: see findings",
+  "demo": true
+}

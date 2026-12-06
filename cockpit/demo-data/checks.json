@@ -1,0 +1,34 @@
+{
+  "schema": "cw/checks@1",
+  "demo": true,
+  "items": [
+    {
+      "id": "DC-start",
+      "title": "Demo: the cockpit starts",
+      "at": "2026-01-10T09:00:00Z",
+      "commit": "abc1234",
+      "dirty": false,
+      "command": "npm run demo-start",
+      "exitCode": 0,
+      "seconds": 1.2,
+      "summary": "Demo: ok",
+      "codePaths": [],
+      "kind": "code-check",
+      "demo": true
+    },
+    {
+      "id": "DC-fail",
+      "title": "Demo: a failing unit test",
+      "at": "2026-01-12T10:00:00Z",
+      "commit": "abc1234",
+      "dirty": true,
+      "command": "npm test",
+      "exitCode": 1,
+      "seconds": 3.4,
+      "summary": "Demo: 1 of 12 tests failed\nDemo: expected 0.5, got 0.4",
+      "codePaths": [],
+      "kind": "code-check",
+      "demo": true
+    }
+  ]
+}

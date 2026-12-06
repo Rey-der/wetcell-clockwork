@@ -1,0 +1,174 @@
+{
+  "schema": "cw/events@1",
+  "demo": true,
+  "note": "Demo data.",
+  "types": [
+    "progress",
+    "decision",
+    "direction-change",
+    "limit-found",
+    "negative-result",
+    "failure",
+    "blocker",
+    "regression",
+    "milestone-reached",
+    "milestone-revised",
+    "threshold-exceeded",
+    "counter-contradiction",
+    "hypothesis-refuted",
+    "hypothesis-supported",
+    "run-invalid"
+  ],
+  "reportable": [
+    "direction-change",
+    "limit-found",
+    "negative-result",
+    "failure",
+    "blocker",
+    "regression",
+    "milestone-reached",
+    "milestone-revised",
+    "threshold-exceeded",
+    "counter-contradiction",
+    "hypothesis-refuted",
+    "hypothesis-supported",
+    "run-invalid"
+  ],
+  "items": [
+    {
+      "id": "DEV-0001",
+      "at": "2026-01-10T09:30:00Z",
+      "type": "progress",
+      "title": "Demo: the protocol is fixed",
+      "question": "Demo: what is claimed?",
+      "change": "Demo: a protocol was written before any run.",
+      "evidence": [
+        {
+          "ref": "decision:DD-1"
+        },
+        {
+          "ref": "commit:abc1234"
+        }
+      ],
+      "uncertainty": "Demo: thresholds were set without pilot data.",
+      "consequence": "Demo: results can be judged against fixed criteria.",
+      "next": "Demo: run the controls.",
+      "demo": true
+    },
+    {
+      "id": "DEV-0002",
+      "at": "2026-01-12T10:05:00Z",
+      "type": "failure",
+      "title": "Demo: a unit test failed",
+      "question": "Demo: does the code pass its tests?",
+      "change": "Demo: one of twelve tests failed.",
+      "evidence": [
+        {
+          "ref": "check:DC-fail"
+        }
+      ],
+      "uncertainty": "Demo: the cause is not known yet.",
+      "consequence": "Demo: the milestone criterion stays open.",
+      "next": "Demo: fix the test.",
+      "demo": true
+    },
+    {
+      "id": "DEV-0003",
+      "at": "2026-01-30T10:30:00Z",
+      "type": "run-invalid",
+      "title": "Demo: Run DR-bad is invalid",
+      "question": "Demo: comparison of two variants",
+      "change": "Demo: a font failed to load.",
+      "evidence": [
+        {
+          "ref": "run:DR-bad"
+        }
+      ],
+      "uncertainty": "Demo: cause classed as measurement error.",
+      "consequence": "Demo: the run does not count as evidence.",
+      "next": "Demo: run again under the same protocol.",
+      "derived": true,
+      "demo": true
+    },
+    {
+      "id": "EV-DM0-reached-v1-0",
+      "at": "2026-02-01T09:00:00Z",
+      "type": "milestone-reached",
+      "title": "Demo: DM0 reached: cockpit visible",
+      "question": "Demo: is DM0 reached?",
+      "change": "Demo: all 2 criteria have valid evidence.",
+      "evidence": [
+        {
+          "ref": "check:DC-start"
+        },
+        {
+          "ref": "file:README.md"
+        }
+      ],
+      "uncertainty": "Demo: a reached milestone says the investigation was done, not that a hypothesis holds.",
+      "consequence": "Demo: the next milestone becomes current.",
+      "next": "Demo: work on DM1.",
+      "subject": "DM0",
+      "criteriaVersion": 1,
+      "derived": true,
+      "demo": true
+    },
+    {
+      "id": "EV-DH2-refutes-DF-2-v1",
+      "at": "2026-02-02T00:00:00Z",
+      "type": "hypothesis-refuted",
+      "title": "Demo: DH2 contradicted by DF-2",
+      "question": "Demo: does the widget never cause a scrollbar?",
+      "change": "Demo: at 6 of 40 widths an overflow appeared.",
+      "evidence": [
+        {
+          "ref": "finding:DF-2"
+        },
+        {
+          "ref": "run:DR-real"
+        }
+      ],
+      "uncertainty": "Demo: only the wrapping variant was tested.",
+      "consequence": "Demo: the hypothesis is contradicted within the limits of this finding.",
+      "next": "Demo: test the fixed variant.",
+      "subject": "DH2",
+      "derived": true,
+      "demo": true
+    },
+    {
+      "id": "EV-DF-3-v1-contradicts-DF-1",
+      "at": "2026-02-03T00:00:00Z",
+      "type": "counter-contradiction",
+      "title": "Demo: DF-3 contradicts DF-1",
+      "question": "Demo: do two measurements agree?",
+      "change": "Demo: the pixel census gave a smaller share on two widths.",
+      "evidence": [
+        {
+          "ref": "finding:DF-3"
+        },
+        {
+          "ref": "finding:DF-1"
+        }
+      ],
+      "uncertainty": "Demo: both results are kept.",
+      "consequence": "Demo: neither is averaged away.",
+      "next": "Demo: open a question that separates the explanations.",
+      "subject": "DF-3",
+      "derived": true,
+      "demo": true
+    },
+    {
+      "id": "DEV-0004",
+      "at": "2026-02-04T08:00:00Z",
+      "type": "blocker",
+      "title": "Demo: waiting for an invented licence answer",
+      "question": "Demo: may the font be used?",
+      "change": "Demo: the owner of the font has not answered.",
+      "evidence": [],
+      "uncertainty": "Demo: unknown.",
+      "consequence": "Demo: one task is blocked.",
+      "next": "Demo: ask again.",
+      "demo": true
+    }
+  ]
+}

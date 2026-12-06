@@ -1,0 +1,186 @@
+{
+  "schema": "cw/methods@1",
+  "demo": true,
+  "note": "Demo data: invented methods.",
+  "terms": {
+    "repetition": "the same method run again, to study its scatter",
+    "counter-measurement": "the same quantity measured with another instrument or an independently implemented evaluation",
+    "complementary": "the same question examined through a different quantity; the two are not equated"
+  },
+  "items": [
+    {
+      "id": "DM-boxes",
+      "version": 1,
+      "demo": true,
+      "title": "Demo: visible share from boxes",
+      "question": "DMQ-visible",
+      "source": "Demo: invented",
+      "quantity": {
+        "name": "Demo: demo: visible share from boxes",
+        "kind": "direct",
+        "unit": "share, 0..1",
+        "calculation": "Demo: invented calculation",
+        "direction": "higher is better",
+        "validity": "Demo: only for the invented widget"
+      },
+      "procedure": {
+        "tool": "Demo: a script",
+        "inputs": "Demo: page and window width",
+        "conditions": "Demo: fonts loaded",
+        "evaluation": "Demo: one number per width"
+      },
+      "error": {
+        "resolution": "0.001",
+        "scatter": "none expected",
+        "confounders": "Demo: font fallback",
+        "systematic": "Demo: ignores covers",
+        "effort": "low"
+      },
+      "tolerance": "agree within 0.02",
+      "counterCheck": {
+        "method": "DM-pixels",
+        "kind": "counter-measurement",
+        "independence": "Demo: a different instrument"
+      },
+      "decision": "use-now",
+      "decisionReason": "Demo: cheap and exact for declared covers.",
+      "controlCases": [
+        {
+          "id": "valid",
+          "description": "Demo: fully visible, expected 1"
+        },
+        {
+          "id": "violated",
+          "description": "Demo: half hidden, expected 0.5"
+        }
+      ],
+      "implementation": "demo/boxes.js"
+    },
+    {
+      "id": "DM-pixels",
+      "version": 1,
+      "demo": true,
+      "title": "Demo: visible share from pixels",
+      "question": "DMQ-visible",
+      "source": "Demo: invented",
+      "quantity": {
+        "name": "Demo: demo: visible share from pixels",
+        "kind": "direct",
+        "unit": "share, 0..1",
+        "calculation": "Demo: invented calculation",
+        "direction": "higher is better",
+        "validity": "Demo: only for the invented widget"
+      },
+      "procedure": {
+        "tool": "Demo: screenshot and pixel count",
+        "inputs": "Demo: page and window width",
+        "conditions": "Demo: fonts loaded",
+        "evaluation": "Demo: one number per width"
+      },
+      "error": {
+        "resolution": "0.001",
+        "scatter": "none expected",
+        "confounders": "Demo: font fallback",
+        "systematic": "Demo: undercounts edge pixels",
+        "effort": "medium"
+      },
+      "tolerance": "agree within 0.02",
+      "counterCheck": {
+        "method": "DM-boxes",
+        "kind": "counter-measurement",
+        "independence": "Demo: a different instrument"
+      },
+      "decision": "pilot",
+      "decisionReason": "Demo: slower but sees real paint; serves as the counter-measurement.",
+      "controlCases": [
+        {
+          "id": "valid",
+          "description": "Demo: fully visible, expected 1"
+        },
+        {
+          "id": "violated",
+          "description": "Demo: half hidden, expected 0.5"
+        }
+      ],
+      "implementation": null
+    },
+    {
+      "id": "DM-timer",
+      "version": 1,
+      "demo": true,
+      "title": "Demo: draw time",
+      "question": "DMQ-speed",
+      "source": "Demo: invented",
+      "quantity": {
+        "name": "Demo: demo: draw time",
+        "kind": "proxy",
+        "unit": "share, 0..1",
+        "calculation": "Demo: invented calculation",
+        "direction": "higher is better",
+        "validity": "Demo: only for the invented widget"
+      },
+      "procedure": {
+        "tool": "Demo: a script",
+        "inputs": "Demo: page and window width",
+        "conditions": "Demo: fonts loaded",
+        "evaluation": "Demo: one number per width"
+      },
+      "error": {
+        "resolution": "0.001",
+        "scatter": "none expected",
+        "confounders": "Demo: font fallback",
+        "systematic": "Demo: ignores covers",
+        "effort": "low"
+      },
+      "tolerance": "agree within 0.02",
+      "counterCheck": {
+        "method": "DM-trace",
+        "kind": "counter-measurement",
+        "independence": "Demo: a different instrument"
+      },
+      "decision": "supplementary",
+      "decisionReason": "Demo: a side view on speed.",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "DM-trace",
+      "version": 1,
+      "demo": true,
+      "title": "Demo: trace of long tasks",
+      "question": "DMQ-speed",
+      "source": "Demo: invented",
+      "quantity": {
+        "name": "Demo: demo: trace of long tasks",
+        "kind": "direct",
+        "unit": "share, 0..1",
+        "calculation": "Demo: invented calculation",
+        "direction": "higher is better",
+        "validity": "Demo: only for the invented widget"
+      },
+      "procedure": {
+        "tool": "Demo: a script",
+        "inputs": "Demo: page and window width",
+        "conditions": "Demo: fonts loaded",
+        "evaluation": "Demo: one number per width"
+      },
+      "error": {
+        "resolution": "0.001",
+        "scatter": "none expected",
+        "confounders": "Demo: font fallback",
+        "systematic": "Demo: ignores covers",
+        "effort": "high"
+      },
+      "tolerance": "agree within 0.02",
+      "counterCheck": {
+        "method": "DM-timer",
+        "kind": "counter-measurement",
+        "independence": "Demo: a different instrument"
+      },
+      "decision": "deferred",
+      "decisionReason": "Demo: waits for a stable page.",
+      "controlCases": [],
+      "implementation": null
+    }
+  ]
+}

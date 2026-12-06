@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control cases for the visibility measurement</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="visibility-controls.css">
+</head>
+<body>
+<!-- Constructed cases with known answers at a viewport of 800 x 600. They validate the measuring chain.
+     They are not findings about any layout. Expected shares: see CONTROL_CASES in experiments/vis.mjs. -->
+<div class="bar" data-cw-cover>fixed bar, 50 px</div>
+<div class="box" data-cw="valid"></div>
+<div class="box" data-cw="under-bar"></div>
+<div class="box tall" data-cw="half-below"></div>
+<div class="box" data-cw="clip-2"></div>
+<div class="box" data-cw="clip-3"></div>
+<div class="box relative" data-cw="vh-half"></div>
+</body>
+</html>

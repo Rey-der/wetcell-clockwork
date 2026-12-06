@@ -1,0 +1,21 @@
+{
+  "schema": "cw/contract@1",
+  "id": "demo-section",
+  "status": "partial: components, order and groups are fixed; rules, variants and relaxations follow with the engine (work package P1.2)",
+  "page": "demo/index.html",
+  "selectors": {"components": "[data-cw]", "covers": "[data-cw-cover]", "host": "[data-cw-host]", "idAttribute": "data-cw"},
+  "reference": {
+    "box": "viewport minus declared covers",
+    "heightMode": "independent of content"
+  },
+  "readingOrder": ["claim", "action", "figures", "support", "details"],
+  "groups": {"lead": ["claim", "action"], "evidence": ["figures", "support"]},
+  "components": [
+    {"id": "claim", "role": "statement", "priority": 1, "mandatory": true},
+    {"id": "action", "role": "action", "priority": 1, "mandatory": true},
+    {"id": "visual", "role": "visual", "priority": 2, "mandatory": true, "orderFree": true},
+    {"id": "figures", "role": "figures", "priority": 3, "mandatory": true},
+    {"id": "support", "role": "text", "priority": 4, "mandatory": false},
+    {"id": "details", "role": "detail", "priority": 5, "mandatory": false}
+  ]
+}

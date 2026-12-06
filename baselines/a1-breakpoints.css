@@ -1,0 +1,102 @@
+/* A1: classical breakpoint-based responsive layout.
+   Mobile first. Everything reacts to the viewport WIDTH only, at three conventional steps:
+
+     600px   large phones in landscape, small tablets in portrait: room for three figures in a row
+     900px   tablets in landscape, small laptops: room for text and picture side by side
+     1200px  desktops: room for a wider page, larger headline, two panels side by side
+
+   Type and spacing change in steps at these widths. Nothing is fluid between them. */
+
+/* ---- Base: 320px and up. One column, DOM order, nothing wider than the screen. ---- */
+.cw-host {
+  padding: 1.25rem 1rem 2rem;
+}
+
+.cw-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  max-inline-size: 40rem;      /* keeps the single column readable if the window is wider than a phone */
+  margin-inline: auto;
+}
+
+.cw-claim h1 { font-size: 1.75rem; }
+
+/* A calm landscape picture; the SVG slices to fit whatever box it gets. */
+.cw-visual { aspect-ratio: 3 / 2; }
+
+/* Figures stack on the narrowest screens so the labels are not squeezed. */
+.cw-figures { grid-template-columns: minmax(0, 1fr); }
+
+/* ---- 600px: wider phones and small tablets. Still one column, a little more air. ---- */
+@media (min-width: 600px) {
+  .cw-host { padding: 2rem 1.5rem 2.5rem; }
+  .cw-section { gap: 1.5rem; max-inline-size: 44rem; }
+
+  /* The three figures fit in one row from here. */
+  .cw-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+
+  .cw-claim h1 { font-size: 2.25rem; }
+  .cw-lead { font-size: 1.125rem; }
+
+  /* Wider box, so a wider picture; 2:1 keeps it from becoming a wall on tablets. */
+  .cw-visual { aspect-ratio: 2 / 1; }
+}
+
+/* ---- 900px: tablets in landscape and small laptops. Text left, picture right. ---- */
+@media (min-width: 900px) {
+  .cw-host { padding: 2.5rem 2rem 3rem; }
+
+  .cw-section {
+    max-inline-size: 64rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "claim   visual"
+      "action  visual"
+      ".       visual"
+      "figures figures"
+      "support support"
+      "details details";
+    /* The empty third row soaks up any extra picture height, so the buttons stay under the text. */
+    grid-template-rows: auto auto 1fr auto auto auto;
+    column-gap: 2.5rem;
+    row-gap: 1.75rem;
+    align-items: start;
+  }
+
+  .cw-claim   { grid-area: claim; }
+  .cw-action  { grid-area: action; }
+  .cw-visual  { grid-area: visual; aspect-ratio: 4 / 3; align-self: start; }
+  .cw-figures { grid-area: figures; }
+  .cw-support { grid-area: support; }
+  .cw-details { grid-area: details; }
+
+  .cw-claim h1 { font-size: 2.5rem; }
+}
+
+/* ---- 1200px: desktops. Wider page, the biggest headline, the two panels share a row. ---- */
+@media (min-width: 1200px) {
+  .cw-host { padding: 3.5rem 2.5rem 4rem; }
+
+  .cw-section {
+    max-inline-size: 76rem;    /* the maximum content width; wider screens just get margins */
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      "claim   visual"
+      "action  visual"
+      ".       visual"
+      "figures figures"
+      "support details";
+    grid-template-rows: auto auto 1fr auto auto;
+    column-gap: 4rem;
+    row-gap: 2.25rem;
+  }
+
+  .cw-claim h1 { font-size: 3.25rem; }
+  .cw-lead { font-size: 1.25rem; }
+
+  .cw-figures { gap: 1.5rem; }
+
+  /* Support and details now sit side by side, so each gets half the width. */
+  .cw-support, .cw-details { align-self: stretch; }
+}

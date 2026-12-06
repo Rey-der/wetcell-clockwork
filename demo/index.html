@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+<title>wetCell Clockwork: demo section</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<!-- The architecture under test. Without script this is A2 (native CSS). arch.js swaps it for ?arch=a1. -->
+<link rel="stylesheet" href="../baselines/a2-native.css" id="cw-arch">
+<script src="arch.js"></script>
+</head>
+<body>
+<header class="site-bar" data-cw-cover>
+  <a class="site-name" href="../cockpit/">wetCell Clockwork</a>
+  <nav aria-label="Project">
+    <a href="../cockpit/">Cockpit</a>
+    <a href="../research/HYPOTHESES.md">Hypotheses</a>
+  </nav>
+</header>
+
+<main class="cw-host" data-cw-host>
+  <section class="cw-section" data-cw-section aria-labelledby="claim-title">
+
+    <div class="cw-c cw-claim" data-cw="claim">
+      <h1 id="claim-title">A layout that keeps its promises at any window size</h1>
+      <p class="cw-lead">Clockwork chooses among a few admissible arrangements, checks its hard rules first and only then asks what looks best. The browser still does the layout, and no model runs when you resize.</p>
+    </div>
+
+    <p class="cw-c cw-action" data-cw="action">
+      <a class="cw-button cw-primary" href="../research/HYPOTHESES.md">Read the hypotheses</a>
+      <a class="cw-button" href="../cockpit/">Open the cockpit</a>
+    </p>
+
+    <figure class="cw-c cw-visual" data-cw="visual">
+      <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="visual-title">
+        <title id="visual-title">Nested orbits whose sizes follow simple ratios</title>
+        <rect class="v-ground" width="300" height="200"/>
+        <g class="v-orbits" fill="none">
+          <ellipse cx="150" cy="100" rx="40" ry="24"/>
+          <ellipse cx="150" cy="100" rx="60" ry="36"/>
+          <ellipse cx="150" cy="100" rx="80" ry="48"/>
+          <ellipse cx="150" cy="100" rx="120" ry="72"/>
+          <ellipse cx="150" cy="100" rx="160" ry="96"/>
+        </g>
+        <g class="v-bodies">
+          <circle cx="150" cy="100" r="9"/>
+          <circle cx="190" cy="100" r="3.5"/>
+          <circle cx="108" cy="74" r="4.5"/>
+          <circle cx="214" cy="129" r="4"/>
+          <circle cx="60" cy="52" r="6"/>
+          <circle cx="262" cy="169" r="5"/>
+        </g>
+      </svg>
+    </figure>
+
+    <dl class="cw-c cw-figures" data-cw="figures">
+      <div><dt>8</dt><dd>simple ratios for every proportion</dd></div>
+      <div><dt>6</dt><dd>hypotheses, each with a way to fail</dd></div>
+      <div><dt>0</dt><dd>model calls at runtime</dd></div>
+    </dl>
+
+    <details class="cw-c cw-support" data-cw="support" open>
+      <summary>How it decides</summary>
+      <p>Every candidate is an arrangement, a ratio and a choice of full or compact parts. Candidates that break a hard rule are out before anything is scored. Among the rest, the profile weighs free space, the size of the picture, line length and how well the content fits the height.</p>
+    </details>
+
+    <details class="cw-c cw-details" data-cw="details">
+      <summary>What is not claimed</summary>
+      <ul>
+        <li>That simple ratios are what people prefer. That is a design choice under test.</li>
+        <li>That any hypothesis holds. All six are open.</li>
+        <li>That this works for whole sites. It is one section.</li>
+      </ul>
+    </details>
+
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Demo content of the wetCell Clockwork project. <a href="../README.md">About</a></p>
+</footer>
+</body>
+</html>

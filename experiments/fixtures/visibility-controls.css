@@ -1,0 +1,13 @@
+html, body { margin: 0; }
+body { position: relative; block-size: 1000px; background: #ffffff; font: 14px system-ui, sans-serif; }
+.bar { position: fixed; inset: 0 0 auto 0; block-size: 50px; background: #223344; color: #ffffff; z-index: 2; }
+.box { position: absolute; inline-size: 200px; block-size: 100px; background: #99aabb; }
+.box.tall { block-size: 200px; }
+[data-cw="valid"]      { left: 20px;  top: 100px; }   /* fully visible: 1.00 */
+[data-cw="under-bar"]  { left: 240px; top: 20px; }    /* 30 of 100 rows under the bar: 0.70 */
+[data-cw="half-below"] { left: 460px; top: 500px; }   /* 100 of 200 rows below the edge: 0.50 */
+[data-cw="clip-2"]     { left: 20px;  top: 502px; }   /* 2 rows below the edge: 0.98 */
+[data-cw="clip-3"]     { left: 240px; top: 503px; }   /* 3 rows below the edge: 0.97 */
+/* Sized and placed by the viewport height: 300 rows from row 450 at a height of 600, so 150 of 300 are visible: 0.50.
+   A capture that changed the viewport while photographing the whole page would change this box and miss 0.50. */
+.box.relative { left: 680px; top: 75vh; inline-size: 100px; block-size: 50vh; }

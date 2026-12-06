@@ -1,0 +1,104 @@
+{
+  "schema": "cw/findings@1",
+  "demo": true,
+  "items": [
+    {
+      "id": "DF-1",
+      "version": 1,
+      "date": "2026-02-01",
+      "title": "Demo: the label stays visible",
+      "statement": "Demo: in 40 of 40 sampled widths the whole label was visible.",
+      "limits": "Demo: one widget, one font, one browser.",
+      "questions": [
+        "DMQ-visible"
+      ],
+      "hypotheses": [
+        {
+          "id": "DH1",
+          "verdict": "supports"
+        }
+      ],
+      "runs": [
+        "DR-real"
+      ],
+      "checkKind": "counter-measurement",
+      "independence": "Demo: another instrument, same page and machine",
+      "evidenceKind": "run",
+      "demo": true
+    },
+    {
+      "id": "DF-2",
+      "version": 1,
+      "date": "2026-02-02",
+      "title": "Demo: a scrollbar appears at narrow widths",
+      "statement": "Demo: at 6 of 40 widths a horizontal overflow above 1 px appeared.",
+      "limits": "Demo: only the wrapping variant was tested.",
+      "questions": [
+        "DMQ-visible"
+      ],
+      "hypotheses": [
+        {
+          "id": "DH2",
+          "verdict": "refutes"
+        }
+      ],
+      "runs": [
+        "DR-real"
+      ],
+      "checkKind": "repetition",
+      "independence": "Demo: same method run twice",
+      "evidenceKind": "run",
+      "demo": true
+    },
+    {
+      "id": "DF-3",
+      "version": 1,
+      "date": "2026-02-03",
+      "title": "Demo: the pixel count disagrees on two widths",
+      "statement": "Demo: the pixel census gave a smaller share than the boxes at two widths.",
+      "limits": "Demo: the cause is not yet known.",
+      "questions": [
+        "DMQ-visible"
+      ],
+      "hypotheses": [
+        {
+          "id": "DH1",
+          "verdict": "inconclusive"
+        }
+      ],
+      "runs": [
+        "DR-real"
+      ],
+      "checkKind": "complementary",
+      "independence": "Demo: a different quantity",
+      "contradicts": [
+        "DF-1"
+      ],
+      "evidenceKind": "run",
+      "demo": true
+    },
+    {
+      "id": "DF-4",
+      "version": 1,
+      "date": "2026-01-20",
+      "title": "Demo: the controls pass",
+      "statement": "Demo: the three control cases gave the expected shares.",
+      "limits": "Demo: validates the measuring chain only.",
+      "questions": [
+        "DMQ-visible"
+      ],
+      "hypotheses": [
+        {
+          "id": "DH1",
+          "verdict": "supports"
+        }
+      ],
+      "runs": [
+        "DR-control"
+      ],
+      "checkKind": "none",
+      "evidenceKind": "synthetic-control",
+      "demo": true
+    }
+  ]
+}

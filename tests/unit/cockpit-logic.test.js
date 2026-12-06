@@ -6,7 +6,7 @@
 //   5. evaluating again, or resuming, does not duplicate events or reports
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {buildDb, evaluateRoadmap, evaluateCriterion, hypothesisStatus, deriveEvents, reportDue, buildReport, unreportedEvents, nextTask, taskView} from '../../cockpit/logic.js';
+import {buildDb, evaluateRoadmap, evaluateCriterion, hypothesisStatus, deriveEvents, reportDue, buildReport, unreportedEvents, nextTask, taskView, overview} from '../../cockpit/logic.js';
 
 const NOW = '2026-12-07T10:00:00Z';
 
@@ -67,6 +67,14 @@ test('2: a synthetic control run cannot satisfy a research criterion', () => {
   assert.match(evaluateRoadmap(research).milestones[0].criteria[0].missing, /synthetic control/);
   const validation = buildDb(raw({runs, milestones: milestone([{id: 'c', text: 'x', allowed: ['run'], acceptsSyntheticControl: true, evidence}])}));
   assert.equal(evaluateRoadmap(validation).milestones[0].reached, true, 'it may validate a measuring chain where the criterion says so');
+});
+
+test('2: a pilot run cannot satisfy a research criterion and does not count as an experiment', () => {
+  const runs = [run('R-pilot', {evidenceKind: 'pilot'})], evidence = [{ref: 'run:R-pilot'}];
+  const db = buildDb(raw({runs, milestones: milestone([{id: 'c', text: 'x', allowed: ['run'], evidence}])}));
+  assert.equal(evaluateRoadmap(db).milestones[0].reached, false);
+  assert.match(evaluateRoadmap(db).milestones[0].criteria[0].missing, /pilot/);
+  assert.equal(overview(db).runs.research, 0, 'a pilot is not counted among the research runs');
 });
 
 test('2: a finding from synthetic data changes no hypothesis and derives no hypothesis event', () => {

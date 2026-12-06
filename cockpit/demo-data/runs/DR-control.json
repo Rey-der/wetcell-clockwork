@@ -1,0 +1,23 @@
+{
+  "id": "DR-control",
+  "title": "Demo: control cases",
+  "protocol": "DP-1",
+  "protocolVersion": 2,
+  "at": "2026-01-20T10:00:00Z",
+  "commit": "abc1234",
+  "dirty": false,
+  "command": "Demo: node run.js",
+  "parameters": {
+    "seed": 1
+  },
+  "environment": {
+    "browser": "Demo browser"
+  },
+  "models": [],
+  "data": "Demo: raw data not included",
+  "validity": "valid",
+  "evidenceKind": "synthetic-control",
+  "checkKind": "none",
+  "outcome": "Demo: see findings",
+  "demo": true
+}

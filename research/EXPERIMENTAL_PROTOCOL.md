@@ -29,7 +29,7 @@ Produced by `experiments/geometry.js` from fixed constants, so that no case is p
 - Extreme set X (reported separately as extrapolation): 2560×400, 1920×360, 3440×1440, 320×1200, 400×1400, 600×360, 320×480, 1100×380.
 - Boundary cases: added by the harness around every structure switch it detects along resize paths (±1, ±8, ±24 px).
 
-Sizes are the size of the section's reference box in CSS pixels at device scale factor 1.
+Sizes are viewport sizes in CSS pixels at device scale factor 1. The reference box of a section is the viewport minus the bars the page declares as covers (decision D-012).
 
 ## 4. Objective measures (per rendered state)
 
