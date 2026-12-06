@@ -1,0 +1,21 @@
+{
+  "name": "wetcell-clockwork",
+  "version": "0.1.0",
+  "description": "Deterministic adaptive layout engine: admissible arrangements, harmonic proportions, hard rules first.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js",
+    "./dom": "./src/dom/index.js"
+  },
+  "scripts": {
+    "test": "node --test tests/unit/",
+    "demo": "node tools/serve.mjs",
+    "test:browser": "playwright test"
+  }
+}
