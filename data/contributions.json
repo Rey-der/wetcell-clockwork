@@ -57,7 +57,12 @@
       "tasks": ["audit of the owner's website for a later trial; kept outside the repository"],
       "inputs": ["the owner's website workspace (private)"],
       "outputs": ["a private audit note outside the repository"],
-      "humanDecision": "none yet: not reviewed by a person"}
+      "humanDecision": "none yet: not reviewed by a person"},
+    {"id": "AI-009", "date": "2026-12-06", "tool": "Claude Code sub-agent", "model": "Claude Sonnet (alias 'sonnet')", "modelId": null, "versionNote": "the exact version behind the alias was not logged", "mode": "sub-agent briefed by the coordinating assistant",
+      "tasks": ["cockpit view 'Quality and standards', its demo data and its browser tests"],
+      "inputs": ["cockpit/logic.js, the data files and the generated QUALITY.md"],
+      "outputs": ["cockpit/app.js", "cockpit/cockpit.css", "cockpit/index.html", "cockpit/demo-data/", "tests/browser/cockpit.spec.js"],
+      "humanDecision": "none yet: not reviewed by a person; the coordinating assistant reran the tests and looked at the view at two widths"}
   ],
   "classification": [
     {"part": "Research question, goal, rules of conduct, choice of reference standards", "kind": "human conception", "by": ["P-001"], "validated": "set by the owner"},

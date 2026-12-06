@@ -447,6 +447,77 @@
       "uncertainty": "This is one requirement as the project states it. It is not conformity with the standard and was not checked by an independent person unless the status says so.",
       "consequence": "The requirement counts as met while its evidence holds.",
       "next": "An independent review would be the next level."
+    },
+    {
+      "id": "EV-Q1-reached-v1-0",
+      "at": "2026-12-06T22:07:29.754Z",
+      "type": "milestone-reached",
+      "title": "Q1 reached: Quality framework introduced",
+      "derived": true,
+      "subject": "Q1",
+      "criteriaVersion": 1,
+      "question": "Is Q1 (Quality framework introduced) reached?",
+      "change": "All 4 criteria have valid evidence.",
+      "evidence": [
+        {
+          "ref": "file:data/standards.json"
+        },
+        {
+          "ref": "file:research/sources/2026-12-06-standards-verification.md"
+        },
+        {
+          "ref": "check:CHK-cockpit-browser"
+        },
+        {
+          "ref": "file:data/contributions.json"
+        },
+        {
+          "ref": "check:CHK-open-science"
+        },
+        {
+          "ref": "file:CITATION.cff"
+        },
+        {
+          "ref": "file:ro-crate-metadata.json"
+        },
+        {
+          "ref": "file:open-science/README.md"
+        },
+        {
+          "ref": "check:CHK-open-science"
+        }
+      ],
+      "uncertainty": "Some evidence predates later code changes and is marked for a re-check.",
+      "consequence": "The next milestone becomes the current one.",
+      "next": "Work on M4."
+    },
+    {
+      "id": "EV-Q2-reached-v1-0",
+      "at": "2026-12-06T22:07:29.754Z",
+      "type": "milestone-reached",
+      "title": "Q2 reached: Quality procedures checked",
+      "derived": true,
+      "subject": "Q2",
+      "criteriaVersion": 1,
+      "question": "Is Q2 (Quality procedures checked) reached?",
+      "change": "All 4 criteria have valid evidence.",
+      "evidence": [
+        {
+          "ref": "check:CHK-traceability"
+        },
+        {
+          "ref": "check:CHK-reproduce"
+        },
+        {
+          "ref": "check:CHK-traceability"
+        },
+        {
+          "ref": "review:RV-001"
+        }
+      ],
+      "uncertainty": "Some evidence predates later code changes and is marked for a re-check.",
+      "consequence": "The next milestone becomes the current one.",
+      "next": "Work on M4."
     }
   ]
 }

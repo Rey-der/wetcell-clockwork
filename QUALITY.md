@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Quality register
 
-Data evaluated 2026-12-06 21:56 UTC at code state `f796901` with uncommitted changes.
+Data evaluated 2026-12-06 22:07 UTC at code state `bba3f70` with uncommitted changes.
 
 **No conformity with any standard, no certification and no independent validation is claimed.** The standards below are references the project orients itself by. A requirement is the project's own short statement of what a standard asks for. Its status is shown only as far as the records support it: above "implementation planned" it needs evidence that resolves, "met" also needs wording that was read and no open deviation, and "independently reviewed" needs a review by a person who did not do the work. Versions, sources and what was read: [research/sources/2026-12-06-standards-verification.md](research/sources/2026-12-06-standards-verification.md). The same register, with filters, is in the cockpit.
 
@@ -331,6 +331,7 @@ Recorded separately. An AI tool is not a contributor in the sense of CRediT and 
 | AI-006 | Claude Sonnet (alias 'sonnet'); the exact version behind the alias was not logged | breakpoint baseline A1 | baselines/a1-breakpoints.css | none yet: not reviewed by a person |
 | AI-007 | Claude Sonnet (alias 'sonnet'); the exact version behind the alias was not logged | versions, sources, scope and access of the reference standards; spot check of 20 bibliography entries against primary records | research/sources/2026-12-06-standards-verification.md, research/sources/2026-12-06-bibliography-spot-check.md | none yet: not reviewed by a person |
 | AI-008 | Claude Sonnet (alias 'sonnet'); the exact version behind the alias was not logged | audit of the owner's website for a later trial; kept outside the repository | a private audit note outside the repository | none yet: not reviewed by a person |
+| AI-009 | Claude Sonnet (alias 'sonnet'); the exact version behind the alias was not logged | cockpit view 'Quality and standards', its demo data and its browser tests | cockpit/app.js, cockpit/cockpit.css, cockpit/index.html, cockpit/demo-data/, tests/browser/cockpit.spec.js | none yet: not reviewed by a person; the coordinating assistant reran the tests and looked at the view at two widths |
 
 | Part of the work | Kind | Validated |
 | --- | --- | --- |

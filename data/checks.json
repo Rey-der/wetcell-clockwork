@@ -148,6 +148,23 @@
         "tests/unit/reproduce.test.js"
       ],
       "kind": "code-check"
+    },
+    {
+      "id": "CHK-cockpit-browser",
+      "title": "Cockpit in the browser: real data in six views, roadmap with research and quality track agrees with the status logic, quality register shows the supported status, honest empty states, evidence links resolve",
+      "at": "2026-12-06T22:07:17.539Z",
+      "commit": "bba3f70",
+      "dirty": false,
+      "command": "npx playwright test",
+      "exitCode": 0,
+      "seconds": 16,
+      "summary": "  ok 24 tests\\browser\\cockpit.spec.js:572:3 › quality view, demo data › an unsupported status is shown as not supported with its reason; the demo marking is visible (380ms)\n  ok 25 tests\\browser\\cockpit.spec.js:604:3 › quality view, demo data › demo requirements, traceability, people, AI assistance and reviews exercise the non-empty states (316ms)\n  ok 26 tests\\browser\\cockpit.spec.js:630:5 › layout › no view overflows the page sideways at 360 px (585ms)\n  ok 27 tests\\browser\\cockpit.spec.js:630:5 › layout › no view overflows the page sideways at 1280 px (574ms)\n\n  27 passed (15.2s)",
+      "codePaths": [
+        "cockpit",
+        "tests/browser",
+        "tools/serve.mjs"
+      ],
+      "kind": "code-check"
     }
   ]
 }

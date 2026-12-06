@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-06 21:56 UTC at code state `f796901` with uncommitted changes.
-Last local commit `f796901` (2026-12-06T22:56:25+01:00). Remote `develop` checked 2026-12-06 21:56 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
+Data evaluated 2026-12-06 22:07 UTC at code state `bba3f70` with uncommitted changes.
+Last local commit `bba3f70` (2026-12-06T23:07:01+01:00). Remote `develop` checked 2026-12-06 22:07 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
@@ -10,10 +10,10 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
 ### M0 Cockpit visible: reached (4 of 4 criteria have evidence)
 
-- [x] The cockpit starts locally and shows the project's real data in its four areas: `check:CHK-cockpit-browser` (marked for a re-check)
-- [x] The roadmap shows every criterion with its evidence or its absence: `check:CHK-cockpit-browser` (marked for a re-check)
+- [x] The cockpit starts locally and shows the project's real data in its four areas: `check:CHK-cockpit-browser`
+- [x] The roadmap shows every criterion with its evidence or its absence: `check:CHK-cockpit-browser`
 - [x] Verified sources are recorded and reachable from the cockpit: `file:research/sources/2026-12-06-credits-verification.md`
-- [x] Empty states are honest: what has not run is shown as not run: `check:CHK-cockpit-browser` (marked for a re-check)
+- [x] Empty states are honest: what has not run is shown as not run: `check:CHK-cockpit-browser`
 
 ### M1 Measurement basis defined: reached (4 of 4 criteria have evidence)
 
@@ -47,18 +47,18 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 - [ ] Failures and limits are listed next to the successes: no evidence yet
 - [ ] The presentation view shows the time of the data and the state of the code: no evidence yet
 
-### Q1 Quality framework introduced: open (3 of 4 criteria have evidence)
+### Q1 Quality framework introduced: reached (4 of 4 criteria have evidence)
 
 - [x] The reference standards are recorded with verified version, source, scope and access, and with what was not verified: `file:data/standards.json`, `file:research/sources/2026-12-06-standards-verification.md`
-- [ ] The register is part of the cockpit and shows, per requirement, the supported status, the evidence and the open deviations: no evidence yet
-- [x] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, `check:CHK-open-science`
-- [x] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, `file:ro-crate-metadata.json`, `file:open-science/README.md`, `check:CHK-open-science`
+- [x] The register is part of the cockpit and shows, per requirement, the supported status, the evidence and the open deviations: `check:CHK-cockpit-browser`
+- [x] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, `check:CHK-open-science` (marked for a re-check)
+- [x] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, `file:ro-crate-metadata.json`, `file:open-science/README.md`, `check:CHK-open-science` (marked for a re-check)
 
-### Q2 Quality procedures checked: criteria met, waiting for Q1 (4 of 4 criteria have evidence)
+### Q2 Quality procedures checked: reached (4 of 4 criteria have evidence)
 
-- [x] References between questions, protocols, runs, findings, decisions, milestones, requirements and standards are checked automatically and none is broken: `check:CHK-traceability`
+- [x] References between questions, protocols, runs, findings, decisions, milestones, requirements and standards are checked automatically and none is broken: `check:CHK-traceability` (marked for a re-check)
 - [x] Every number of the findings is recomputed from the raw data by an automated test: `check:CHK-reproduce`
-- [x] No status in the register goes beyond its evidence: `check:CHK-traceability`
+- [x] No status in the register goes beyond its evidence: `check:CHK-traceability` (marked for a re-check)
 - [x] A second check of someone else's work is on record, with what was and what was not independent: `review:RV-001`
 
 ### Q3 Quality procedures independently reviewed and improved: open (0 of 4 criteria have evidence)
@@ -88,7 +88,7 @@ Runs: 7 (4 research runs, the rest control cases or pilots). Findings: 4.
 | Check | Result | Code state | When |
 | --- | --- | --- | --- |
 | CHK-unit Unit tests: engine core, status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene | passed | `f796901` | 2026-12-06 21:56 |
-| CHK-cockpit-browser Cockpit in the browser: real data in five views, roadmap agrees with the status logic, honest empty states, evidence links resolve | passed | `30132bb` + uncommitted | 2026-12-06 21:31 |
+| CHK-cockpit-browser Cockpit in the browser: real data in six views, roadmap with research and quality track agrees with the status logic, quality register shows the supported status, honest empty states, evidence links resolve | passed | `bba3f70` | 2026-12-06 22:07 |
 | CHK-open-science Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene | passed | `95a49d5` | 2026-12-06 21:55 |
 | CHK-traceability Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence | passed | `f796901` | 2026-12-06 21:56 |
 | CHK-reproduce Reproducibility: every number of the findings recomputed from the raw data of the runs | passed | `f796901` | 2026-12-06 21:56 |

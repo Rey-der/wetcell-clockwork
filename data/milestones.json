@@ -87,7 +87,7 @@
       "dependsOn": [],
       "criteria": [
         {"id": "Q1.c1", "text": "The reference standards are recorded with verified version, source, scope and access, and with what was not verified", "allowed": ["file"], "evidence": [{"ref": "file:data/standards.json"}, {"ref": "file:research/sources/2026-12-06-standards-verification.md"}]},
-        {"id": "Q1.c2", "text": "The register is part of the cockpit and shows, per requirement, the supported status, the evidence and the open deviations", "allowed": ["check"], "evidence": []},
+        {"id": "Q1.c2", "text": "The register is part of the cockpit and shows, per requirement, the supported status, the evidence and the open deviations", "allowed": ["check"], "evidence": [{"ref": "check:CHK-cockpit-browser"}]},
         {"id": "Q1.c3", "text": "Human contributions and AI assistance are recorded separately", "allowed": ["file", "check"], "evidence": [{"ref": "file:data/contributions.json"}, {"ref": "check:CHK-open-science"}]},
         {"id": "Q1.c4", "text": "A citation file and research object metadata exist; external registrations are listed as prepared, not as done", "allowed": ["file", "check"], "evidence": [{"ref": "file:CITATION.cff"}, {"ref": "file:ro-crate-metadata.json"}, {"ref": "file:open-science/README.md"}, {"ref": "check:CHK-open-science"}]}
       ]
