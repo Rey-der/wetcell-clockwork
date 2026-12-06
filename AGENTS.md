@@ -34,7 +34,7 @@ Do not copy a fact into a second file. Link to it.
 - No invented measurements, sources, attributions or results. An unverified source is listed as unverified.
 - Thresholds in research/HYPOTHESES.md and the splits in the protocol are not changed after a run without a decision-log entry.
 - Simulated preference data is labelled as simulated wherever it appears.
-- Nothing from the owner's website, no private moodboard, no credential and no personal data enters this repository. The repository stays private until the owner releases it.
+- The repository is public (released by the owner on 6 Dec 2026): every push is published at once. Nothing from the owner's website, no private moodboard, no credential and no personal data enters it. Check each commit for such material before pushing.
 - No application to any programme is submitted by an agent.
 
 ## Code

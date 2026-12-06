@@ -49,7 +49,7 @@ In scope:
 
 Deferred (proposals only, if the prototype shows a need): a full visual editor; own model training; free layout generation for arbitrary sites; migration of whole sites; a second complete browser layout engine; preference studies with many participants.
 
-Never in this repository: the owner's website content, private moodboards, credentials, confidential material. The website trial (W.1) runs in the website's own workspace. Nothing is submitted to any funding programme by the agent; the repository stays private until the owner releases it after a data review.
+Never in this repository: the owner's website content, private moodboards, credentials, confidential material. The website trial (W.1) runs in the website's own workspace. Nothing is submitted to any funding programme by the agent. The repository was made public on the owner's instruction on 6 Dec 2026, after a check of its content for private material (decision D-009).
 
 ## 4. Inputs and assumptions
 

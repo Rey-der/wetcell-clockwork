@@ -4,6 +4,8 @@ Newest first. Each entry: what was decided, why, what it would take to revisit.
 
 ## 2026-12-06
 
+**D-009 The repository is public.** By the owner's instruction ("create the repo under my GitHub name, make it public"). Checked before the switch: all files scanned for e-mail addresses, local paths, phone numbers, domains, credentials and client names (none found); commit author is the GitHub noreply address; the website audit lives outside the repository. The only personal reference is the owner's first name, twice, in his own briefs. Consequence: every push is public; drafts such as the funding application are public as well and carry no personal data.
+
 **D-008 Project name.** The GitHub project is named wetCell Clockwork, repository `wetcell-clockwork`, by the owner's instruction. "Kepler's Clockwork" remains the working title of the research initiative and of the paper draft, as given in the research brief, until the owner says otherwise. The local folder keeps its name. Prefix for CSS and data attributes: `cw`.
 
 **D-007 Extraction is tested on generated boards first.** No moodboard was supplied, and a private one must not be published. Reference boards rendered from known parameter vectors give a ground truth and can be shared. Consequence: a positive result shows that this parameterisation is readable from pictures, not that arbitrary human moodboards are. Revisit when references made by people are available for publication.
