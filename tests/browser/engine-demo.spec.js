@@ -98,6 +98,52 @@ test.describe('engine on the demo page', () => {
     }
   });
 
+  test('no observer cycle: after a resize the engine runs a bounded number of times and then rests', async ({page}) => {
+    await open(page, 'a3', [1280, 800]);
+    for (const [width, height] of [[1024, 600], [700, 900], [1280, 420], [1280, 800]]) {
+      await page.setViewportSize({width, height}); await settle(page);
+      const before = (await read(page)).result.sequence;
+      await page.waitForTimeout(400);
+      const after = (await read(page)).result.sequence;
+      expect(after, `${width}x${height}: no further run without a change of the window`).toBe(before);
+    }
+    // its own writes are not a reason to run again: a forced run at an unchanged window changes nothing
+    const first = (await read(page)).result;
+    await page.evaluate(() => window.clockwork.refresh()); await settle(page); await page.waitForTimeout(200);
+    const second = (await read(page)).result;
+    expect(second.sequence).toBe(first.sequence + 1);
+    expect(second.candidate.key).toBe(first.candidate.key);
+    expect(second.environment).toEqual(first.environment);
+  });
+
+  test('fonts that arrive late lead to a new measurement, and the result does not depend on what was shown before', async ({page}) => {
+    await open(page, 'a3', [1280, 800]);
+    const first = (await read(page)).result;
+    await page.evaluate(() => document.fonts.dispatchEvent(new Event('loadingdone'))); await settle(page);
+    const second = (await read(page)).result;
+    expect(second.sequence).toBeGreaterThan(first.sequence);
+    expect(second.timing.measuredNow, 'the needs were measured again').toBeGreaterThan(0);
+    expect(second.candidate.key).toBe(first.candidate.key);
+  });
+
+  test('baseline on failure: without a usable contract the page keeps the native stylesheet and says so', async ({page}) => {
+    const size = [1280, 800];
+    await open(page, 'a2', size);
+    const baseline = await rects(page);
+    for (const answer of [{status: 404, body: 'not found'}, {status: 200, contentType: 'application/json', body: JSON.stringify({schema: 'cw/contract@1', components: []})}]) {
+      await page.route('**/demo/data/engine-contract.json', route => route.fulfill(answer));
+      const errors = [];
+      page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+      await page.setViewportSize({width: size[0], height: size[1]});
+      await page.goto('/demo/?arch=a3');
+      await expect(page.locator('html')).toHaveAttribute('data-cw-result', 'failed');
+      expect(await page.locator('[data-cw-on], [data-cw-twin]').count()).toBe(0);
+      expect(await rects(page), 'the geometry is the baseline').toEqual(baseline);
+      expect(errors.length, 'the failure is reported in the console').toBeGreaterThan(0);
+      await page.unroute('**/demo/data/engine-contract.json');
+    }
+  });
+
   test('the baselines are untouched: without ?arch=a3 the engine does not start and writes nothing', async ({page}) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
