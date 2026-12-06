@@ -1,5 +1,24 @@
 {
   "schema": "cw/checks@1",
   "note": "Executed test commands, recorded by 'node tools/cockpit.mjs check'. History is kept; the newest record of an id is the current state. A check is a code check, not a research result.",
-  "items": []
+  "items": [
+    {
+      "id": "CHK-unit",
+      "title": "Unit tests: cockpit logic, data integrity, harmony, geometry",
+      "at": "2026-12-06T21:08:11.200Z",
+      "commit": "653b07d",
+      "dirty": false,
+      "command": "npm test",
+      "exitCode": 0,
+      "seconds": 0.4,
+      "summary": "ℹ pass 35\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 75.957",
+      "codePaths": [
+        "cockpit/logic.js",
+        "tools/cockpit.mjs",
+        "src/core",
+        "tests/unit"
+      ],
+      "kind": "code-check"
+    }
+  ]
 }

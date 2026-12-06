@@ -32,7 +32,7 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | P0.2 | Website audit (outside the repository) | done | – | done and stored in the website's own workspace; no reference here on purpose, so it cannot count as evidence in this repository |
 | P0.3 | Demo section and native CSS baseline A2 | ready | – | – |
 | B.1 | Breakpoint baseline A1 | planned | P0.3 | – |
-| P1.3 | Harmonic ratios and type scale | in progress | – | module written, not tested |
+| P1.3 | Harmonic ratios and type scale | done | – | `check:CHK-unit` |
 | P1.1 | Profile schema and provisional profile | ready | – | – |
 | P1.2 | Contracts and conflict policy | ready | – | – |
 | P2.1 | Core solver | planned | P1.1, P1.2, P1.3 | – |
@@ -49,11 +49,11 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 
 | ID | Package | Status | Depends on | Evidence or note |
 | --- | --- | --- | --- | --- |
-| C.1 | Cockpit data basis and status logic | in progress | – | – |
-| C.2 | Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view | ready | C.1 | – |
-| C.3 | Event and report logic without duplicates | ready | C.1 | – |
-| C.4 | Status documents generated from the data | ready | C.1 | – |
-| C.5 | Checks of the cockpit's own risks | planned | C.2, C.3 | – |
+| C.1 | Cockpit data basis and status logic | done | – | `check:CHK-unit`; logic and data integrity covered by the unit tests |
+| C.2 | Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view | in progress | C.1 | interface delegated, result not integrated yet |
+| C.3 | Event and report logic without duplicates | done | C.1 | `check:CHK-unit`; derived events with deterministic ids and reports that cover each event once; tested |
+| C.4 | Status documents generated from the data | done | C.1 | `check:CHK-unit`; npm run docs; the generator mark is tested |
+| C.5 | Checks of the cockpit's own risks | in progress | C.2, C.3 | `check:CHK-unit`; logic risks tested; interface risks (filters, comparison, links) wait for the interface |
 | C.6 | First comparison P-VIS-1 with its counter-measurement | planned | P0.3, B.1 | – |
 
 ## Experiments

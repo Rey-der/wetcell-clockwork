@@ -1,10 +1,10 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-06 21:05 UTC at code state `7efd3ec` with uncommitted changes.
-Last local commit `7efd3ec` (2026-12-06T21:56:29+01:00). Remote `develop` checked 2026-12-06 21:05 UTC: matches the local commit. A commit is not a proof of upload.
+Data evaluated 2026-12-06 21:08 UTC at code state `653b07d` with uncommitted changes.
+Last local commit `653b07d` (2026-12-06T22:07:54+01:00). Remote `develop` checked 2026-12-06 21:08 UTC: matches the local commit. A commit is not a proof of upload.
 
-Current milestone: **M0**. Next task: **C.1** Cockpit data basis and status logic.
+Current milestone: **M0**. Next task: **C.2** Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view.
 
 ## Roadmap
 
@@ -64,7 +64,9 @@ A status of `supported` means that findings support it within their stated limit
 
 Runs: 0 (0 research runs, the rest control cases). Findings: 0.
 
-No check has been recorded yet.
+| Check | Result | Code state | When |
+| --- | --- | --- | --- |
+| CHK-unit Unit tests: cockpit logic, data integrity, harmony, geometry | passed | `653b07d` | 2026-12-06 21:08 |
 
 ## Blockers
 
