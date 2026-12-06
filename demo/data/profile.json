@@ -1,0 +1,10 @@
+{
+  "schema": "cw/profile@1",
+  "id": "demo-default",
+  "note": "Weights set by hand as a starting point. A design choice under test, not a measured preference.",
+  "weights": {"visible": 4, "fit": 2, "measure": 2, "wrap": 1, "balance": 1, "fill": 2, "comfort": 2},
+  "switchPenalty": 0.03,
+  "ratios": null,
+  "lastLine": 0.5,
+  "quantum": 4
+}

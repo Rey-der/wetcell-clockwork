@@ -1,0 +1,314 @@
+// The browser adapter: measures, asks the core, applies the answer, checks the rendered result.
+//
+// What it reads:  the viewport, the declared covers (fixed or sticky bars), the section's box, and the content
+//                 needs of the components, measured in hidden twins that never get painted.
+// What it writes: grid properties and data-cw-* attributes on the section and its components. Nothing it
+//                 writes changes what it observes (viewport, covers, the inline size of the section).
+// The DOM order is never changed and no element is added to or removed from the page that stays there.
+// off() takes every written property and attribute back, so the page's own CSS is in charge again.
+//
+// Selectors of a contract (selectors.*):
+//   section     the section element; default [data-cw-section]
+//   components  either one selector for all components (ids from selectors.idAttribute, default data-cw)
+//               or an object {id: selector}, each resolved inside the section (":scope > h1")
+//   covers      a selector, or a list of selectors or {selector, edge?: "top"|"bottom", block?: pixels}
+// Per component (optional): mustShow (the descendant that has to be visible, default the whole component),
+//   noWrap (descendants that must stay on one line when the narrowest width is measured),
+//   measureOf (the descendant whose font defines the characters per line),
+//   lines: true or a selector (the line breaks of the component, or of that descendant, matter: the number of
+//   lines and the length of the last one are measured).
+import {validateContract, validateProfile, DEFAULT_PROFILE, statesOf, requests, solve, partKey, overlapArea} from '../core/index.js';
+
+const SECTION_ATTRIBUTES = ['data-cw-on', 'data-cw-arrangement', 'data-cw-status'];
+const round = v => Math.round(v * 100) / 100;
+
+/**
+ * @param {{contract: object, profile?: object, root?: Document, onResult?: (result: object) => void}} setup
+ * @returns {{on(): void, off(): void, refresh(): void, inspect(): object, destroy(): void, readonly active: boolean, readonly result: object|null}}
+ */
+export function mount({contract, profile = DEFAULT_PROFILE, root = document, onResult = () => {}}) {
+  const checked = validateContract(contract), checkedProfile = validateProfile(profile);
+  if (!checked.ok) throw new Error(`contract ${contract?.id ?? ''} is not valid: ${checked.errors.join('; ')}`);
+  if (!checkedProfile.ok) throw new Error(`profile is not valid: ${checkedProfile.errors.join('; ')}`);
+  const view = root.defaultView, selectors = contract.selectors ?? {}, dims = contract.variants ?? [];
+  const section = root.querySelector(selectors.section ?? '[data-cw-section]');
+  if (!section) throw new Error(`contract ${contract.id}: the section was not found`);
+  const byId = new Map(contract.components.map(c => [c.id, c])), parts = new Map();
+  for (const c of contract.components) {
+    const el = typeof selectors.components === 'object' && selectors.components
+      ? section.querySelector(selectors.components[c.id] ?? `[data-cw="${c.id}"]`)
+      : [...section.querySelectorAll(selectors.components ?? '[data-cw]')].find(e => e.getAttribute(selectors.idAttribute ?? 'data-cw') === c.id);
+    if (!el) throw new Error(`contract ${contract.id}: component ${c.id} was not found in the section`);
+    if (el.parentElement !== section) throw new Error(`contract ${contract.id}: component ${c.id} is not a child of the section`);
+    parts.set(c.id, el);
+  }
+  for (const child of section.children) {
+    if ([...parts.values()].includes(child)) continue;
+    const style = view.getComputedStyle(child);
+    if (style.display !== 'none' && !['absolute', 'fixed'].includes(style.position)) throw new Error(`contract ${contract.id}: the section has a child in the flow that is not a declared component (${child.tagName.toLowerCase()})`);
+  }
+  const covers = [selectors.covers ?? []].flat().map(c => typeof c === 'string' ? {selector: c} : c);
+  const states = new Map();   // every state the contract allows, by key
+  for (const a of contract.arrangements) for (const s of statesOf(contract, a)) states.set(s.key, s);
+
+  let active = false, sequence = 0, last = null, lastRunKey = '', frameRequest = 0, ownRuns = 0, fontsEpoch = 0, forget = false;
+  let cache = {key: '', base: null, needs: {}};
+  const rejected = new Set(), savedStyle = new Map(), savedAttributes = new Map();
+
+  // ---- reading the environment ----------------------------------------------------------------------------
+
+  function environment() {
+    const doc = root.documentElement, viewport = {w: doc.clientWidth, h: doc.clientHeight};
+    let top = 0, bottom = 0;
+    for (const cover of covers) for (const el of root.querySelectorAll(cover.selector)) {
+      const style = view.getComputedStyle(el), rect = el.getBoundingClientRect();
+      if (style.display === 'none' || style.visibility === 'hidden' || !rect.width || !rect.height || !['fixed', 'sticky'].includes(style.position)) continue;
+      const sticky = style.position === 'sticky', block = cover.block ?? rect.height;
+      const edge = cover.edge ?? (sticky ? (style.top !== 'auto' ? 'top' : 'bottom') : rect.top + rect.height / 2 < viewport.h / 2 ? 'top' : 'bottom');
+      if (edge === 'top') top = Math.max(top, (sticky ? parseFloat(style.top) || 0 : rect.top) + block);
+      else bottom = Math.max(bottom, (sticky ? parseFloat(style.bottom) || 0 : viewport.h - rect.bottom) + block);
+    }
+    const rect = section.getBoundingClientRect(), documentTop = rect.top + view.scrollY;
+    // A section that starts on the first screen is judged where the reader lands, at the top of the page.
+    // Any other section is judged scrolled up to the covers.
+    const shown = documentTop < viewport.h ? documentTop : top;
+    const box = {w: round(rect.width), h: round(Math.max(0, viewport.h - bottom - shown))};
+    const dependsOnBlock = contract.measurement?.viewportBlock === true;
+    return {viewport, insets: {top: round(top), bottom: round(bottom)}, box,
+      cacheKey: `${viewport.w}|${dependsOnBlock ? viewport.h : ''}|${box.w}|${fontsEpoch}`,
+      runKey: `${viewport.w}x${viewport.h}|${box.w}x${box.h}|${fontsEpoch}`};
+  }
+
+  // ---- twins: hidden copies in which the content needs are measured ---------------------------------------
+
+  function twin(options) {
+    const t = section.cloneNode(false);
+    for (const name of ['id', 'style', 'data-cw-arrangement', 'data-cw-status']) t.removeAttribute(name);
+    t.setAttribute('aria-hidden', 'true'); t.setAttribute('inert', ''); t.setAttribute('data-cw-twin', ''); t.setAttribute('data-cw-on', '');
+    for (const dim of dims) if (dim.target === 'section') t.setAttribute(dim.attribute, options[dim.id]);
+    Object.assign(t.style, {visibility: 'hidden', pointerEvents: 'none', display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gridTemplateRows: 'none',
+      gridTemplateAreas: 'none', gridAutoRows: 'auto', gap: '0px', alignItems: 'start', justifyItems: 'start', alignContent: 'start', minHeight: '0px', height: 'auto'});
+    return t;
+  }
+
+  function copy(id, options, width) {
+    const c = parts.get(id).cloneNode(true);
+    c.removeAttribute('id'); for (const el of c.querySelectorAll('[id]')) el.removeAttribute('id');
+    for (const dim of dims) if (dim.target === id) c.setAttribute(dim.attribute, options[dim.id]);
+    Object.assign(c.style, {gridColumn: '1', gridRow: 'auto', margin: '0px', alignSelf: 'start', justifySelf: 'start', minWidth: '0px', boxSizing: 'border-box',
+      width: width === 'min' ? 'min-content' : `${width}px`});
+    if (width === 'min') {
+      Object.assign(c.style, {overflowWrap: 'normal', wordBreak: 'normal'});
+      if (byId.get(id).noWrap) for (const el of c.querySelectorAll(byId.get(id).noWrap)) el.style.whiteSpace = 'nowrap';
+    }
+    return c;
+  }
+
+  /** Per state: the section's frame (padding and border), each part's narrowest width and its width per character. */
+  function measureBase() {
+    const twins = new Map(), probes = [];
+    for (const state of states.values()) {
+      if (!twins.has(state.section)) twins.set(state.section, {el: twin(state.options), seen: new Set()});
+      const t = twins.get(state.section);
+      for (const id of parts.keys()) {
+        const key = partKey(state, id);
+        if (t.seen.has(key)) continue;
+        t.seen.add(key);
+        const c = copy(id, state.options, 'min'), target = byId.get(id).measureOf ? c.querySelector(byId.get(id).measureOf) ?? c : c;
+        const probe = root.createElement('span');
+        probe.textContent = '0000000000';
+        Object.assign(probe.style, {position: 'absolute', visibility: 'hidden', whiteSpace: 'nowrap'});
+        target.append(probe); t.el.append(c);
+        probes.push({key, c, probe});
+      }
+    }
+    section.after(...[...twins.values()].map(t => t.el));
+    const frames = {}, mins = {}, ch = {};
+    for (const [key, t] of twins) {
+      const s = view.getComputedStyle(t.el), px = name => parseFloat(s[name]) || 0;
+      frames[key] = {top: px('paddingTop') + px('borderTopWidth'), right: px('paddingRight') + px('borderRightWidth'),
+        bottom: px('paddingBottom') + px('borderBottomWidth'), left: px('paddingLeft') + px('borderLeftWidth')};
+    }
+    for (const p of probes) {
+      ch[p.key] = round(p.probe.getBoundingClientRect().width / 10);
+      mins[p.key] = Math.ceil(p.c.getBoundingClientRect().width);
+    }
+    for (const t of twins.values()) t.el.remove();
+    return {frames, mins, ch};
+  }
+
+  /** The needs for a list of requests of the core: every copy is laid out in the same pass. */
+  function measureNeeds(wanted) {
+    const twins = new Map(), copies = [];
+    for (const r of wanted) {
+      if (!twins.has(r.section)) twins.set(r.section, twin(r.options));
+      const c = copy(r.component, r.options, r.width);
+      twins.get(r.section).append(c); copies.push({r, c});
+    }
+    section.after(...twins.values());
+    const out = {};
+    for (const {r, c} of copies) {
+      const rect = c.getBoundingClientRect(), over = c.scrollWidth - c.clientWidth;
+      const need = {w: round(rect.width), h: round(rect.height)};
+      if (over > 1) { need.overflow = true; need.overflowBy = over; }
+      const mustShow = byId.get(r.component).mustShow, target = mustShow ? c.querySelector(mustShow) : null;
+      if (target) { const m = target.getBoundingClientRect(); need.must = {x: round(m.left - rect.left), y: round(m.top - rect.top), w: round(m.width), h: round(m.height)}; }
+      const lines = byId.get(r.component).lines;
+      if (lines) Object.assign(need, linesOf(lines === true ? c : c.querySelector(lines) ?? c));
+      out[r.key] = need;
+    }
+    for (const t of twins.values()) t.remove();
+    return out;
+  }
+
+  /** The lines of an element's text: how many, and how long the last one is relative to the longest. */
+  function linesOf(el) {
+    const range = root.createRange();
+    range.selectNodeContents(el);
+    const lines = [];
+    for (const r of range.getClientRects()) {
+      if (!r.width || !r.height) continue;
+      const middle = r.top + r.height / 2, line = lines.find(l => middle > l.top && middle < l.bottom);
+      if (line) { line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right); line.top = Math.min(line.top, r.top); line.bottom = Math.max(line.bottom, r.bottom); }
+      else lines.push({top: r.top, bottom: r.bottom, left: r.left, right: r.right});
+    }
+    if (!lines.length) return {};
+    lines.sort((a, b) => a.top - b.top);
+    const widths = lines.map(l => l.right - l.left), longest = Math.max(...widths);
+    return {lines: lines.length, lastLine: round(widths[widths.length - 1] / longest)};
+  }
+
+  // ---- writing ----------------------------------------------------------------------------------------------
+
+  function setStyle(el, property, value) {
+    if (!savedStyle.has(el)) savedStyle.set(el, new Map());
+    const saved = savedStyle.get(el);
+    if (!saved.has(property)) saved.set(property, [el.style.getPropertyValue(property), el.style.getPropertyPriority(property)]);
+    el.style.setProperty(property, value);
+  }
+  function setAttribute(el, name, value) {
+    if (!savedAttributes.has(el)) savedAttributes.set(el, new Map());
+    const saved = savedAttributes.get(el);
+    if (!saved.has(name)) saved.set(name, el.getAttribute(name));
+    el.setAttribute(name, value);
+  }
+  function clear() {
+    for (const [el, saved] of savedStyle) for (const [property, [value, priority]] of saved) {
+      if (value) el.style.setProperty(property, value, priority); else el.style.removeProperty(property);
+    }
+    for (const [el, saved] of savedAttributes) for (const [name, value] of saved) {
+      if (value === null) el.removeAttribute(name); else el.setAttribute(name, value);
+    }
+    savedStyle.clear(); savedAttributes.clear();
+  }
+
+  function apply(result) {
+    const grid = result.geometry.grid;
+    for (const [property, value] of [['display', 'grid'], ['grid-template-areas', 'none'], ['gap', '0px'], ['align-items', 'start'], ['justify-items', 'stretch'],
+      ['align-content', 'start'], ['justify-content', 'stretch'],
+      ['grid-template-columns', grid.columns.map(c => `minmax(0,${c}fr)`).join(' ')],
+      ['grid-template-rows', grid.rows.map(r => `minmax(${r}px,auto)`).join(' ')]]) setStyle(section, property, value);
+    setAttribute(section, 'data-cw-on', '');
+    setAttribute(section, 'data-cw-arrangement', result.candidate.arrangement);
+    setAttribute(section, 'data-cw-status', result.status);
+    for (const dim of dims) setAttribute(dim.target === 'section' ? section : parts.get(dim.target), dim.attribute, result.candidate.options[dim.id]);
+    for (const [id, el] of parts) {
+      const place = grid.place[id];
+      for (const [property, value] of [['grid-column', `${place.column[0]} / ${place.column[1]}`], ['grid-row', `${place.row[0]} / ${place.row[1]}`],
+        ['margin', '0px'], ['align-self', 'start'], ['justify-self', 'stretch'], ['min-width', '0px']]) setStyle(el, property, value);
+    }
+  }
+
+  // ---- checking what is on the page --------------------------------------------------------------------------
+
+  /**
+   * The rendered section as it is now, engine on or off: where every part is, how much of what has to be
+   * visible is hidden below or beside the visible box, and whether parts overlap.
+   * @param {Set<string>} [released] mandatory components a relaxation has released
+   */
+  function inspect(released = new Set()) {
+    const env = environment(), origin = section.getBoundingClientRect();
+    const relative = r => ({x: round(r.left - origin.left), y: round(r.top - origin.top), w: round(r.width), h: round(r.height)});
+    const out = {viewport: env.viewport, insets: env.insets, box: env.box, height: round(origin.height), parts: {}, overlaps: [], ok: true};
+    for (const [id, el] of parts) {
+      const c = byId.get(id), rect = relative(el.getBoundingClientRect());
+      const must = relative(((c.mustShow && el.querySelector(c.mustShow)) || el).getBoundingClientRect());
+      const hidden = round(Math.min(must.h, Math.max(0, must.y + must.h - env.box.h)));
+      const clipped = round(Math.max(0, must.x + must.w - env.box.w, -must.x));
+      out.parts[id] = {rect, must, hidden, clipped, mandatory: c.mandatory};
+      if (c.mandatory && !released.has(id) && (hidden > 1 || clipped > 1)) out.ok = false;
+    }
+    const ids = [...parts.keys()];
+    for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+      if (overlapArea(out.parts[ids[i]].rect, out.parts[ids[j]].rect) > 1) { out.overlaps.push([ids[i], ids[j]]); out.ok = false; }
+    }
+    return out;
+  }
+
+  // ---- the loop ----------------------------------------------------------------------------------------------
+
+  function run(force = false) {
+    if (!active) return;
+    const env = environment();
+    if (!force && env.runKey === lastRunKey) return;
+    if (env.runKey !== lastRunKey) rejected.clear();
+    lastRunKey = env.runKey;
+    const started = view.performance.now();
+    if (env.cacheKey !== cache.key) cache = {key: env.cacheKey, base: null, needs: {}};
+    if (!cache.base) cache.base = measureBase();
+    const forCore = {box: env.box, ...cache.base};
+    const wanted = requests(contract, profile, forCore).filter(r => !(r.key in cache.needs));
+    if (wanted.length) Object.assign(cache.needs, measureNeeds(wanted));
+    const measured = view.performance.now();
+
+    // The advantage of what is shown is for continuity while a window is resized. After a change of fonts the
+    // first choice was made on other measurements, so it gets no advantage: the result at load does not depend on timing.
+    const previous = last?.candidate && !forget ? {key: last.candidate.key, arrangement: last.candidate.arrangement, state: last.candidate.state} : null;
+    forget = false;
+    let result, check = null, tries = 0;
+    for (;;) {
+      result = solve(contract, profile, forCore, cache.needs, previous, {exclude: rejected});
+      if (!result.candidate) { clear(); break; }
+      apply(result);
+      const released = new Set((contract.relaxations ?? []).filter(r => result.relaxed.includes(r.id)).flatMap(r => r.release));
+      check = inspect(released);
+      if (check.ok || result.status === 'unsatisfiable') break;
+      rejected.add(result.candidate.key);   // the page disagreed with the prediction: this candidate is out here
+      if (++tries >= 4) { clear(); result = {...result, status: 'unverified', candidate: null}; break; }
+    }
+    if (!result.candidate) section.setAttribute('data-cw-status', result.status);
+    last = {...result, sequence: ++sequence, verified: check ? check.ok : null, rejected: [...rejected], check,
+      environment: {viewport: env.viewport, insets: env.insets, box: env.box},
+      timing: {measureMs: round(measured - started), totalMs: round(view.performance.now() - started), measuredNow: wanted.length, measuredKept: Object.keys(cache.needs).length}};
+    onResult(last);
+  }
+
+  function schedule() {
+    if (frameRequest || !active) return;
+    frameRequest = view.requestAnimationFrame(() => { frameRequest = 0; run(); });
+  }
+  const onResize = () => { ownRuns = 0; schedule(); };
+  // A change of the surroundings that is not a window resize (a scrollbar that appears, a cover that changes):
+  // followed a few times, then left alone until the next real resize, so that two states cannot chase each other.
+  const observer = new view.ResizeObserver(() => { if (ownRuns++ < 3) schedule(); });
+  view.addEventListener('resize', onResize);
+  if (section.parentElement) observer.observe(section.parentElement);
+  for (const cover of covers) for (const el of root.querySelectorAll(cover.selector)) observer.observe(el);
+  const onFonts = () => { fontsEpoch++; forget = true; ownRuns = 0; schedule(); };
+  root.fonts?.addEventListener?.('loadingdone', onFonts);
+  view.addEventListener('load', onFonts);
+
+  return {
+    on() { if (active) return; active = true; lastRunKey = ''; run(true); },
+    off() { if (!active) return; active = false; clear(); section.removeAttribute('data-cw-status'); last = null; lastRunKey = ''; },
+    refresh() { cache = {key: '', base: null, needs: {}}; run(true); },
+    inspect: () => inspect(),
+    destroy() {
+      this.off(); observer.disconnect(); view.removeEventListener('resize', onResize); view.removeEventListener('load', onFonts);
+      root.fonts?.removeEventListener?.('loadingdone', onFonts);
+      if (frameRequest) view.cancelAnimationFrame(frameRequest);
+    },
+    get active() { return active; },
+    get result() { return last; },
+  };
+}

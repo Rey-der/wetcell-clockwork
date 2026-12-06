@@ -1,0 +1,229 @@
+// The engine core: contract check, candidates, hard rules before score, conflict paths, determinism.
+// The content needs here come from a simple text model (characters per line), not from a browser.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateContract, validateProfile, DEFAULT_PROFILE, candidates, cellWidths, requests, solve, partKey, statesOf,
+  leaves, readingOrder, inversions, MAX_PROPORTIONS} from '../../src/core/index.js';
+
+const clone = value => JSON.parse(JSON.stringify(value));
+const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; };
+
+const CONTRACT = freeze({
+  schema: 'cw/contract@1', id: 'test-section',
+  components: [
+    {id: 'title', priority: 1, mandatory: true},
+    {id: 'lead', priority: 2, mandatory: false, measure: {min: 20, ideal: [45, 75], max: 95}},
+    {id: 'action', priority: 1, mandatory: true, gapBefore: 30},
+    {id: 'facts', priority: 3, mandatory: false},
+  ],
+  readingOrder: ['title', 'lead', 'action', 'facts'],
+  spacing: {row: 20, column: 40},
+  variants: [{id: 'density', target: 'section', attribute: 'data-cw-density', options: [{id: 'full', cost: 0}, {id: 'tight', cost: 1, scale: 0.5}]}],
+  arrangements: [
+    {id: 'column', tree: {stack: ['title', 'lead', 'action', 'facts']}},
+    {id: 'aside', tree: {row: [{stack: ['title', 'lead', 'action']}, 'facts'], splits: ['2:1', '3:2', '1:1']}},
+    {id: 'beside', tree: {row: ['title', {stack: ['lead', 'action', 'facts']}], splits: ['1:1', '2:3', '1:2']}},
+  ],
+  fallback: {arrangement: 'column', options: {density: 'tight'}},
+});
+
+// characters, pixels per character, pixels per line, narrowest sensible width
+const TEXT = {title: {chars: 18, ch: 30, line: 60, min: 200}, lead: {chars: 220, ch: 9, line: 27, min: 120},
+  action: {chars: 20, ch: 9, line: 46, min: 190}, facts: {chars: 90, ch: 9, line: 24, min: 150}};
+const FRAMES = {'density=full': {top: 60, right: 40, bottom: 40, left: 40}, 'density=tight': {top: 20, right: 20, bottom: 20, left: 20}};
+
+function environment(w, h, contract = CONTRACT) {
+  const mins = {}, ch = {};
+  for (const section of Object.keys(FRAMES)) for (const c of contract.components) {
+    const key = partKey({section, form: {}}, c.id);
+    mins[key] = TEXT[c.id].min; ch[key] = TEXT[c.id].ch;
+  }
+  return {box: {w, h}, frames: FRAMES, mins, ch};
+}
+function measure(contract, profile, env) {
+  const needs = {};
+  for (const r of requests(contract, profile, env)) {
+    const t = TEXT[r.component], scale = r.section === 'density=tight' ? 0.8 : 1;
+    needs[r.key] = {w: r.width, h: Math.ceil(t.chars * t.ch / r.width) * t.line * scale};
+  }
+  return needs;
+}
+function run(w, h, {contract = CONTRACT, profile = DEFAULT_PROFILE, previous = null, options} = {}) {
+  const env = environment(w, h, contract);
+  return solve(contract, profile, env, measure(contract, profile, env), previous, options);
+}
+
+test('the test contract and the default profile are valid', () => {
+  assert.deepEqual(validateContract(CONTRACT), {ok: true, errors: []});
+  assert.deepEqual(validateProfile(DEFAULT_PROFILE), {ok: true, errors: []});
+});
+
+test('a contract is rejected for each kind of mistake, with the mistake named', () => {
+  const cases = [
+    [c => { c.schema = 'cw/contract@2'; }, /schema/],
+    [c => { c.components[1].id = 'title'; }, /used twice/],
+    [c => { delete c.components[0].mandatory; }, /mandatory/],
+    [c => { c.readingOrder = ['title', 'lead', 'action']; }, /facts is missing/],
+    [c => { c.arrangements[0].tree = {stack: ['title', 'action', 'lead', 'facts']}; }, /shows lead before action|shows action before lead/],
+    [c => { c.arrangements[0].tree = {stack: ['title', 'lead', 'action']}; }, /places facts 0 times/],
+    [c => { c.arrangements[0].tree = {stack: ['title', 'title', 'lead', 'action', 'facts']}; }, /places title 2 times/],
+    [c => { c.arrangements[1].tree = {row: ['title', 'lead', {stack: ['action', 'facts']}]}; }, /row of 3/],
+    [c => { c.arrangements[1].tree.splits = ['7:4']; }, /not a consonant ratio/],
+    [c => { c.arrangements[1].tree = {row: ['title', {row: ['lead', {row: ['action', 'facts']}]}]}; }, new RegExp(`at most ${MAX_PROPORTIONS}`)],
+    [c => { c.variants[0].attribute = 'class'; }, /data-cw-/],
+    [c => { c.variants[0].options[1].cost = 2; }, /cost/],
+    [c => { c.arrangements[0].with = {density: ['huge']}; }, /options it does not have/],
+    [c => { c.relaxations = [{id: 'r', release: ['lead']}]; }, /not a mandatory component/],
+    [c => { c.fallback = {arrangement: 'none'}; }, /not an arrangement/],
+    [c => { c.components[1].measure = {min: 50, ideal: [45, 75], max: 95}; }, /measure/],
+    [c => { c.arrangements[2].cost = 1.5; }, /cost must lie/],
+  ];
+  for (const [damage, expected] of cases) {
+    const c = clone(CONTRACT); damage(c);
+    const r = validateContract(c);
+    assert.equal(r.ok, false, String(expected));
+    assert.ok(r.errors.some(e => expected.test(e)), `${expected}: ${r.errors.join(' | ')}`);
+  }
+});
+
+test('the reading order of every arrangement is the declared one, decided from the tree alone', () => {
+  for (const a of CONTRACT.arrangements) assert.deepEqual(leaves(a.tree), CONTRACT.readingOrder, a.id);
+});
+
+test('candidates come in a fixed order and every one has its own key', () => {
+  const list = candidates(CONTRACT, DEFAULT_PROFILE);
+  assert.equal(list.length, 2 * (1 + 3 + 3));
+  assert.deepEqual(list.map(c => c.index), list.map((_, i) => i));
+  assert.equal(new Set(list.map(c => c.key)).size, list.length);
+  assert.equal(list[0].key, 'column|density=full|-');
+  assert.deepEqual(candidates(CONTRACT, DEFAULT_PROFILE).map(c => c.key), list.map(c => c.key));
+  assert.deepEqual(statesOf(CONTRACT, CONTRACT.arrangements[0]).map(s => [s.key, s.gap.row, s.gap.column, s.cost]), [['density=full', 20, 40, 0], ['density=tight', 10, 20, 1]]);
+});
+
+test('a row divides its width in the chosen consonant ratio, after the gap', () => {
+  const c = candidates(CONTRACT, DEFAULT_PROFILE).find(c => c.key === 'aside|density=full|2:1');
+  const widths = cellWidths(c, 940);
+  assert.equal(widths.get('title'), 600); assert.equal(widths.get('facts'), 300);
+  assert.equal(widths.get('lead'), 600); assert.equal(widths.get('action'), 600);
+});
+
+test('measurements are asked at widths rounded down to the quantum, once each, and never for a cell that is too narrow', () => {
+  const env = environment(700, 600), list = requests(CONTRACT, DEFAULT_PROFILE, env);
+  assert.equal(new Set(list.map(r => r.key)).size, list.length);
+  assert.ok(list.every(r => r.width % DEFAULT_PROFILE.quantum === 0 && r.width > 0));
+  const narrow = requests(CONTRACT, DEFAULT_PROFILE, environment(360, 600));
+  assert.deepEqual([...new Set(narrow.map(r => r.width))].sort((a, b) => a - b), [280, 320], 'only the two single columns: every row would squeeze a part below its minimum');
+  const tiny = requests(CONTRACT, DEFAULT_PROFILE, environment(180, 600));
+  assert.deepEqual([...new Set(tiny.map(r => `${r.section}:${r.width}`))], ['density=tight:136'], 'the fallback is measured even where it breaks a rule');
+});
+
+test('the same input gives the same result, and the input is not changed', () => {
+  const env = freeze(environment(1280, 420)), needs = freeze(measure(CONTRACT, DEFAULT_PROFILE, env));
+  const a = solve(CONTRACT, DEFAULT_PROFILE, env, needs), b = solve(CONTRACT, DEFAULT_PROFILE, env, needs);
+  assert.deepEqual(a, b);
+  assert.equal(a.status, 'satisfiable');
+});
+
+test('a tall and narrow box gets the single column, a wide and flat box gets parts side by side', () => {
+  const narrow = run(380, 1400), flat = run(1280, 420);
+  assert.equal(narrow.candidate.arrangement, 'column');
+  assert.notEqual(flat.candidate.arrangement, 'column');
+  for (const r of [narrow, flat]) {
+    assert.equal(r.status, 'satisfiable'); assert.deepEqual(r.violations, []);
+    const rects = Object.fromEntries(Object.entries(r.geometry.items).map(([id, item]) => [id, item.cell]));
+    assert.deepEqual(inversions(CONTRACT.readingOrder, readingOrder(rects)), [], 'the geometry reads in the declared order');
+  }
+});
+
+test('feasibility comes before score: a candidate that hides a mandatory part loses to one that scores lower', () => {
+  const profile = {...DEFAULT_PROFILE, weights: {visible: 0, fit: 0, measure: 0, wrap: 0, balance: 0, fill: 0, comfort: 10}};
+  const roomy = run(700, 2000, {profile}), flat = run(700, 250, {profile});
+  assert.equal(roomy.candidate.options.density, 'full', 'with room, the profile takes the full form');
+  assert.equal(flat.status, 'satisfiable');
+  assert.equal(flat.candidate.options.density, 'tight', 'without room only the tight form shows the action');
+  assert.ok(flat.score < roomy.score);
+  for (const id of ['title', 'action']) {
+    const must = flat.geometry.items[id].must;
+    assert.ok(must.y + must.h <= 250 + 0.5, `${id} ends at ${must.y + must.h}`);
+  }
+});
+
+test('a cell below the minimum of its part is never chosen, and a part that overflows its cell is rejected', () => {
+  const r = run(520, 2000);
+  for (const [id, item] of Object.entries(r.geometry.items)) assert.ok(item.cell.w >= TEXT[id].min, `${id}: ${item.cell.w}`);
+  const env = environment(1280, 2000), needs = measure(CONTRACT, DEFAULT_PROFILE, env);
+  const first = solve(CONTRACT, DEFAULT_PROFILE, env, needs);
+  const spoiled = Object.fromEntries(Object.entries(needs).map(([key, need]) => [key, key.includes('|facts|') && need.w === first.geometry.items.facts.cell.w - first.geometry.items.facts.cell.w % 8 ? {...need, overflow: true, overflowBy: 12} : need]));
+  const second = solve(CONTRACT, DEFAULT_PROFILE, env, spoiled);
+  assert.notEqual(second.candidate.key, first.candidate.key);
+});
+
+test('when nothing is feasible, the permitted relaxations are tried in order and the result says which were used', () => {
+  const contract = {...clone(CONTRACT), relaxations: [{id: 'action-may-scroll', release: ['action']}, {id: 'title-may-scroll', release: ['title']}]};
+  assert.ok(validateContract(contract).ok);
+  const strict = run(360, 250), relaxed = run(360, 250, {contract}), far = run(360, 60, {contract});
+  assert.equal(strict.status, 'unsatisfiable');
+  assert.equal(relaxed.status, 'satisfiable-under-alternative-contract');
+  assert.deepEqual(relaxed.relaxed, ['action-may-scroll']);
+  assert.deepEqual(relaxed.violations.map(v => [v.rule, v.component]), [['visible', 'action']]);
+  assert.deepEqual(far.relaxed, ['action-may-scroll', 'title-may-scroll']);
+});
+
+test('unsatisfiable: the declared fallback is returned and its violations are named; without a fallback there is no candidate', () => {
+  const r = run(360, 250);
+  assert.equal(r.status, 'unsatisfiable');
+  assert.equal(r.candidate.arrangement, 'column'); assert.equal(r.candidate.options.density, 'tight');
+  assert.ok(r.violations.some(v => v.rule === 'visible' && v.component === 'action' && v.by > 0));
+  assert.equal(r.counts.feasible, 0);
+  const squeezed = run(180, 5000);
+  assert.equal(squeezed.status, 'unsatisfiable');
+  assert.ok(squeezed.violations.some(v => v.rule === 'inline'), 'too narrow for any arrangement: the inline rule is named');
+  const bare = clone(CONTRACT); delete bare.fallback;
+  const none = run(360, 250, {contract: bare});
+  assert.equal(none.status, 'unsatisfiable'); assert.equal(none.candidate, null);
+  assert.ok(none.violations.length > 0);
+});
+
+test('the arrangement that is shown keeps a small advantage, and a candidate that failed on the page is left out', () => {
+  const free = run(1280, 420);
+  const other = candidates(CONTRACT, DEFAULT_PROFILE).find(c => c.arrangement === free.candidate.arrangement && c.state.key === free.candidate.state && c.key !== free.candidate.key);
+  const sticky = {...DEFAULT_PROFILE, switchPenalty: 0.5};
+  const kept = run(1280, 420, {profile: sticky, previous: {key: other.key, arrangement: other.arrangement, state: other.state.key}});
+  assert.equal(kept.candidate.key, other.key, 'a large enough advantage keeps the previous candidate');
+  const without = run(1280, 420, {options: {exclude: new Set([free.candidate.key])}});
+  assert.notEqual(without.candidate.key, free.candidate.key);
+  assert.equal(without.status, 'satisfiable');
+});
+
+test('the grid of a result reproduces its cells: tracks add up, and every part spans exactly its cell', () => {
+  for (const [w, h] of [[1280, 420], [700, 330], [380, 1400], [1920, 600]]) {
+    const r = run(w, h), g = r.geometry.grid, frame = r.geometry.frame;
+    const sum = (list, from, to) => list.slice(from - 1, to - 1).reduce((s, v) => s + v, 0);
+    assert.ok(Math.abs(sum(g.columns, 1, g.columns.length + 1) - (w - frame.left - frame.right)) < 0.1);
+    assert.ok(Math.abs(sum(g.rows, 1, g.rows.length + 1) - (r.geometry.height - frame.top - frame.bottom)) < 0.1);
+    for (const [id, item] of Object.entries(r.geometry.items)) {
+      const p = g.place[id];
+      assert.ok(Math.abs(sum(g.columns, ...p.column) - item.cell.w) < 0.1, `${w}x${h} ${id} columns`);
+      assert.ok(Math.abs(sum(g.rows, ...p.row) - item.cell.h) < 0.1, `${w}x${h} ${id} rows`);
+      assert.ok(Math.abs(sum(g.columns, 1, p.column[0]) - (item.cell.x - frame.left)) < 0.1);
+      assert.ok(Math.abs(sum(g.rows, 1, p.row[0]) - (item.cell.y - frame.top)) < 0.1);
+    }
+  }
+});
+
+test('goals are values in 0..1 and the score is their weighted mean', () => {
+  const r = run(1280, 420), w = DEFAULT_PROFILE.weights;
+  for (const [goal, value] of Object.entries(r.goals)) assert.ok(value >= 0 && value <= 1, `${goal}: ${value}`);
+  const expected = Object.keys(w).reduce((s, g) => s + w[g] * r.goals[g], 0) / Object.values(w).reduce((s, v) => s + v, 0);
+  assert.ok(Math.abs(r.score - expected) < 1e-4);
+});
+
+test('a profile is rejected for a negative weight, an unknown goal, an unknown ratio or no weight at all', () => {
+  const p = change => validateProfile({...clone(DEFAULT_PROFILE), ...change});
+  assert.equal(p({weights: {...DEFAULT_PROFILE.weights, fit: -1}}).ok, false);
+  assert.equal(p({weights: {...DEFAULT_PROFILE.weights, beauty: 1}}).ok, false);
+  assert.equal(p({ratios: ['7:4']}).ok, false);
+  assert.equal(p({weights: {visible: 0, fit: 0, measure: 0, wrap: 0, balance: 0, fill: 0, comfort: 0}}).ok, false);
+  assert.equal(p({lastLine: 0}).ok, false);
+  assert.equal(p({ratios: ['1:1', '3:2']}).ok, true);
+});

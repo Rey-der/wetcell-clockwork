@@ -1,0 +1,35 @@
+{
+  "schema": "cw/contract@1",
+  "id": "demo-section-engine",
+  "page": "demo/index.html?arch=a3",
+  "note": "The contract the engine works from. The components, their order and the mandatory set are those of contract.json, the contract of the first comparison, which stays unchanged. Mandatory means: fully inside the reference box, the viewport minus the declared covers, at the top of the page.",
+  "selectors": {"section": "[data-cw-section]", "components": "[data-cw]", "idAttribute": "data-cw", "covers": "[data-cw-cover]"},
+  "measurement": {"viewportBlock": true},
+  "readingOrder": ["claim", "action", "figures", "support", "details"],
+  "components": [
+    {"id": "claim", "role": "statement", "priority": 1, "mandatory": true, "lines": "h1", "measureOf": ".cw-lead", "measure": {"min": 24, "ideal": [40, 75], "max": 90}},
+    {"id": "action", "role": "action", "priority": 1, "mandatory": true, "noWrap": "a"},
+    {"id": "visual", "role": "visual", "priority": 2, "mandatory": true, "orderFree": true},
+    {"id": "figures", "role": "figures", "priority": 3, "mandatory": true},
+    {"id": "support", "role": "text", "priority": 4, "mandatory": false},
+    {"id": "details", "role": "detail", "priority": 5, "mandatory": false}
+  ],
+  "spacing": {"row": 24, "column": 32},
+  "variants": [
+    {"id": "density", "target": "section", "attribute": "data-cw-density", "options": [{"id": "full", "cost": 0}, {"id": "compact", "cost": 0.5, "scale": 0.7}]},
+    {"id": "visual", "target": "visual", "attribute": "data-cw-form", "options": [{"id": "full", "cost": 0}, {"id": "band", "cost": 0.25}, {"id": "slim", "cost": 0.5}]}
+  ],
+  "arrangements": [
+    {"id": "column", "tree": {"stack": ["claim", "action", "visual", "figures", "support", "details"]}},
+    {"id": "picture-right", "tree": {"stack": [
+      {"row": [{"stack": ["claim", "action", "figures"]}, "visual"], "splits": ["1:1", "5:4", "4:3", "3:2", "5:3", "2:1"]},
+      {"row": ["support", "details"], "splits": ["1:1", "3:2", "2:1"]}]}},
+    {"id": "picture-right-tall", "tree": {"row": [{"stack": ["claim", "action", "figures", "support", "details"]}, "visual"], "splits": ["1:1", "5:4", "4:3", "3:2", "5:3", "2:1"]}},
+    {"id": "three", "tree": {"row": [{"stack": ["claim", "action"]}, {"row": ["visual", {"stack": ["figures", "support", "details"]}], "splits": ["1:1", "4:5", "3:4"]}], "splits": ["1:1", "4:5", "3:4", "2:3"]}}
+  ],
+  "relaxations": [
+    {"id": "figures-may-scroll", "release": ["figures"]},
+    {"id": "picture-may-scroll", "release": ["visual"]}
+  ],
+  "fallback": {"arrangement": "column", "options": {"density": "compact", "visual": "slim"}}
+}

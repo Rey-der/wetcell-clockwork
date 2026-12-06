@@ -1,0 +1,18 @@
+/* Architecture A3: the engine. This sheet holds only the forms the engine may choose from and the one thing the
+   page has to promise it. The arrangement itself is written by the adapter (src/dom/adapter.js) as grid lines.
+   Every rule here is inert for A1 and A2: it needs data-arch="a3" or an attribute the engine sets. */
+
+/* The engine must not move what it observes: the section starts at the top of the host, not centred in it. */
+html[data-arch="a3"] .cw-host { align-content: start; }
+
+/* density */
+.cw-section[data-cw-density="compact"] { font-size: 1rem; }
+.cw-section[data-cw-density="compact"] > .cw-claim h1 { font-size: clamp(1.5rem, 1rem + 2cqi, 2.5rem); }
+.cw-section[data-cw-density="compact"] > .cw-claim .cw-lead { margin-block-start: 0.4em; }
+.cw-section[data-cw-density="compact"] > .cw-figures div { padding: 0.5rem 0.75rem; }
+.cw-section[data-cw-density="compact"] > .cw-figures dt { font-size: 1.5em; }
+
+/* the picture: full, a band, or a slim strip */
+.cw-section[data-cw-on] > .cw-visual { aspect-ratio: 3 / 2; inline-size: 100%; block-size: auto; min-block-size: 0; max-block-size: 60svh; }
+.cw-section[data-cw-on] > .cw-visual[data-cw-form="band"] { aspect-ratio: 5 / 2; max-block-size: 36svh; }
+.cw-section[data-cw-on] > .cw-visual[data-cw-form="slim"] { aspect-ratio: 4 / 1; max-block-size: 22svh; min-block-size: 3.5rem; }
