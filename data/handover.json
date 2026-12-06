@@ -1,0 +1,23 @@
+{
+  "schema": "cw/handover@1",
+  "note": "Continuation state for the next session. HANDOVER.md is generated from this file and from the task list.",
+  "updated": "2026-12-06",
+  "notes": [
+    "The cockpit has priority (decision D-010, D-011): data basis and logic first, then the interface, then the first comparison P-VIS-1 on the two CSS baselines.",
+    "A state-of-the-art survey was delegated and its result is not integrated yet: when it arrives, check it, write research/STATE_OF_THE_ART.md and research/BIBLIOGRAPHY.bib, then the novelty analysis.",
+    "src/core/harmony.js and geometry.js exist but have no tests yet."
+  ],
+  "commands": [
+    {"cmd": "npm test", "what": "unit tests of core and cockpit logic"},
+    {"cmd": "npm run evaluate", "what": "evaluate milestones, append derived events, write data/derived/"},
+    {"cmd": "npm run docs", "what": "regenerate the status documents from data/"},
+    {"cmd": "npm run demo", "what": "serve the repository on http://127.0.0.1:4173/ (cockpit at /cockpit/, demo at /demo/)"}
+  ],
+  "blockers": [],
+  "ownerQuestions": [
+    "Which name should stand in the copyright line of LICENSE?",
+    "Should the paper's working title follow the project name (wetCell Clockwork) or stay 'Kepler's Clockwork'?",
+    "Is there a moodboard or a set of visual references that may be analysed (outside the repository)?",
+    "Who can take part in the pairwise comparisons, and when?"
+  ]
+}

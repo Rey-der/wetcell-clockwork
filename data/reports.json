@@ -1,0 +1,6 @@
+{
+  "schema": "cw/reports@1",
+  "note": "Summaries built from events by 'node tools/cockpit.mjs report'. Each report lists the events it covers, so no event is reported twice. Defaults (working defaults, not scientific thresholds): a summary after three completed experiments or 60 minutes of active work and at the end of a session, only when unreported reportable events exist.",
+  "settings": {"experimentsPerReport": 3, "minutesPerReport": 60},
+  "items": []
+}

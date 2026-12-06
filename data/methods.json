@@ -1,0 +1,437 @@
+{
+  "schema": "cw/methods@1",
+  "note": "Measurement catalogue. Small on purpose. A method's control cases validate the measuring chain; they are not findings about the layout engine.",
+  "terms": {
+    "repetition": "the same method run again, to study its scatter",
+    "counter-measurement": "the same quantity measured with another instrument or an independently implemented evaluation",
+    "complementary": "the same question examined through a different quantity; the two are not equated"
+  },
+  "items": [
+    {
+      "id": "MV-vis-dom",
+      "version": 1,
+      "title": "Visible share of a component from browser boxes",
+      "question": "MQ-geometry",
+      "source": "own derivation; uses getBoundingClientRect, the boxes of clipping ancestors and of fixed bars",
+      "quantity": {
+        "name": "visible share of a component in the first viewport",
+        "kind": "direct",
+        "unit": "share of the component's box area, 0..1",
+        "calculation": "area of (component box ∩ reference box ∩ every clipping ancestor's box) minus the area covered by opaque fixed or sticky bars, divided by the component's box area",
+        "direction": "higher is better; 1 means fully visible without scrolling",
+        "validity": "rectangular, axis-aligned boxes; opaque covers that the page declares; not for transformed, rounded or partly transparent covers"
+      },
+      "procedure": {
+        "tool": "Playwright with a Chromium-based browser",
+        "inputs": "page, content variant, window size, list of component selectors and of declared cover selectors",
+        "conditions": "device scale factor 1, fonts loaded, no animation running, scroll position 0",
+        "evaluation": "per component and state one number; aggregated as median and minimum per architecture"
+      },
+      "error": {
+        "resolution": "sub-pixel boxes; shares to about 0.001",
+        "scatter": "none expected between repetitions on one machine; to be confirmed by repetition",
+        "confounders": "font fallback changes line breaks; scrollbars change the width; covers that are not declared are missed",
+        "systematic": "counts a box as visible even where its text is painted outside it or where an undeclared element lies on top",
+        "effort": "low: one script evaluation per state"
+      },
+      "tolerance": "methods agree if the shares differ by at most 0.02; a change of at least 0.10 for a mandatory component counts as practically relevant",
+      "counterCheck": {
+        "method": "MV-vis-pixel",
+        "kind": "counter-measurement",
+        "independence": "different instrument (raster picture, not layout boxes) and separately written evaluation; same browser, machine, page and window size, so not independent in those"
+      },
+      "decision": "pilot",
+      "decisionReason": "cheap and exact for declared covers; adopted as the basis only if the pixel census agrees (protocol P-VIS-1)",
+      "controlCases": [
+        {"id": "valid", "description": "a component fully inside the viewport, nothing on top: expected share 1"},
+        {"id": "violated", "description": "a component half below the bottom edge and partly under a fixed bar: expected share from construction"},
+        {"id": "near-tolerance", "description": "a component clipped by 2 % and by 3 % of its area: the method must separate the two around the tolerance"}
+      ],
+      "implementation": null
+    },
+    {
+      "id": "MV-vis-pixel",
+      "version": 1,
+      "title": "Visible share of a component by pixel census",
+      "question": "MQ-geometry",
+      "source": "own derivation; a rendering-based check in the spirit of visual regression testing",
+      "quantity": {
+        "name": "visible share of a component in the first viewport",
+        "kind": "direct",
+        "unit": "share of the component's pixels, 0..1",
+        "calculation": "the component is painted in a unique flat colour by a test stylesheet; pixels of that colour in a screenshot of the viewport, divided by the pixel count of the component's full box",
+        "direction": "higher is better",
+        "validity": "opaque components; counts whatever is really painted on top, declared or not"
+      },
+      "procedure": {
+        "tool": "Playwright screenshot (PNG), pixel count in Node",
+        "inputs": "as MV-vis-dom, plus a test stylesheet that flattens the component to one colour",
+        "conditions": "device scale factor 1, anti-aliasing excluded by counting exact colour matches inside the box and comparing with the integer box area",
+        "evaluation": "per component and state one number"
+      },
+      "error": {
+        "resolution": "one pixel; for a 200 × 100 box about 0.00005, at box edges up to (perimeter / area)",
+        "scatter": "none expected; to be confirmed by repetition",
+        "confounders": "sub-pixel box edges, anti-aliased borders, the test stylesheet may change the layout if it touches more than colour",
+        "systematic": "undercounts by the edge pixels of fractional boxes",
+        "effort": "medium: one screenshot and a pixel pass per component and state"
+      },
+      "tolerance": "as MV-vis-dom",
+      "counterCheck": {
+        "method": "MV-vis-dom",
+        "kind": "counter-measurement",
+        "independence": "see MV-vis-dom"
+      },
+      "decision": "pilot",
+      "decisionReason": "slower, but sees real paint; serves as the counter-measurement for the box method",
+      "controlCases": [
+        {"id": "valid", "description": "as MV-vis-dom"},
+        {"id": "violated", "description": "as MV-vis-dom"},
+        {"id": "near-tolerance", "description": "as MV-vis-dom"}
+      ],
+      "implementation": null
+    },
+    {
+      "id": "MV-geo-predict",
+      "version": 1,
+      "title": "Rule check on predicted boxes",
+      "question": "MQ-geometry",
+      "source": "own derivation: the engine's slicing-tree prediction and its rule code",
+      "quantity": {
+        "name": "hard-rule violations of a candidate layout",
+        "kind": "proxy",
+        "unit": "count and names of violated rules; pixels for size and fit rules",
+        "calculation": "the rules of the contract evaluated on the boxes the engine predicts from measured content need",
+        "direction": "0 required",
+        "validity": "only as good as the prediction model; says nothing about paint, covers outside the section or font effects"
+      },
+      "procedure": {
+        "tool": "engine core in Node or in the page",
+        "inputs": "contract, profile, window size, measured content need",
+        "conditions": "none beyond the inputs: a pure function",
+        "evaluation": "per state the chosen candidate's violations"
+      },
+      "error": {
+        "resolution": "0.5 px comparisons",
+        "scatter": "none: deterministic",
+        "confounders": "stale or quantised content measurements",
+        "systematic": "the grid model is simplified (row heights, alignment)",
+        "effort": "low"
+      },
+      "tolerance": "prediction and rendering must agree on feasibility in at least 99 % of sampled states (hypothesis H5)",
+      "counterCheck": {
+        "method": "MV-vis-dom",
+        "kind": "complementary",
+        "independence": "a different quantity (rendered boxes, not predicted ones); the rule code is shared, which is intended and limits independence"
+      },
+      "decision": "deferred",
+      "decisionReason": "needs the engine core, which is not built yet",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-time-solve",
+      "version": 1,
+      "title": "Instrumented solve time",
+      "question": "MQ-speed",
+      "source": "own derivation; performance.now around the solve call",
+      "quantity": {
+        "name": "duration of one layout decision",
+        "kind": "direct",
+        "unit": "ms; median, 95th percentile, maximum",
+        "calculation": "time from the start of a solve to its result, measurement of content need included and reported separately",
+        "direction": "lower is better",
+        "validity": "the decision only; not layout, paint or compositing"
+      },
+      "procedure": {
+        "tool": "the engine's own timing, read through Playwright",
+        "inputs": "resize path, content variant",
+        "conditions": "documented device and browser, with and without processor throttling, warm and cold cache reported separately",
+        "evaluation": "distribution per path"
+      },
+      "error": {
+        "resolution": "timer resolution of the browser (coarsened, typically 0.1 ms or worse)",
+        "scatter": "machine load; to be measured by repetition",
+        "confounders": "instrumentation, development tools, other processes",
+        "systematic": "excludes everything the browser does after the decision",
+        "effort": "low"
+      },
+      "tolerance": "budget fixed after the baseline measurement (BENCHMARKS.md)",
+      "counterCheck": {
+        "method": "MV-time-trace",
+        "kind": "complementary",
+        "independence": "different quantity; values may differ without contradiction"
+      },
+      "decision": "deferred",
+      "decisionReason": "needs the engine core",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-time-trace",
+      "version": 1,
+      "title": "Browser trace from size change to updated picture",
+      "question": "MQ-speed",
+      "source": "browser tracing; lab data in the sense of web.dev's distinction between lab and field data",
+      "quantity": {
+        "name": "time from a resize to the next presented frame, with layout and paint",
+        "kind": "direct",
+        "unit": "ms; long tasks counted separately",
+        "calculation": "frame timing and long-task entries during a scripted resize",
+        "direction": "lower is better",
+        "validity": "lab conditions on one device; not field data"
+      },
+      "procedure": {
+        "tool": "Playwright with the Chrome DevTools protocol",
+        "inputs": "resize path",
+        "conditions": "documented device, frame pacing stated",
+        "evaluation": "distribution of frame durations"
+      },
+      "error": {
+        "resolution": "one frame",
+        "scatter": "high under load",
+        "confounders": "frame pacing of the display or of headless mode",
+        "systematic": "headless rendering differs from a visible window",
+        "effort": "medium"
+      },
+      "tolerance": "to be set after a pilot",
+      "counterCheck": {
+        "method": "MV-time-solve",
+        "kind": "complementary",
+        "independence": "different quantity"
+      },
+      "decision": "deferred",
+      "decisionReason": "after the solve time exists",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-pref-human",
+      "version": 1,
+      "title": "Randomised, blinded pairwise comparison by a person",
+      "question": "MQ-intent",
+      "source": "method of paired comparisons; sources in research/STATE_OF_THE_ART.md once verified",
+      "quantity": {
+        "name": "share of pairs in which a variant is preferred",
+        "kind": "direct",
+        "unit": "share with a binomial interval; persons, pairs and repetitions counted separately",
+        "calculation": "choices between two pictures of the same content and window size",
+        "direction": "depends on the comparison",
+        "validity": "the persons who took part; one person's preference is that person's, not users in general"
+      },
+      "procedure": {
+        "tool": "comparison view (not built yet)",
+        "inputs": "pairs from a logged random assignment, sources hidden",
+        "conditions": "same screen, repeated pairs to measure the person's own consistency",
+        "evaluation": "per comparison, with the person's test-retest agreement as the ceiling"
+      },
+      "error": {
+        "resolution": "one choice",
+        "scatter": "the person's inconsistency, measured by repeated pairs",
+        "confounders": "order, side, fatigue, a recognisable variant",
+        "systematic": "pictures instead of live pages",
+        "effort": "high: needs a person's time"
+      },
+      "tolerance": "fixed per protocol before the session",
+      "counterCheck": {
+        "method": "MV-pref-model",
+        "kind": "complementary",
+        "independence": "a model's ranking is another quantity; agreement of several model answers is not an independent confirmation"
+      },
+      "decision": "deferred",
+      "decisionReason": "needs variants worth comparing and a person",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-pref-model",
+      "version": 1,
+      "title": "Ranking of variants by a vision model",
+      "question": "MQ-intent",
+      "source": "own procedure; development-time use of a multimodal model",
+      "quantity": {
+        "name": "a model's order of rendered variants",
+        "kind": "proxy",
+        "unit": "rank; agreement rates",
+        "calculation": "a model sees pictures with neutral names and orders them",
+        "direction": "none by itself",
+        "validity": "a statement about the model; a pre-sorting aid; never the only judge of results a model produced"
+      },
+      "procedure": {
+        "tool": "a model other than the one that derived the profile, where available",
+        "inputs": "pictures, instructions",
+        "conditions": "inputs and outputs stored, because a repeated request need not give the same answer",
+        "evaluation": "agreement with the runtime's choice and with people"
+      },
+      "error": {
+        "resolution": "rank",
+        "scatter": "between requests and between models; to be measured",
+        "confounders": "shared training and biases of models",
+        "systematic": "unknown",
+        "effort": "medium"
+      },
+      "tolerance": "none: complementary only",
+      "counterCheck": {
+        "method": "MV-pref-human",
+        "kind": "complementary",
+        "independence": "see MV-pref-human"
+      },
+      "decision": "supplementary",
+      "decisionReason": "only together with human comparisons",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-a11y-auto",
+      "version": 1,
+      "title": "Automated structure, focus and reflow checks",
+      "question": "MQ-operable",
+      "source": "WCAG 2.2 success criteria 1.4.10, 1.4.4, 2.5.8; W3C WAI on evaluation tools: automated tools support, people decide",
+      "quantity": {
+        "name": "failed automated checks",
+        "kind": "proxy",
+        "unit": "count and names",
+        "calculation": "tab order against DOM order, focus kept across resize, no two-dimensional scrolling at 320 px, target sizes, state of details elements",
+        "direction": "0 required",
+        "validity": "what can be automated; no proof of conformance"
+      },
+      "procedure": {
+        "tool": "Playwright",
+        "inputs": "page and resize path",
+        "conditions": "keyboard only",
+        "evaluation": "per check"
+      },
+      "error": {
+        "resolution": "per element",
+        "scatter": "none expected",
+        "confounders": "focus handling differs between browsers",
+        "systematic": "misses what only a person notices",
+        "effort": "low"
+      },
+      "tolerance": "0 failures",
+      "counterCheck": {
+        "method": "MV-a11y-tasks",
+        "kind": "complementary",
+        "independence": "a person doing tasks is a different instrument and a different quantity"
+      },
+      "decision": "pilot",
+      "decisionReason": "first in line once the demo section exists",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-a11y-tasks",
+      "version": 1,
+      "title": "Keyboard and screen-reader tasks by a person",
+      "question": "MQ-operable",
+      "source": "W3C WAI evaluation practice",
+      "quantity": {
+        "name": "tasks completed, with observations",
+        "kind": "direct",
+        "unit": "tasks, notes",
+        "calculation": "a person performs fixed tasks while the window size changes",
+        "direction": "all tasks completed",
+        "validity": "the person, the browser and the assistive technology used"
+      },
+      "procedure": {
+        "tool": "a person, a screen reader",
+        "inputs": "task list",
+        "conditions": "documented setup",
+        "evaluation": "per task"
+      },
+      "error": {
+        "resolution": "task",
+        "scatter": "between persons",
+        "confounders": "familiarity with the page",
+        "systematic": "small number of persons",
+        "effort": "high"
+      },
+      "tolerance": "none",
+      "counterCheck": {
+        "method": "MV-a11y-auto",
+        "kind": "complementary",
+        "independence": "see MV-a11y-auto"
+      },
+      "decision": "deferred",
+      "decisionReason": "needs a person",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-stab-log",
+      "version": 1,
+      "title": "Logged structure switches along resize paths",
+      "question": "MQ-stable",
+      "source": "own derivation",
+      "quantity": {
+        "name": "structure switches and reversals along a fixed path",
+        "kind": "direct",
+        "unit": "count per path",
+        "calculation": "the arrangement after each step of a scripted path; a reversal is a switch back within an oscillation around one size",
+        "direction": "no reversal under slow oscillation; switches only where content need or feasibility changes",
+        "validity": "the sampled paths"
+      },
+      "procedure": {
+        "tool": "engine log read through Playwright; for CSS baselines the computed grid template",
+        "inputs": "paths: width sweep, height sweep, diagonal, oscillation around each detected switch",
+        "conditions": "first load and resize reported separately",
+        "evaluation": "per path"
+      },
+      "error": {
+        "resolution": "step size of the path",
+        "scatter": "none expected",
+        "confounders": "path step size hides or creates switches",
+        "systematic": "a log entry is not what the eye sees",
+        "effort": "low"
+      },
+      "tolerance": "0 reversals in oscillation paths",
+      "counterCheck": {
+        "method": "MV-stab-record",
+        "kind": "counter-measurement",
+        "independence": "recorded boxes are another instrument for the same switches; same browser and machine"
+      },
+      "decision": "deferred",
+      "decisionReason": "needs the engine or at least two baselines to compare",
+      "controlCases": [],
+      "implementation": null
+    },
+    {
+      "id": "MV-stab-record",
+      "version": 1,
+      "title": "Recorded boxes and pictures along resize paths",
+      "question": "MQ-stable",
+      "source": "own derivation",
+      "quantity": {
+        "name": "structure switches seen in recorded boxes",
+        "kind": "direct",
+        "unit": "count per path; pictures for visual control",
+        "calculation": "reading order and relative position of component boxes after each step; a switch is a change of that order or of side-by-side relations",
+        "direction": "as MV-stab-log",
+        "validity": "the sampled paths"
+      },
+      "procedure": {
+        "tool": "Playwright",
+        "inputs": "as MV-stab-log",
+        "conditions": "as MV-stab-log",
+        "evaluation": "per path, compared with the log"
+      },
+      "error": {
+        "resolution": "step size",
+        "scatter": "none expected",
+        "confounders": "text reflow that changes heights without a structure switch",
+        "systematic": "none known",
+        "effort": "medium"
+      },
+      "tolerance": "as MV-stab-log",
+      "counterCheck": {
+        "method": "MV-stab-log",
+        "kind": "counter-measurement",
+        "independence": "see MV-stab-log"
+      },
+      "decision": "deferred",
+      "decisionReason": "after MV-stab-log",
+      "controlCases": [],
+      "implementation": null
+    }
+  ]
+}

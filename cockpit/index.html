@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="color-scheme" content="light dark">
+  <title>Research cockpit</title>
+  <link rel="stylesheet" href="cockpit.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="demo-banner" class="demo-banner" role="note" hidden>
+    <strong>Demo mode.</strong> Illustrative data, not project results. Nothing on this page describes the real project.
+    <a href="./">Leave demo mode</a>
+  </div>
+
+  <header class="site-header">
+    <div class="site-title">
+      <p class="eyebrow">Research cockpit</p>
+      <h1 id="site-title">Kepler's Clockwork</h1>
+    </div>
+    <nav class="view-nav" aria-label="Views">
+      <ul>
+        <li><a href="#overview" data-view="overview">Overview and roadmap</a></li>
+        <li><a href="#methods" data-view="methods">Methods and comparisons</a></li>
+        <li><a href="#experiments" data-view="experiments">Experiments and questions</a></li>
+        <li><a href="#chronicle" data-view="chronicle">Chronicle and updates</a></li>
+        <li><a href="#present" data-view="present">Presentation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="loading" role="status">Loading the project data ...</p>
+    <noscript><p class="notice">This cockpit needs JavaScript to read the project data. It only reads; it changes nothing.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>Read-only view of the project's data files. Nothing here saves or changes anything; records are changed in the repository.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "schema": "cw/project@1",
+  "name": "wetCell Clockwork",
+  "workingTitle": "Kepler's Clockwork",
+  "tagline": "From human aesthetic intent to deterministic mathematical systems",
+  "repository": "https://github.com/Rey-der/wetcell-clockwork",
+  "goal": "A layout computed from available width and height, measured content need, semantic relations and design rules, derived from an explicit design profile that a multimodal model proposes at development time and people calibrate. Mandatory content, grouping, operability and technical quality must survive. No model runs at runtime.",
+  "approach": [
+    "A vision model proposes an explicit, editable design profile from visual references, once, at development time.",
+    "A small deterministic engine chooses among a few semantically admissible arrangements with proportions from simple integer ratios, checks hard rules first and scores what is feasible.",
+    "People calibrate the profile through blinded pairwise comparisons.",
+    "Every claim is tested in a real browser at window sizes fixed before the run, against plain CSS baselines, with a counter-check by a second method."
+  ],
+  "limitsDoc": "research/LIMITATIONS.md"
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "cw/questions@1",
+  "note": "Research question, hypotheses and measurement questions. A hypothesis has no status field: its status is computed from findings.",
+  "items": [
+    {
+      "id": "RQ",
+      "kind": "research-question",
+      "title": "From aesthetic intent to a deterministic system",
+      "text": "Can multimodal foundation models discover, formulate and calibrate mathematical design systems that generalise human aesthetic preferences beyond their original visual references, without requiring continuous AI inference?",
+      "doc": "research/RESEARCH_AGENDA.md"
+    },
+    {
+      "id": "H1",
+      "kind": "hypothesis",
+      "parent": "RQ",
+      "title": "Aesthetic knowledge extraction",
+      "claim": "From visual references, a multimodal model can derive explicit design parameters, geometric relations and objective weights.",
+      "prediction": "Per parameter, estimate and truth correlate in rank (95 % bootstrap interval excludes zero) and the mean absolute error is below both no-information baselines.",
+      "refutedIf": "Either condition fails for a parameter; the result is a list of parameters that can and cannot be recovered.",
+      "protocols": ["E2"],
+      "doc": "research/HYPOTHESES.md"
+    },
+    {
+      "id": "H2",
+      "kind": "hypothesis",
+      "parent": "RQ",
+      "title": "Geometric generalisation",
+      "claim": "Regularities derived at some window geometries carry over to unseen geometries, aspect ratios and content.",
+      "prediction": "On the holdout the engine meets all hard rules in a share at most 5 points below development, median soft-goal attainment drops by at most 0.1, and it is not worse than native CSS in any objective measure and better in at least one.",
+      "refutedIf": "Any of the three fails.",
+      "protocols": ["E1", "E3", "E8"],
+      "doc": "research/HYPOTHESES.md"
+    },
+    {
+      "id": "H3",
+      "kind": "hypothesis",
+      "parent": "RQ",
+      "title": "Preference calibration",
+      "claim": "A limited number of targeted comparisons captures a person's aesthetic preference well enough to predict further choices.",
+      "prediction": "After at most 40 choices the calibrated profile predicts held-out choices better than the uncalibrated one and above chance (binomial test, 5 % level).",
+      "refutedIf": "40 choices do not beat the uncalibrated profile on held-out pairs. Simulation never counts as human evidence.",
+      "protocols": ["E4"],
+      "doc": "research/HYPOTHESES.md"
+    },
+    {
+      "id": "H4",
+      "kind": "hypothesis",
+      "parent": "RQ",
+      "title": "Deterministic knowledge transfer",
+      "claim": "Design knowledge implicit in a foundation model can be moved into an explicit rule set that then works without inference.",
+      "prediction": "The runtime has no model call and no network request and is a pure function; with the derived profile its choices agree with a model's ranking more often than with a hand-written profile or a random feasible candidate.",
+      "refutedIf": "A runtime dependency on inference is found, or the derived profile agrees no better than both comparisons.",
+      "protocols": ["E3", "E5"],
+      "doc": "research/HYPOTHESES.md"
+    },
+    {
+      "id": "H5",
+      "kind": "hypothesis",
+      "parent": "RQ",
+      "title": "Constraint preservation",
+      "claim": "Aesthetic optimisation can keep binding semantic, geometric, functional and accessibility constraints whenever these can be met together.",
+      "prediction": "Whenever a candidate is feasible the chosen one is feasible; no dial or weight makes it infeasible; conflicts are named; rendering confirms predicted feasibility in at least 99 % of sampled states.",
+      "refutedIf": "A single counterexample to the first three parts.",
+      "protocols": ["E1", "E6"],
+      "doc": "research/HYPOTHESES.md"
+    },
+    {
+      "id": "H6",
+      "kind": "hypothesis",
+      "parent": "RQ",
+      "title": "Computational efficiency",
+      "claim": "A deterministic hybrid needs less computation, latency and dependency than optimisation by a model at runtime, without a disproportionate loss of quality.",
+      "prediction": "95th percentile solve time below 50 ms at four-fold processor throttling and at least ten times below the lower bound of a model call; no dependency, no request; people prefer the model's per-state choice in at most 70 % of pairs.",
+      "refutedIf": "Solve time above 50 ms at the 95th percentile, or the quality gap above the stated share.",
+      "protocols": ["E7"],
+      "doc": "research/HYPOTHESES.md"
+    },
+    {
+      "id": "MQ-geometry",
+      "kind": "measurement-question",
+      "title": "Is the computed geometry right, and is mandatory content really visible?",
+      "text": "Do the boxes the engine predicts match what the browser renders, and is every mandatory component present, unclipped and not covered?"
+    },
+    {
+      "id": "MQ-speed",
+      "kind": "measurement-question",
+      "title": "Does the page respond faster or slower?",
+      "text": "What does a layout decision cost, and how long is it from a size change to the updated picture?"
+    },
+    {
+      "id": "MQ-intent",
+      "kind": "measurement-question",
+      "title": "Does the result match the intended design?",
+      "text": "Do people prefer the result, and does it agree with the design identity that was meant?"
+    },
+    {
+      "id": "MQ-operable",
+      "kind": "measurement-question",
+      "title": "Does the interface stay operable?",
+      "text": "Structure, focus, keyboard and screen-reader use, also while the window size changes."
+    },
+    {
+      "id": "MQ-stable",
+      "kind": "measurement-question",
+      "title": "Do arrangement and user state stay stable?",
+      "text": "Structure switches, positions and user state along defined resize paths."
+    }
+  ]
+}

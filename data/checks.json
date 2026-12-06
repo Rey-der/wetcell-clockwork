@@ -1,0 +1,5 @@
+{
+  "schema": "cw/checks@1",
+  "note": "Executed test commands, recorded by 'node tools/cockpit.mjs check'. History is kept; the newest record of an id is the current state. A check is a code check, not a research result.",
+  "items": []
+}

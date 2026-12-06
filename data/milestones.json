@@ -1,0 +1,82 @@
+{
+  "schema": "cw/milestones@1",
+  "note": "The roadmap. A milestone is reached when every criterion has valid evidence of an allowed kind; that is computed, never typed in. Criteria are versioned and are not changed afterwards to make a milestone look reached. A milestone can be closed by a clean refutation.",
+  "evidenceKinds": {
+    "check": "an executed, recorded test command (data/checks.json)",
+    "file": "an artefact that exists in the repository",
+    "run": "an executed experiment run (data/runs/)",
+    "finding": "a bounded finding (data/findings.json)",
+    "decision": "a recorded decision (data/decisions.json)"
+  },
+  "items": [
+    {
+      "id": "M0",
+      "title": "Cockpit visible",
+      "criteriaVersion": 1,
+      "dependsOn": [],
+      "criteria": [
+        {"id": "M0.c1", "text": "The cockpit starts locally and shows the project's real data in its four areas", "allowed": ["check"], "evidence": []},
+        {"id": "M0.c2", "text": "The roadmap shows every criterion with its evidence or its absence", "allowed": ["check"], "evidence": []},
+        {"id": "M0.c3", "text": "Verified sources are recorded and reachable from the cockpit", "allowed": ["file"], "evidence": [{"ref": "file:research/sources/2026-12-06-credits-verification.md"}]},
+        {"id": "M0.c4", "text": "Empty states are honest: what has not run is shown as not run", "allowed": ["check"], "evidence": []}
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Measurement basis defined",
+      "criteriaVersion": 1,
+      "dependsOn": ["M0"],
+      "criteria": [
+        {"id": "M1.c1", "text": "A small comparison of methods exists for one question, with use, prerequisites, effort, uncertainty and limits", "allowed": ["file"], "evidence": [{"ref": "file:data/methods.json"}]},
+        {"id": "M1.c2", "text": "A protocol is fixed in a version before the run it governs", "allowed": ["file"], "evidence": [{"ref": "file:data/protocols.json"}]},
+        {"id": "M1.c3", "text": "Control cases (valid, violated, near the tolerance) have been run for the chosen methods", "allowed": ["run"], "acceptsSyntheticControl": true, "evidence": []},
+        {"id": "M1.c4", "text": "A basis is chosen, with the reason recorded", "allowed": ["decision"], "evidence": []}
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "First comparison performed",
+      "criteriaVersion": 1,
+      "dependsOn": ["M1"],
+      "criteria": [
+        {"id": "M2.c1", "text": "A real, reproducible run with raw data exists", "allowed": ["run"], "evidence": []},
+        {"id": "M2.c2", "text": "It is evaluated by the rule fixed in its protocol", "allowed": ["finding"], "evidence": []},
+        {"id": "M2.c3", "text": "A bounded finding states what the run shows and what it does not", "allowed": ["finding"], "evidence": []}
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Counter-check performed",
+      "criteriaVersion": 1,
+      "dependsOn": ["M2"],
+      "criteria": [
+        {"id": "M3.c1", "text": "A second method or an independent check has been run on the same quantity", "allowed": ["run"], "requiresCheckKind": "counter-measurement", "evidence": []},
+        {"id": "M3.c2", "text": "The evidence is labelled as repetition, counter-measurement or complementary perspective, with what was independent", "allowed": ["finding"], "evidence": []},
+        {"id": "M3.c3", "text": "Agreement or contradiction is documented", "allowed": ["finding"], "evidence": []}
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Limits examined",
+      "criteriaVersion": 1,
+      "dependsOn": ["M3"],
+      "criteria": [
+        {"id": "M4.c1", "text": "Unseen geometries and content have been run", "allowed": ["run"], "evidence": []},
+        {"id": "M4.c2", "text": "Edge cases near switches and tolerances have been run", "allowed": ["run"], "evidence": []},
+        {"id": "M4.c3", "text": "A targeted attempt to refute a claim has been run and its outcome recorded", "allowed": ["finding"], "evidence": []}
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Research state presentable",
+      "criteriaVersion": 1,
+      "dependsOn": ["M4"],
+      "criteria": [
+        {"id": "M5.c1", "text": "A working prototype of the layout engine runs on the demo section", "allowed": ["check"], "evidence": []},
+        {"id": "M5.c2", "text": "Every statement in the presentation view links to its evidence", "allowed": ["check"], "evidence": []},
+        {"id": "M5.c3", "text": "Failures and limits are listed next to the successes", "allowed": ["file"], "evidence": []},
+        {"id": "M5.c4", "text": "The presentation view shows the time of the data and the state of the code", "allowed": ["check"], "evidence": []}
+      ]
+    }
+  ]
+}

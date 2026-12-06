@@ -1,14 +1,19 @@
+<!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Results
 
-Findings per hypothesis, each linked to its runs in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md). Results that contradict a hypothesis also appear in [NEGATIVE_RESULTS.md](NEGATIVE_RESULTS.md).
+Data evaluated 2026-12-06 21:05 UTC at code state `7efd3ec` with uncommitted changes.
 
-| Hypothesis | Status | Evidence |
-| --- | --- | --- |
-| H1 extraction | open | none |
-| H2 generalisation | open | none |
-| H3 calibration | open | none |
-| H4 deterministic transfer | open | none |
-| H5 constraint preservation | open | none |
-| H6 efficiency | open | none |
+Findings per hypothesis. Each finding is bounded and names its runs. Simulated or synthetic evidence never changes the status of a hypothesis.
 
-No experiment has run.
+| Hypothesis | Status | Findings that count | Findings that do not count |
+| --- | --- | --- | --- |
+| H1 Aesthetic knowledge extraction | open | none | none |
+| H2 Geometric generalisation | open | none | none |
+| H3 Preference calibration | open | none | none |
+| H4 Deterministic knowledge transfer | open | none | none |
+| H5 Constraint preservation | open | none | none |
+| H6 Computational efficiency | open | none | none |
+
+## Findings
+
+No finding yet: no experiment has run.

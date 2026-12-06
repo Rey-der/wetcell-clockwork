@@ -4,23 +4,20 @@ Binding plan for wetCell Clockwork (working title of the research initiative: Ke
 
 Single sources of truth, so that nothing is written twice:
 
-| Question | File |
+| Question | Where it lives |
 | --- | --- |
 | What is planned, in which order, accepted how | this file |
-| Status of every work package | [TASKS.md](TASKS.md) |
-| What is true right now; last validated state | [PROJECT_STATE.md](PROJECT_STATE.md) |
-| The next executable step | [HANDOVER.md](HANDOVER.md) |
-| Why a decision was taken | [DECISION_LOG.md](DECISION_LOG.md) |
+| Status of work packages, roadmap, decisions, runs, findings, events, reports | `data/*.json` (decision D-010). The cockpit reads it; a milestone is reached by computation from evidence |
+| Status documents | generated from the data by `npm run docs`, never edited by hand: [TASKS.md](TASKS.md), [PROJECT_STATE.md](PROJECT_STATE.md), [HANDOVER.md](HANDOVER.md), [DECISION_LOG.md](DECISION_LOG.md), [research/RESULTS.md](research/RESULTS.md), [research/EXPERIMENT_LOG.md](research/EXPERIMENT_LOG.md), [research/NEGATIVE_RESULTS.md](research/NEGATIVE_RESULTS.md) |
 | Research question, vision, long-term direction | [research/RESEARCH_AGENDA.md](research/RESEARCH_AGENDA.md) |
 | Hypotheses, how each can fail | [research/HYPOTHESES.md](research/HYPOTHESES.md) |
-| Experiments, variables, data splits, metrics | [research/EXPERIMENTAL_PROTOCOL.md](research/EXPERIMENTAL_PROTOCOL.md) |
-| What was run, with which code and parameters | [research/EXPERIMENT_LOG.md](research/EXPERIMENT_LOG.md) |
-| What the experiments showed | [research/RESULTS.md](research/RESULTS.md), failures in [research/NEGATIVE_RESULTS.md](research/NEGATIVE_RESULTS.md) |
+| Experiments, variables, data splits, metrics | [research/EXPERIMENTAL_PROTOCOL.md](research/EXPERIMENTAL_PROTOCOL.md); the structured essentials in `data/protocols.json` |
+| Measurement methods and how they are cross-checked | `data/methods.json` |
 | Performance numbers | [BENCHMARKS.md](BENCHMARKS.md) |
 | System structure | [ARCHITECTURE.md](ARCHITECTURE.md); the mathematics in [research/MATHEMATICAL_FOUNDATIONS.md](research/MATHEMATICAL_FOUNDATIONS.md) |
 | Who is owed credit, and for what exactly | [SCIENTIFIC_CREDITS.md](SCIENTIFIC_CREDITS.md); full references in [research/BIBLIOGRAPHY.bib](research/BIBLIOGRAPHY.bib) |
 
-Basis: the briefs [FABLE_ADAPTIVE_LAYOUT_PROMPT.md](FABLE_ADAPTIVE_LAYOUT_PROMPT.md) and [ADAPTIVE_LAYOUT_REVIEW.md](ADAPTIVE_LAYOUT_REVIEW.md), the project initialisation and the research initiative brief, all of 6 Dec 2026. The research brief extends the earlier ones; it replaces none of their requirements.
+Basis: the briefs [FABLE_ADAPTIVE_LAYOUT_PROMPT.md](FABLE_ADAPTIVE_LAYOUT_PROMPT.md), [ADAPTIVE_LAYOUT_REVIEW.md](ADAPTIVE_LAYOUT_REVIEW.md) and [KEPLERS_CLOCKWORK_RESEARCH_COCKPIT_PROMPT.md](KEPLERS_CLOCKWORK_RESEARCH_COCKPIT_PROMPT.md), the project initialisation and the research initiative brief, all of 6 Dec 2026. Each later brief extends the earlier ones and replaces none of their requirements. The cockpit brief sets the current priority: an early research cockpit with traceable evidence (section 13).
 
 ## 1. Starting point (inventory of 6 Dec 2026)
 
@@ -166,15 +163,18 @@ Independent and run in parallel from the start: R.1 (survey), R.7 (programme fac
 
 ## 8. Milestones
 
-| Milestone | Content | Evidence |
-| --- | --- | --- |
-| M0 | plan, repository, research frame | this plan pushed; hypotheses and protocol written |
-| M1 | deterministic runtime works on the demo | unit tests pass; demo runs in the browser; A1 and A2 exist |
-| M2 | objective comparison | E1, E6, E7 run and logged |
-| M3 | extraction and generalisation | E2, E3 run and logged; A4 exists |
-| M4 | calibration | E4 simulation logged; comparison view usable; human session pending the owner |
-| M5 | writing | paper draft and funding draft reflect the logged results; novelty analysis done |
-| M6 | transfer | website trial outside the repository; integration decision |
+One roadmap (decision D-011), defined with its criteria in `data/milestones.json` and shown in the cockpit:
+
+| Milestone | Required evidence in short |
+| --- | --- |
+| M0 Cockpit visible | locally startable interface with the real project state, roadmap, sources and honest empty states |
+| M1 Measurement basis defined | small comparison of methods, chosen basis, versioned protocol, checked control cases |
+| M2 First comparison performed | a real reproducible run with raw data, evaluation and a bounded finding |
+| M3 Counter-check performed | a second method or independent check on the same quantity; agreement or contradiction documented |
+| M4 Limits examined | unseen geometries and content, edge cases, a targeted attempt at refutation |
+| M5 Research state presentable | working prototype, checkable statements, failures, limits and next steps in a presentation view |
+
+A milestone is reached when every criterion has valid evidence of an allowed kind. Criteria are versioned and are not changed afterwards to make a milestone look reached. A clean refutation closes an investigation as well as a confirmation does. Engine and experiment packages are tasks that feed these criteria; the first comparison (protocol P-VIS-1) compares the two CSS baselines and does not wait for the engine.
 
 ## 9. Evaluation
 
@@ -211,5 +211,28 @@ Budgets for performance are fixed in BENCHMARKS.md after the baseline measuremen
 | Unverified attributions or citations | only verified entries; the rest listed as unverified |
 
 ## 12. Continuation
+
+Current state: [PROJECT_STATE.md](PROJECT_STATE.md). Next executable step: [HANDOVER.md](HANDOVER.md). Both are generated; the cockpit shows the same.
+
+## 13. Research cockpit (current priority)
+
+A lean cockpit that shows what is planned, what was actually done, what the evidence carries and which questions come next. Conventional HTML and CSS, independent of the layout engine, read-only, local.
+
+Chain of evidence, linked by stable ids: question → protocol → run → cross-check → bounded finding → decision → milestone.
+
+| ID | Package | Result | Acceptance |
+| --- | --- | --- | --- |
+| C.1 | data basis and status logic | `data/*.json`, `cockpit/logic.js` | unit tests of the logic and of the data's integrity pass |
+| C.2 | interface | `cockpit/`: overview and roadmap, methods and comparisons, experiments and questions, chronicle and updates, presentation view; demo mode clearly separated | browser tests: real data shown, filters, comparison and evidence links work, empty states honest |
+| C.3 | event and report logic | derived events with deterministic ids, reports that cover each event once (`tools/cockpit.mjs`) | re-evaluation creates no duplicate |
+| C.4 | generated status documents | `npm run docs` | documents carry the generator mark and match the data |
+| C.5 | checks of the cockpit's own risks | tests for: success without evidence, synthetic control as research, closing by refutation, regressions and changed criteria, duplicates | all pass and are recorded as executed checks |
+| C.6 | first comparison with counter-measurement | protocol P-VIS-1 run on baselines A1 and A2: visible share of mandatory content by browser boxes and, independently, by pixel census | control cases pass; runs recorded with code state; finding bounded; milestones M1 to M3 evaluated from that evidence |
+
+Working terms, used the same way everywhere: a *repetition* runs the same method again; a *counter-measurement* measures the same quantity with another instrument or an independently written evaluation; a *complementary perspective* looks at the same question through a different quantity and is not equated with the first.
+
+Recording rules: a run is immutable and names its protocol version, code state (commit, or a snapshot of uncommitted changes), parameters, seeds, environment and, where a model was used, its inputs and outputs. Executed test commands are recorded by `node tools/cockpit.mjs check`. Evidence recorded before later changes to the code it depends on is marked for a re-check; the history stays.
+
+Updates: events that change a decision, the trust in a statement or the next question are recorded at once (milestone reached or revised, threshold exceeded, contradiction between measurements, refuted hypothesis, limit found, regression, blocker, change of direction, failure with its cause). Summaries are written after three completed experiments or 60 minutes of active work and at the end of a session, only when there is something new; these intervals are working defaults. Nothing is sent anywhere by the tools.
 
 Current state: [PROJECT_STATE.md](PROJECT_STATE.md). Next executable step: [HANDOVER.md](HANDOVER.md).

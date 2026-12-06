@@ -1,0 +1,68 @@
+{
+  "schema": "cw/events@1",
+  "note": "Append-only chronicle. Derived events (milestones, refutations, regressions) are added by 'npm run evaluate' with deterministic ids, so a re-evaluation never duplicates one. Hand-recorded events use ids EV-NNNN. A correction is a new event that names the one it corrects.",
+  "types": ["progress", "decision", "direction-change", "limit-found", "negative-result", "failure", "blocker", "regression", "milestone-reached", "milestone-revised", "threshold-exceeded", "counter-contradiction", "hypothesis-refuted", "hypothesis-supported", "run-invalid"],
+  "reportable": ["direction-change", "limit-found", "negative-result", "failure", "blocker", "regression", "milestone-reached", "milestone-revised", "threshold-exceeded", "counter-contradiction", "hypothesis-refuted", "hypothesis-supported", "run-invalid"],
+  "items": [
+    {
+      "id": "EV-0001",
+      "at": "2026-12-06T21:50:00+01:00",
+      "type": "progress",
+      "title": "Plan, hypotheses and protocol fixed before any run",
+      "question": "What exactly is claimed, and what would refute it?",
+      "change": "Six hypotheses with thresholds, an experimental protocol with generated geometry sets, and an integrated plan were written and committed.",
+      "evidence": [{"ref": "file:research/HYPOTHESES.md"}, {"ref": "file:research/EXPERIMENTAL_PROTOCOL.md"}, {"ref": "commit:05266f0"}],
+      "uncertainty": "Thresholds were set without pilot data; a pilot may show that one is badly chosen. A change needs a decision entry.",
+      "consequence": "Later results can be judged against criteria that were not fitted to them.",
+      "next": "Build what the first comparison needs."
+    },
+    {
+      "id": "EV-0002",
+      "at": "2026-12-06T21:54:00+01:00",
+      "type": "limit-found",
+      "title": "Several well-known attributions could not be verified",
+      "question": "Which scientific sources can the credits name as fact?",
+      "change": "A web verification of 45 items confirmed most bibliographic data, but not these: the 'two great treasures' sentence as Kepler's own (earliest source found: Fink 1890); the exact consonance list of Harmonices Mundi, Book III; where Pareto states the optimum; that Zadeh 1963 establishes weighted-sum scalarisation; Bringhurst's line-length range from the book itself.",
+      "evidence": [{"ref": "file:research/sources/2026-12-06-credits-verification.md"}],
+      "uncertainty": "Publisher pages were partly unreachable; DOI metadata confirms bibliographic data, not the content of a paper.",
+      "consequence": "The credits will name only what is verified and list the rest as unverified. The Kepler sentence is not used.",
+      "next": "Verify the open items from better sources before the credits are written."
+    },
+    {
+      "id": "EV-0003",
+      "at": "2026-12-06T21:55:00+01:00",
+      "type": "negative-result",
+      "title": "No Anthropic programme fits the project cleanly",
+      "question": "Which funding programmes exist that this project could apply to?",
+      "change": "Of ten programmes found, only AI for Science fits in part (API credits, rolling). The fellowships are full-time and bound to the US, UK or Canada; the researcher access programme is limited to safety and alignment; the open-source programme has usage thresholds a new project does not meet.",
+      "evidence": [{"ref": "file:research/sources/2026-12-06-anthropic-programmes.md"}],
+      "uncertainty": "The pages conflict on who may apply and on the credit ceiling; quotations came through a summarising fetch and must be re-read before use.",
+      "consequence": "The application draft targets AI for Science and states the weak points (no institutional affiliation, not a natural science).",
+      "next": "Write the draft with marked blanks for facts only the owner knows. Nothing is submitted."
+    },
+    {
+      "id": "EV-0004",
+      "at": "2026-12-06T21:56:31+01:00",
+      "type": "decision",
+      "title": "Repository made public",
+      "question": "May the work be public?",
+      "change": "The owner asked for a public repository under his GitHub account. The content was scanned for private material first.",
+      "evidence": [{"ref": "decision:D-009"}, {"ref": "commit:7efd3ec"}],
+      "uncertainty": "The scan looks for patterns; it is not a legal review.",
+      "consequence": "Every push is public from now on.",
+      "next": "Check each commit for private material before pushing."
+    },
+    {
+      "id": "EV-0005",
+      "at": "2026-12-06T22:05:00+01:00",
+      "type": "direction-change",
+      "title": "Cockpit first; status moves into data",
+      "question": "How does the project show what is planned, done and supported by evidence?",
+      "change": "The cockpit brief gives priority to an early research cockpit that reads one data basis. Status tables in Markdown become generated files; the roadmap becomes the evidence milestones M0 to M5.",
+      "evidence": [{"ref": "decision:D-010"}, {"ref": "decision:D-011"}, {"ref": "file:KEPLERS_CLOCKWORK_RESEARCH_COCKPIT_PROMPT.md"}],
+      "uncertainty": "None about the instruction; the data model is a first version.",
+      "consequence": "Engine work continues after the cockpit shows the real state and the first comparison is defined.",
+      "next": "Cockpit version one, then the demo section and both CSS baselines for the first comparison."
+    }
+  ]
+}

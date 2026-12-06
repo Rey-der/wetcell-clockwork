@@ -3,25 +3,18 @@
 ## Start of every session
 
 1. `git status`, `git log --oneline -15`, `git fetch` and compare with the remote.
-2. Read [PROJECT_STATE.md](PROJECT_STATE.md), then [HANDOVER.md](HANDOVER.md), then the open rows of [TASKS.md](TASKS.md).
-3. Take the next executable task, implement it, validate it, update the state files, commit, push to `develop`, continue.
+2. Run `npm run evaluate` and `npm run status`; read [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
+3. Take the next executable task, implement it, validate it, record the evidence in `data/`, regenerate the documents, commit, push to `develop`, continue.
 
 ## One place per fact
 
-| Fact | File |
-| --- | --- |
-| scope, work packages, acceptance | IMPLEMENTATION_PLAN.md |
-| status of a work package | TASKS.md |
-| what is true and validated now | PROJECT_STATE.md |
-| next executable step | HANDOVER.md |
-| why something was decided | DECISION_LOG.md |
-| what changed | CHANGELOG.md |
-| performance numbers | BENCHMARKS.md |
-| structure of the system | ARCHITECTURE.md |
-| hypotheses and thresholds | research/HYPOTHESES.md |
-| experiment definitions | research/EXPERIMENTAL_PROTOCOL.md |
-| experiment runs | research/EXPERIMENT_LOG.md |
-| findings | research/RESULTS.md, research/NEGATIVE_RESULTS.md |
+Status lives in `data/*.json`: tasks, milestones and their evidence, decisions, runs, findings, checks, events, reports, handover notes. The cockpit (`npm run cockpit`, then http://127.0.0.1:4173/cockpit/) shows it.
+
+- Change status by changing the data, then run `npm run evaluate` and `npm run docs`.
+- Never edit the generated files by hand: TASKS.md, PROJECT_STATE.md, HANDOVER.md, DECISION_LOG.md, research/RESULTS.md, research/EXPERIMENT_LOG.md, research/NEGATIVE_RESULTS.md.
+- Record an executed test with `node tools/cockpit.mjs check --id ... --title ... --paths ... -- <command>`; record an event with `node tools/cockpit.mjs event ...`; write a summary with `node tools/cockpit.mjs report --session-end` before an interruption.
+- A milestone is reached by computation from evidence. There is no field to type it in.
+- Hand-written and authoritative: IMPLEMENTATION_PLAN.md (scope, packages, acceptance), ARCHITECTURE.md, research/HYPOTHESES.md (thresholds), research/EXPERIMENTAL_PROTOCOL.md, BENCHMARKS.md, SCIENTIFIC_CREDITS.md.
 
 Do not copy a fact into a second file. Link to it.
 

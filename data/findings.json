@@ -1,0 +1,5 @@
+{
+  "schema": "cw/findings@1",
+  "note": "Bounded findings from executed runs. A finding is immutable; a correction or a new evaluation is a new version that names the earlier one. Fields: id, version, date, title, statement, limits, questions, hypotheses [{id, verdict: supports|refutes|inconclusive}], runs, checkKind (repetition|counter-measurement|complementary|none), independence, contradicts, supersedes, evidenceKind (run|human-judgement|code-check|literature|synthetic-control).",
+  "items": []
+}

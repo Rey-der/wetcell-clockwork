@@ -1,15 +1,8 @@
+<!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Experiment log
 
-One entry per run, newest last. Format:
+Data evaluated 2026-12-06 21:05 UTC at code state `7efd3ec` with uncommitted changes.
 
-```
-## <date> <experiment id> <short name>
-- commit: <git hash>
-- command: <exact command>
-- parameters and seeds: <...>
-- models: <name and version, or none>
-- data: experiments/data/<run>/
-- outcome: <one line; details in RESULTS.md or NEGATIVE_RESULTS.md>
-```
+One entry per run, in order. A run is immutable; a new evaluation is a new run or a new version of a finding.
 
 No run yet.

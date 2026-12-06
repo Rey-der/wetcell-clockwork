@@ -1,47 +1,79 @@
+<!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Tasks
 
-Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), section 6.
+Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). A status is not evidence; `done` names its evidence.
 
-Status values: `open`, `ready` (dependencies met), `in progress`, `in review`, `done` (evidence named), `blocked` (blocker named).
+## Infrastructure
 
-| ID | Package | Status | Evidence or blocker |
-| --- | --- | --- | --- |
-| PX.1 | repository, licence, state files | in progress | |
-| PX.2 | scientific credits | in progress | source verification delegated, running |
-| PX.3 | third-party notices | open | needs the installed dependency tree |
-| R.1 | state of the art and bibliography | in progress | survey delegated, running |
-| R.2 | novelty analysis | open | needs R.1 |
-| R.3 | hypotheses operationalised | done | research/HYPOTHESES.md, thresholds fixed 6 Dec 2026 |
-| R.4 | experimental protocol | done | research/EXPERIMENTAL_PROTOCOL.md, fixed 6 Dec 2026 |
-| R.5 | mathematical foundations | open | needs P2.1 |
-| R.6 | paper draft | open | needs R.1 and results |
-| R.7 | funding application draft | in progress | programme facts delegated, running |
-| R.8 | reproducibility | open | needs X.0 |
-| P0.1 | discovery and inventory | done | plan section 1 |
-| P0.2 | website audit (outside the repository) | in progress | delegated, running |
-| P0.3 | demo section and A2 baseline | ready | |
-| P1.1 | profile schema and provisional profile | ready | |
-| P1.2 | contracts and conflict policy | ready | |
-| P1.3 | harmonic ratios and type scale | ready | |
-| P1.4 | moodboard-to-profile procedure | open | needs P1.1 |
-| P2.1 | core solver | open | needs P1.1–P1.3 |
-| P2.2 | reference states and interpolation | open | needs P2.1 |
-| P2.3 | browser adapter | open | needs P2.1 |
-| P2.4 | development view | open | needs P2.3 |
-| P3.1 | hysteresis and resize paths | open | needs P2.1 |
-| P3.2 | accessible re-parking | open | needs P2.3 |
-| P3.3 | transitions | open | needs P3.1 |
-| B.1 | baseline A1 | open | needs P0.3 |
-| P4.4 | independent review of the core | open | needs P2.1 |
-| X.0 | experiment harness | open | needs P2.3, B.1 |
-| X.1 | E1 geometry and content sweep | open | needs X.0 |
-| X.2 | E2 parameter recovery | open | needs X.0 |
-| X.3 | E3 generalisation of derived profiles | open | needs X.2 |
-| X.4 | E4 preference calibration | open | needs P2.1; human part needs a person |
-| X.5 | E5 runtime independence | open | needs P2.3 |
-| X.6 | E6 constraint preservation | open | needs X.0 |
-| X.7 | E7 efficiency | open | needs X.0 |
-| X.8 | E8 ablations | open | needs X.1 |
-| X.9 | E9 dial audit | open | needs X.0 |
-| P5.1 | results report, integration decision | open | needs the experiments |
-| W.1 | website trial (outside the repository) | open | needs P0.2, P3.2 |
+| ID | Package | Status | Depends on | Evidence or note |
+| --- | --- | --- | --- | --- |
+| PX.1 | Repository, licence, state files | done | – | `file:LICENSE`; `decision:D-009`; public repository, branches main and develop, push verified with git ls-remote |
+| PX.2 | Scientific credits | in progress | R.1, P2.1 | `file:research/sources/2026-12-06-credits-verification.md`; sources verified; the credits file is written once the methods in the code are final |
+| PX.3 | Third-party notices | planned | P2.3 | – |
+
+## Research
+
+| ID | Package | Status | Depends on | Evidence or note |
+| --- | --- | --- | --- | --- |
+| R.3 | Hypotheses operationalised | done | – | `file:research/HYPOTHESES.md`; thresholds fixed 6 Dec 2026 |
+| R.4 | Experimental protocol | done | R.3 | `file:research/EXPERIMENTAL_PROTOCOL.md`; fixed 6 Dec 2026 |
+| R.1 | State of the art and bibliography | in progress | – | survey delegated, result not integrated yet |
+| R.7 | Funding application draft | in progress | – | `file:research/sources/2026-12-06-anthropic-programmes.md`; programme facts verified; draft not written yet |
+| R.2 | Novelty analysis | planned | R.1 | – |
+| R.5 | Mathematical foundations | planned | P2.1 | – |
+| R.6 | Paper draft | planned | R.1 | – |
+| R.8 | Reproducibility commands | planned | X.0 | – |
+
+## Engine
+
+| ID | Package | Status | Depends on | Evidence or note |
+| --- | --- | --- | --- | --- |
+| P0.1 | Discovery and inventory | done | – | `file:IMPLEMENTATION_PLAN.md`; plan section 1 |
+| P0.2 | Website audit (outside the repository) | done | – | done and stored in the website's own workspace; no reference here on purpose, so it cannot count as evidence in this repository |
+| P0.3 | Demo section and native CSS baseline A2 | ready | – | – |
+| B.1 | Breakpoint baseline A1 | planned | P0.3 | – |
+| P1.3 | Harmonic ratios and type scale | in progress | – | module written, not tested |
+| P1.1 | Profile schema and provisional profile | ready | – | – |
+| P1.2 | Contracts and conflict policy | ready | – | – |
+| P2.1 | Core solver | planned | P1.1, P1.2, P1.3 | – |
+| P2.2 | Reference states and interpolation | planned | P2.1 | – |
+| P2.3 | Browser adapter | planned | P2.1 | – |
+| P2.4 | Development view with dials and diagnostics | planned | P2.3 | – |
+| P1.4 | Moodboard-to-profile procedure | planned | P1.1 | – |
+| P3.1 | Hysteresis and resize paths | planned | P2.1 | – |
+| P3.2 | Accessible re-parking | planned | P2.3 | – |
+| P3.3 | Transitions | planned | P3.1 | – |
+| P4.4 | Independent review of the core | planned | P2.1 | – |
+
+## Cockpit
+
+| ID | Package | Status | Depends on | Evidence or note |
+| --- | --- | --- | --- | --- |
+| C.1 | Cockpit data basis and status logic | in progress | – | – |
+| C.2 | Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view | ready | C.1 | – |
+| C.3 | Event and report logic without duplicates | ready | C.1 | – |
+| C.4 | Status documents generated from the data | ready | C.1 | – |
+| C.5 | Checks of the cockpit's own risks | planned | C.2, C.3 | – |
+| C.6 | First comparison P-VIS-1 with its counter-measurement | planned | P0.3, B.1 | – |
+
+## Experiments
+
+| ID | Package | Status | Depends on | Evidence or note |
+| --- | --- | --- | --- | --- |
+| X.0 | Experiment harness | planned | P2.3, B.1 | – |
+| X.1 | E1 geometry and content sweep | planned | X.0 | – |
+| X.2 | E2 parameter recovery | planned | X.0 | – |
+| X.3 | E3 generalisation of derived profiles | planned | X.2 | – |
+| X.4 | E4 preference calibration | planned | P2.1 | the human part needs a person |
+| X.5 | E5 runtime independence | planned | P2.3 | – |
+| X.6 | E6 constraint preservation | planned | X.0 | – |
+| X.7 | E7 efficiency | planned | X.0 | – |
+| X.8 | E8 ablations | planned | X.1 | – |
+| X.9 | E9 dial audit | planned | X.0 | – |
+
+## Closing
+
+| ID | Package | Status | Depends on | Evidence or note |
+| --- | --- | --- | --- | --- |
+| P5.1 | Results report and integration decision | planned | X.1, X.6, X.7 | – |
+| W.1 | Website trial (outside the repository) | planned | P0.2, P3.2 | – |
