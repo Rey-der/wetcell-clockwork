@@ -92,6 +92,62 @@
         "tools/cockpit.mjs"
       ],
       "kind": "code-check"
+    },
+    {
+      "id": "CHK-unit",
+      "title": "Unit tests: engine core, status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene",
+      "at": "2026-12-06T21:56:30.119Z",
+      "commit": "f796901",
+      "dirty": false,
+      "command": "npm test",
+      "exitCode": 0,
+      "seconds": 4.4,
+      "summary": "ℹ pass 100\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1034.5481",
+      "codePaths": [
+        "src",
+        "cockpit/logic.js",
+        "tools",
+        "experiments",
+        "tests/unit",
+        "data"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-traceability",
+      "title": "Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence",
+      "at": "2026-12-06T21:56:31.344Z",
+      "commit": "f796901",
+      "dirty": false,
+      "command": "node --test tests/unit/traceability.test.js tests/unit/quality-logic.test.js",
+      "exitCode": 0,
+      "seconds": 1.5,
+      "summary": "ℹ pass 26\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 543.6106",
+      "codePaths": [
+        "cockpit/logic.js",
+        "data",
+        "tests/unit/traceability.test.js",
+        "tests/unit/quality-logic.test.js"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-reproduce",
+      "title": "Reproducibility: every number of the findings recomputed from the raw data of the runs",
+      "at": "2026-12-06T21:56:35.234Z",
+      "commit": "f796901",
+      "dirty": false,
+      "command": "node --test tests/unit/reproduce.test.js",
+      "exitCode": 0,
+      "seconds": 3,
+      "summary": "ℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1380.7188",
+      "codePaths": [
+        "experiments",
+        "data/findings.json",
+        "data/runs",
+        "tests/unit/reproduce.test.js"
+      ],
+      "kind": "code-check"
     }
   ]
 }

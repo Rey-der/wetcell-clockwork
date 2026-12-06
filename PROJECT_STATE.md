@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-06 21:55 UTC at code state `95a49d5` with uncommitted changes.
-Last local commit `95a49d5` (2026-12-06T22:55:43+01:00). Remote `develop` checked 2026-12-06 21:55 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
+Data evaluated 2026-12-06 21:56 UTC at code state `f796901` with uncommitted changes.
+Last local commit `f796901` (2026-12-06T22:56:25+01:00). Remote `develop` checked 2026-12-06 21:56 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
@@ -54,11 +54,11 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 - [x] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, `check:CHK-open-science`
 - [x] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, `file:ro-crate-metadata.json`, `file:open-science/README.md`, `check:CHK-open-science`
 
-### Q2 Quality procedures checked: open (1 of 4 criteria have evidence)
+### Q2 Quality procedures checked: criteria met, waiting for Q1 (4 of 4 criteria have evidence)
 
-- [ ] References between questions, protocols, runs, findings, decisions, milestones, requirements and standards are checked automatically and none is broken: MISSING `check:CHK-traceability` (this check has never been run)
-- [ ] Every number of the findings is recomputed from the raw data by an automated test: MISSING `check:CHK-reproduce` (this check has never been run)
-- [ ] No status in the register goes beyond its evidence: MISSING `check:CHK-traceability` (this check has never been run)
+- [x] References between questions, protocols, runs, findings, decisions, milestones, requirements and standards are checked automatically and none is broken: `check:CHK-traceability`
+- [x] Every number of the findings is recomputed from the raw data by an automated test: `check:CHK-reproduce`
+- [x] No status in the register goes beyond its evidence: `check:CHK-traceability`
 - [x] A second check of someone else's work is on record, with what was and what was not independent: `review:RV-001`
 
 ### Q3 Quality procedures independently reviewed and improved: open (0 of 4 criteria have evidence)
@@ -87,9 +87,11 @@ Runs: 7 (4 research runs, the rest control cases or pilots). Findings: 4.
 
 | Check | Result | Code state | When |
 | --- | --- | --- | --- |
-| CHK-unit Unit tests: status logic, data integrity, measuring chain, reproducibility of findings | passed | `30132bb` | 2026-12-06 21:30 |
+| CHK-unit Unit tests: engine core, status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene | passed | `f796901` | 2026-12-06 21:56 |
 | CHK-cockpit-browser Cockpit in the browser: real data in five views, roadmap agrees with the status logic, honest empty states, evidence links resolve | passed | `30132bb` + uncommitted | 2026-12-06 21:31 |
 | CHK-open-science Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene | passed | `95a49d5` | 2026-12-06 21:55 |
+| CHK-traceability Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence | passed | `f796901` | 2026-12-06 21:56 |
+| CHK-reproduce Reproducibility: every number of the findings recomputed from the raw data of the runs | passed | `f796901` | 2026-12-06 21:56 |
 
 ## Quality
 
