@@ -17,12 +17,14 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | --- | --- | --- | --- | --- |
 | R.3 | Hypotheses operationalised | done | – | `file:research/HYPOTHESES.md`; thresholds fixed 6 Dec 2026 |
 | R.4 | Experimental protocol | done | R.3 | `file:research/EXPERIMENTAL_PROTOCOL.md`; fixed 6 Dec 2026 |
-| R.1 | State of the art and bibliography | in progress | – | survey delegated, result not integrated yet |
+| R.1 | State of the art and bibliography | in review | – | `file:research/STATE_OF_THE_ART.md`; `file:research/BIBLIOGRAPHY.bib`; `file:research/sources/2026-12-06-bibliography-spot-check.md`; 163 entries, abstracts and records only; a second assistant compared 20 seeded entries with their primary records and found no differing field; full texts unread; not yet reviewed by a person |
 | R.7 | Funding application draft | in progress | – | `file:research/sources/2026-12-06-anthropic-programmes.md`; programme facts verified; draft not written yet |
-| R.2 | Novelty analysis | planned | R.1 | – |
+| R.2 | Novelty analysis | in review | R.1 | `file:research/NOVELTY_ANALYSIS.md`; no component is new; five conditional candidates; thirteen reviewer objections listed; rests on an abstract-level search |
 | R.5 | Mathematical foundations | planned | P2.1 | – |
 | R.6 | Paper draft | planned | R.1 | – |
-| R.8 | Reproducibility commands | planned | X.0 | – |
+| R.8 | Reproducibility commands | in progress | X.0 | `check:CHK-unit`; tests/unit/reproduce.test.js recomputes every number of the findings from the raw data; a one-command re-run of the measurement and a continuous-integration job are still open (QF.5) |
+| R.9 | Read the closest prior work in full | planned | R.2 | SUPPLE and its preference elicitation, SMT-Layout, the multi-agent UI optimisation paper, ReDeCheck, the five unread candidates named in the novelty analysis; no novelty sentence is published before this |
+| R.10 | Take the reviewer objections into the protocol | planned | R.2 | correction for multiple comparisons, a baseline written or reviewed by an outside practitioner, an equivalence test before a model judge is reported, an extraction test on boards the project did not render; each is a new protocol version, not an edit |
 
 ## Engine
 
@@ -30,8 +32,8 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | --- | --- | --- | --- | --- |
 | P0.1 | Discovery and inventory | done | – | `file:IMPLEMENTATION_PLAN.md`; plan section 1 |
 | P0.2 | Website audit (outside the repository) | done | – | done and stored in the website's own workspace; no reference here on purpose, so it cannot count as evidence in this repository |
-| P0.3 | Demo section and native CSS baseline A2 | ready | – | – |
-| B.1 | Breakpoint baseline A1 | planned | P0.3 | – |
+| P0.3 | Demo section and native CSS baseline A2 | done | – | `file:demo/index.html`; `file:baselines/a2-native.css`; `file:demo/data/contract.json`; A2 was written once, before any measurement, and is not tuned against results; the contract is partial until P1.2 |
+| B.1 | Breakpoint baseline A1 | done | P0.3 | `file:baselines/a1-breakpoints.css`; written by an assistant that did not see A2 or the measuring tools |
 | P1.3 | Harmonic ratios and type scale | done | – | `check:CHK-unit` |
 | P1.1 | Profile schema and provisional profile | ready | – | – |
 | P1.2 | Contracts and conflict policy | ready | – | – |
@@ -50,11 +52,12 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | ID | Package | Status | Depends on | Evidence or note |
 | --- | --- | --- | --- | --- |
 | C.1 | Cockpit data basis and status logic | done | – | `check:CHK-unit`; logic and data integrity covered by the unit tests |
-| C.2 | Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view | in progress | C.1 | interface delegated, result not integrated yet |
+| C.2 | Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view | done | C.1 | `check:CHK-cockpit-browser`; five views and a marked demo mode; 16 browser tests in Edge; not checked in other browsers, in print or with a screen reader |
 | C.3 | Event and report logic without duplicates | done | C.1 | `check:CHK-unit`; derived events with deterministic ids and reports that cover each event once; tested |
 | C.4 | Status documents generated from the data | done | C.1 | `check:CHK-unit`; npm run docs; the generator mark is tested |
-| C.5 | Checks of the cockpit's own risks | in progress | C.2, C.3 | `check:CHK-unit`; logic risks tested; interface risks (filters, comparison, links) wait for the interface |
-| C.6 | First comparison P-VIS-1 with its counter-measurement | planned | P0.3, B.1 | – |
+| C.5 | Checks of the cockpit's own risks | done | C.2, C.3 | `check:CHK-unit`; `check:CHK-cockpit-browser`; logic risks tested; interface risks (filters, comparison, links) wait for the interface |
+| C.6 | First comparison P-VIS-1 with its counter-measurement | done | P0.3, B.1 | `finding:F-002`; `finding:F-003`; `decision:D-013`; protocol version 2 fixed before the first run; controls, pilot, two passes with both methods |
+| V.2 | Limits of the first comparison: other content, edge cases, an attempt to refute | ready | C.6 | protocol P-VIS-2 before any run: content variants and 200 % text, widths at the breakpoints of A1 plus and minus one pixel, cases where boxes are known to be blind; feeds milestone M4 |
 
 ## Experiments
 
@@ -77,3 +80,15 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | --- | --- | --- | --- | --- |
 | P5.1 | Results report and integration decision | planned | X.1, X.6, X.7 | – |
 | W.1 | Website trial (outside the repository) | planned | P0.2, P3.2 | – |
+
+## Quality
+
+| ID | Package | Status | Depends on | Evidence or note |
+| --- | --- | --- | --- | --- |
+| QF.1 | Standards register with verified sources | in progress | – | fifteen reference standards: version, source, access, scope, reason, requirements, acceptance criteria, evidence, deviations, check status; no claim of conformity |
+| QF.2 | Standards register in the cockpit, with status computed from evidence | planned | QF.1 | a status above "implementation planned" needs evidence that resolves; "independently reviewed" needs a recorded review by someone who did not do the work |
+| QF.3 | Traceability over stable identifiers, checked automatically | planned | – | requirements, questions, hypotheses, decisions, protocols, runs, raw data, counter-measurements, findings and milestones linked both ways; gaps are listed, not hidden |
+| QF.4 | Contributions (CRediT) and a separate record of AI assistance | planned | – | human roles are proposals until the contributor confirms them; AI assistance records model, task, inputs, outputs and the human decision about them |
+| QF.5 | Open-science files prepared: citation file, research object metadata, archive metadata, reproducibility job | planned | QF.1 | prepared only: no DOI, ORCID link, preregistration or archive deposit without the owner's release; the continuous-integration file stays an example because the access token may not push workflows |
+| QF.6 | Quality milestones in the roadmap and quality events in the update system | planned | QF.2, QF.3 | introduced, checked, improved; deviations, validations and method improvements become events |
+| QF.7 | Independent review of one area by someone who did not do the work | planned | QF.2 | a person outside the project, or at least a reviewer with no access to the author's reasoning; recorded with what was and was not independent |

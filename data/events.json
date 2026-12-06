@@ -1,8 +1,38 @@
 {
   "schema": "cw/events@1",
   "note": "Append-only chronicle. Derived events (milestones, refutations, regressions) are added by 'npm run evaluate' with deterministic ids, so a re-evaluation never duplicates one. Hand-recorded events use ids EV-NNNN. A correction is a new event that names the one it corrects.",
-  "types": ["progress", "decision", "direction-change", "limit-found", "negative-result", "failure", "blocker", "regression", "milestone-reached", "milestone-revised", "threshold-exceeded", "counter-contradiction", "hypothesis-refuted", "hypothesis-supported", "run-invalid"],
-  "reportable": ["direction-change", "limit-found", "negative-result", "failure", "blocker", "regression", "milestone-reached", "milestone-revised", "threshold-exceeded", "counter-contradiction", "hypothesis-refuted", "hypothesis-supported", "run-invalid"],
+  "types": [
+    "progress",
+    "decision",
+    "direction-change",
+    "limit-found",
+    "negative-result",
+    "failure",
+    "blocker",
+    "regression",
+    "milestone-reached",
+    "milestone-revised",
+    "threshold-exceeded",
+    "counter-contradiction",
+    "hypothesis-refuted",
+    "hypothesis-supported",
+    "run-invalid"
+  ],
+  "reportable": [
+    "direction-change",
+    "limit-found",
+    "negative-result",
+    "failure",
+    "blocker",
+    "regression",
+    "milestone-reached",
+    "milestone-revised",
+    "threshold-exceeded",
+    "counter-contradiction",
+    "hypothesis-refuted",
+    "hypothesis-supported",
+    "run-invalid"
+  ],
   "items": [
     {
       "id": "EV-0001",
@@ -11,7 +41,17 @@
       "title": "Plan, hypotheses and protocol fixed before any run",
       "question": "What exactly is claimed, and what would refute it?",
       "change": "Six hypotheses with thresholds, an experimental protocol with generated geometry sets, and an integrated plan were written and committed.",
-      "evidence": [{"ref": "file:research/HYPOTHESES.md"}, {"ref": "file:research/EXPERIMENTAL_PROTOCOL.md"}, {"ref": "commit:05266f0"}],
+      "evidence": [
+        {
+          "ref": "file:research/HYPOTHESES.md"
+        },
+        {
+          "ref": "file:research/EXPERIMENTAL_PROTOCOL.md"
+        },
+        {
+          "ref": "commit:05266f0"
+        }
+      ],
       "uncertainty": "Thresholds were set without pilot data; a pilot may show that one is badly chosen. A change needs a decision entry.",
       "consequence": "Later results can be judged against criteria that were not fitted to them.",
       "next": "Build what the first comparison needs."
@@ -23,7 +63,11 @@
       "title": "Several well-known attributions could not be verified",
       "question": "Which scientific sources can the credits name as fact?",
       "change": "A web verification of 45 items confirmed most bibliographic data, but not these: the 'two great treasures' sentence as Kepler's own (earliest source found: Fink 1890); the exact consonance list of Harmonices Mundi, Book III; where Pareto states the optimum; that Zadeh 1963 establishes weighted-sum scalarisation; Bringhurst's line-length range from the book itself.",
-      "evidence": [{"ref": "file:research/sources/2026-12-06-credits-verification.md"}],
+      "evidence": [
+        {
+          "ref": "file:research/sources/2026-12-06-credits-verification.md"
+        }
+      ],
       "uncertainty": "Publisher pages were partly unreachable; DOI metadata confirms bibliographic data, not the content of a paper.",
       "consequence": "The credits will name only what is verified and list the rest as unverified. The Kepler sentence is not used.",
       "next": "Verify the open items from better sources before the credits are written."
@@ -35,7 +79,11 @@
       "title": "No Anthropic programme fits the project cleanly",
       "question": "Which funding programmes exist that this project could apply to?",
       "change": "Of ten programmes found, only AI for Science fits in part (API credits, rolling). The fellowships are full-time and bound to the US, UK or Canada; the researcher access programme is limited to safety and alignment; the open-source programme has usage thresholds a new project does not meet.",
-      "evidence": [{"ref": "file:research/sources/2026-12-06-anthropic-programmes.md"}],
+      "evidence": [
+        {
+          "ref": "file:research/sources/2026-12-06-anthropic-programmes.md"
+        }
+      ],
       "uncertainty": "The pages conflict on who may apply and on the credit ceiling; quotations came through a summarising fetch and must be re-read before use.",
       "consequence": "The application draft targets AI for Science and states the weak points (no institutional affiliation, not a natural science).",
       "next": "Write the draft with marked blanks for facts only the owner knows. Nothing is submitted."
@@ -47,7 +95,14 @@
       "title": "Repository made public",
       "question": "May the work be public?",
       "change": "The owner asked for a public repository under his GitHub account. The content was scanned for private material first.",
-      "evidence": [{"ref": "decision:D-009"}, {"ref": "commit:7efd3ec"}],
+      "evidence": [
+        {
+          "ref": "decision:D-009"
+        },
+        {
+          "ref": "commit:7efd3ec"
+        }
+      ],
       "uncertainty": "The scan looks for patterns; it is not a legal review.",
       "consequence": "Every push is public from now on.",
       "next": "Check each commit for private material before pushing."
@@ -59,10 +114,195 @@
       "title": "Cockpit first; status moves into data",
       "question": "How does the project show what is planned, done and supported by evidence?",
       "change": "The cockpit brief gives priority to an early research cockpit that reads one data basis. Status tables in Markdown become generated files; the roadmap becomes the evidence milestones M0 to M5.",
-      "evidence": [{"ref": "decision:D-010"}, {"ref": "decision:D-011"}, {"ref": "file:KEPLERS_CLOCKWORK_RESEARCH_COCKPIT_PROMPT.md"}],
+      "evidence": [
+        {
+          "ref": "decision:D-010"
+        },
+        {
+          "ref": "decision:D-011"
+        },
+        {
+          "ref": "file:KEPLERS_CLOCKWORK_RESEARCH_COCKPIT_PROMPT.md"
+        }
+      ],
       "uncertainty": "None about the instruction; the data model is a first version.",
       "consequence": "Engine work continues after the cockpit shows the real state and the first comparison is defined.",
       "next": "Cockpit version one, then the demo section and both CSS baselines for the first comparison."
+    },
+    {
+      "id": "EV-M0-reached-v1-0",
+      "at": "2026-12-06T21:31:15.787Z",
+      "type": "milestone-reached",
+      "title": "M0 reached: Cockpit visible",
+      "derived": true,
+      "subject": "M0",
+      "criteriaVersion": 1,
+      "question": "Is M0 (Cockpit visible) reached?",
+      "change": "All 4 criteria have valid evidence.",
+      "evidence": [
+        {
+          "ref": "check:CHK-cockpit-browser"
+        },
+        {
+          "ref": "check:CHK-cockpit-browser"
+        },
+        {
+          "ref": "file:research/sources/2026-12-06-credits-verification.md"
+        },
+        {
+          "ref": "check:CHK-cockpit-browser"
+        }
+      ],
+      "uncertainty": "A reached milestone says the investigation was done, not that a hypothesis holds.",
+      "consequence": "The next milestone becomes the current one.",
+      "next": "Work on M4."
+    },
+    {
+      "id": "EV-M1-reached-v1-0",
+      "at": "2026-12-06T21:31:15.787Z",
+      "type": "milestone-reached",
+      "title": "M1 reached: Measurement basis defined",
+      "derived": true,
+      "subject": "M1",
+      "criteriaVersion": 1,
+      "question": "Is M1 (Measurement basis defined) reached?",
+      "change": "All 4 criteria have valid evidence.",
+      "evidence": [
+        {
+          "ref": "file:data/methods.json"
+        },
+        {
+          "ref": "file:data/protocols.json"
+        },
+        {
+          "ref": "run:R-0001"
+        },
+        {
+          "ref": "run:R-0002"
+        },
+        {
+          "ref": "decision:D-013"
+        }
+      ],
+      "uncertainty": "A reached milestone says the investigation was done, not that a hypothesis holds.",
+      "consequence": "The next milestone becomes the current one.",
+      "next": "Work on M4."
+    },
+    {
+      "id": "EV-M2-reached-v1-0",
+      "at": "2026-12-06T21:31:15.787Z",
+      "type": "milestone-reached",
+      "title": "M2 reached: First comparison performed",
+      "derived": true,
+      "subject": "M2",
+      "criteriaVersion": 1,
+      "question": "Is M2 (First comparison performed) reached?",
+      "change": "All 3 criteria have valid evidence.",
+      "evidence": [
+        {
+          "ref": "run:R-0004"
+        },
+        {
+          "ref": "finding:F-002"
+        },
+        {
+          "ref": "finding:F-002"
+        }
+      ],
+      "uncertainty": "A reached milestone says the investigation was done, not that a hypothesis holds.",
+      "consequence": "The next milestone becomes the current one.",
+      "next": "Work on M4."
+    },
+    {
+      "id": "EV-M3-reached-v1-0",
+      "at": "2026-12-06T21:31:15.787Z",
+      "type": "milestone-reached",
+      "title": "M3 reached: Counter-check performed",
+      "derived": true,
+      "subject": "M3",
+      "criteriaVersion": 1,
+      "question": "Is M3 (Counter-check performed) reached?",
+      "change": "All 3 criteria have valid evidence.",
+      "evidence": [
+        {
+          "ref": "run:R-0005"
+        },
+        {
+          "ref": "finding:F-003"
+        },
+        {
+          "ref": "finding:F-003"
+        }
+      ],
+      "uncertainty": "A reached milestone says the investigation was done, not that a hypothesis holds.",
+      "consequence": "The next milestone becomes the current one.",
+      "next": "Work on M4."
+    },
+    {
+      "id": "EV-0006",
+      "at": "2026-12-06T21:31:28.630Z",
+      "type": "decision",
+      "title": "Layout boxes become the basis for visible share",
+      "question": "Which measurement of visible share can the project rely on?",
+      "change": "All control cases passed for both methods and the pixel census agreed with the box method on all 576 component-states of the first comparison, so the rule fixed in protocol P-VIS-1 selects the box method. The census stays as counter-measurement.",
+      "evidence": [
+        {
+          "ref": "decision:D-013"
+        },
+        {
+          "ref": "finding:F-001"
+        },
+        {
+          "ref": "finding:F-003"
+        }
+      ],
+      "uncertainty": "The demo page has no undeclared overlay and no text outside its box; the blind spots of the box method were not exercised.",
+      "consequence": "Later comparisons measure by boxes and repeat the census when a page gains what boxes cannot see.",
+      "next": "Protocol P-VIS-2: other content, edge cases and cases where boxes are blind (task V.2)."
+    },
+    {
+      "id": "EV-0007",
+      "at": "2026-12-06T21:31:28.689Z",
+      "type": "limit-found",
+      "title": "Native CSS is ahead of breakpoints in direction; the size of the advantage is not settled",
+      "question": "Does the native CSS baseline keep mandatory content visible in more unseen window sizes than the breakpoint baseline?",
+      "change": "27 against 20 of 48 states fully visible, a difference of 14.6 points with a 95 % interval from 6.3 to 25.0. The interval excludes zero but reaches below the practical threshold of 10 points fixed beforehand.",
+      "evidence": [
+        {
+          "ref": "finding:F-002"
+        },
+        {
+          "ref": "run:R-0004"
+        },
+        {
+          "ref": "run:R-0006"
+        }
+      ],
+      "uncertainty": "One section, one content variant, one browser; both stylesheets written inside the project.",
+      "consequence": "The statement allowed is: A2 is ahead. Not allowed: A2 is ahead by at least 10 points.",
+      "next": "More states or content variants under a new protocol version would narrow the interval."
+    },
+    {
+      "id": "EV-0008",
+      "at": "2026-12-06T21:31:28.755Z",
+      "type": "limit-found",
+      "title": "Native CSS drops the call to action in short, wide windows while keeping lower priorities visible",
+      "question": "Where do the CSS baselines lose mandatory content?",
+      "change": "In 6 of 48 states, all 360 to 435 px high and at least 1100 px wide, the native CSS baseline pushed the action partly or wholly below the fold while the visual and the figures stayed fully visible. All losses of either baseline happened below 923 px height; none sideways.",
+      "evidence": [
+        {
+          "ref": "finding:F-004"
+        },
+        {
+          "ref": "run:R-0004"
+        },
+        {
+          "ref": "run:R-0005"
+        }
+      ],
+      "uncertainty": "Exploratory: seen after the run, no threshold fixed beforehand; one author's stylesheet.",
+      "consequence": "This is a concrete case the engine has to solve: priority before proportion in low windows.",
+      "next": "Fix it as a measure in a protocol before using it as a claim; then test the engine against it."
     }
   ]
 }

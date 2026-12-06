@@ -19,6 +19,59 @@
         "tests/unit"
       ],
       "kind": "code-check"
+    },
+    {
+      "id": "CHK-unit",
+      "title": "Unit tests: status logic, data integrity, measuring chain, reproducibility of findings",
+      "at": "2026-12-06T21:30:07.409Z",
+      "commit": "30132bb",
+      "dirty": false,
+      "command": "npm test",
+      "exitCode": 0,
+      "seconds": 0.5,
+      "summary": "ℹ pass 59\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 144.1122",
+      "codePaths": [
+        "cockpit/logic.js",
+        "tools",
+        "tests/unit",
+        "experiments",
+        "src"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-cockpit-browser",
+      "title": "Cockpit in the browser: real data in five views, roadmap agrees with the status logic, honest empty states, evidence links resolve",
+      "at": "2026-12-06T21:30:28.743Z",
+      "commit": "30132bb",
+      "dirty": true,
+      "command": "npx playwright test",
+      "exitCode": 1,
+      "seconds": 21.3,
+      "summary": "    Error Context: test-results\\cockpit-real-data-d-experi-883f6--the-logic-does-not-compute\\error-context.md\n\n  2 failed\n    tests\\browser\\cockpit.spec.js:79:3 › real data › (b) the roadmap shows M0 to M5 and agrees with the status logic \n    tests\\browser\\cockpit.spec.js:130:3 › real data › (d) experiments say what has not run; no milestone is reached that the logic does not compute \n  14 passed (20.4s)",
+      "codePaths": [
+        "cockpit",
+        "tests/browser",
+        "tools/serve.mjs"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-cockpit-browser",
+      "title": "Cockpit in the browser: real data in five views, roadmap agrees with the status logic, honest empty states, evidence links resolve",
+      "at": "2026-12-06T21:31:12.316Z",
+      "commit": "30132bb",
+      "dirty": true,
+      "command": "npx playwright test",
+      "exitCode": 0,
+      "seconds": 10.2,
+      "summary": "  ok 13 tests\\browser\\cockpit.spec.js:300:3 › demo mode › a report downloads as a Markdown file (440ms)\n  ok 14 tests\\browser\\cockpit.spec.js:312:3 › demo mode › the chronicle marks derived events and filters demo events (281ms)\n  ok 15 tests\\browser\\cockpit.spec.js:328:5 › layout › no view overflows the page sideways at 360 px (475ms)\n  ok 16 tests\\browser\\cockpit.spec.js:328:5 › layout › no view overflows the page sideways at 1280 px (474ms)\n\n  16 passed (9.3s)",
+      "codePaths": [
+        "cockpit",
+        "tests/browser",
+        "tools/serve.mjs"
+      ],
+      "kind": "code-check"
     }
   ]
 }

@@ -1,11 +1,11 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Handover
 
-Data evaluated 2026-12-06 21:08 UTC at code state `653b07d` with uncommitted changes.
+Data evaluated 2026-12-06 21:32 UTC at code state `30132bb` with uncommitted changes.
 
 ## Next step
 
-**C.2** Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view (in progress).
+**PX.2** Scientific credits (in progress).
 
 ## Notes
 

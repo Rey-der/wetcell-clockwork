@@ -3,6 +3,18 @@
 
 Newest first. Each entry: what was decided, why, what it would take to revisit.
 
+## D-013 Measurement basis for visible share: layout boxes, with the pixel census kept as counter-measurement (2026-12-06)
+
+The rule fixed in protocol P-VIS-1 is met: all control cases passed for both methods (F-001) and the methods agree within 0.02 on 100 % of 576 component-states, against a required 95 % (F-003). The box method MV-vis-dom becomes the basis for the visible share: it is cheaper and gives the supplementary measures. The pixel census MV-vis-pixel stays in use as the counter-measurement and is run again whenever a page gains what boxes cannot see: undeclared overlays, transforms, text that leaves its box.
+
+Revisit: if the two methods disagree beyond the tolerance on a later page or content variant, or if a control case fails after a change to the measuring code.
+
+## D-012 Protocol P-VIS-1 version 2, fixed before the first run (2026-12-06)
+
+Four points were made precise while the runner was written and before any run existed. One: the sizes of the geometry sets are viewport sizes; the reference box of a section is the viewport minus the bars the page declares as covers. Two: the pixel census takes its denominator from a picture of the whole page, so a sixth control case sized by the viewport height checks that this capture leaves the layout alone. Three: a component-state for which only one method can give a value counts as a disagreement instead of being skipped. Four: the pilot is recorded as pilot evidence, which like a synthetic control cannot satisfy a research criterion. Thresholds, geometry sets, seed, tolerances and decision rules stay as fixed in version 1.
+
+Revisit: a later change needs a new protocol version and re-runs; results of version 2 are not re-read under changed rules.
+
 ## D-011 One roadmap: the evidence milestones M0 to M5 (2026-12-06)
 
 The milestones of the cockpit brief (cockpit visible, measurement basis, first comparison, counter-check, limits, presentable state) replace the earlier M0 to M6 of the plan. Engine and experiment packages are tasks that feed their criteria. The first comparison does not wait for the engine: it compares the two CSS baselines and settles the measurement basis.
