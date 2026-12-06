@@ -11,503 +11,60 @@
     "dropped"
   ],
   "items": [
-    {
-      "id": "PX.1",
-      "title": "Repository, licence, state files",
-      "group": "infrastructure",
-      "status": "done",
-      "dependsOn": [],
-      "evidence": [
-        {
-          "ref": "file:LICENSE"
-        },
-        {
-          "ref": "decision:D-009"
-        }
-      ],
-      "note": "public repository, branches main and develop, push verified with git ls-remote"
-    },
-    {
-      "id": "R.3",
-      "title": "Hypotheses operationalised",
-      "group": "research",
-      "status": "done",
-      "dependsOn": [],
-      "evidence": [
-        {
-          "ref": "file:research/HYPOTHESES.md"
-        }
-      ],
-      "note": "thresholds fixed 6 Dec 2026"
-    },
-    {
-      "id": "R.4",
-      "title": "Experimental protocol",
-      "group": "research",
-      "status": "done",
-      "dependsOn": [
-        "R.3"
-      ],
-      "evidence": [
-        {
-          "ref": "file:research/EXPERIMENTAL_PROTOCOL.md"
-        }
-      ],
-      "note": "fixed 6 Dec 2026"
-    },
-    {
-      "id": "P0.1",
-      "title": "Discovery and inventory",
-      "group": "engine",
-      "status": "done",
-      "dependsOn": [],
-      "evidence": [
-        {
-          "ref": "file:IMPLEMENTATION_PLAN.md"
-        }
-      ],
-      "note": "plan section 1"
-    },
-    {
-      "id": "P0.2",
-      "title": "Website audit (outside the repository)",
-      "group": "engine",
-      "status": "done",
-      "dependsOn": [],
-      "evidence": [],
-      "note": "done and stored in the website's own workspace; no reference here on purpose, so it cannot count as evidence in this repository"
-    },
-    {
-      "id": "C.1",
-      "title": "Cockpit data basis and status logic",
-      "group": "cockpit",
-      "status": "done",
-      "dependsOn": [],
-      "evidence": [
-        {
-          "ref": "check:CHK-unit"
-        }
-      ],
-      "note": "logic and data integrity covered by the unit tests"
-    },
-    {
-      "id": "C.2",
-      "title": "Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view",
-      "group": "cockpit",
-      "status": "in progress",
-      "dependsOn": [
-        "C.1"
-      ],
-      "evidence": [],
-      "note": "interface delegated, result not integrated yet"
-    },
-    {
-      "id": "C.3",
-      "title": "Event and report logic without duplicates",
-      "group": "cockpit",
-      "status": "done",
-      "dependsOn": [
-        "C.1"
-      ],
-      "evidence": [
-        {
-          "ref": "check:CHK-unit"
-        }
-      ],
-      "note": "derived events with deterministic ids and reports that cover each event once; tested"
-    },
-    {
-      "id": "C.4",
-      "title": "Status documents generated from the data",
-      "group": "cockpit",
-      "status": "done",
-      "dependsOn": [
-        "C.1"
-      ],
-      "evidence": [
-        {
-          "ref": "check:CHK-unit"
-        }
-      ],
-      "note": "npm run docs; the generator mark is tested"
-    },
-    {
-      "id": "C.5",
-      "title": "Checks of the cockpit's own risks",
-      "group": "cockpit",
-      "status": "in progress",
-      "dependsOn": [
-        "C.2",
-        "C.3"
-      ],
-      "evidence": [
-        {
-          "ref": "check:CHK-unit"
-        }
-      ],
-      "note": "logic risks tested; interface risks (filters, comparison, links) wait for the interface"
-    },
-    {
-      "id": "P0.3",
-      "title": "Demo section and native CSS baseline A2",
-      "group": "engine",
-      "status": "ready",
-      "dependsOn": [],
-      "evidence": []
-    },
-    {
-      "id": "B.1",
-      "title": "Breakpoint baseline A1",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P0.3"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "C.6",
-      "title": "First comparison P-VIS-1 with its counter-measurement",
-      "group": "cockpit",
-      "status": "planned",
-      "dependsOn": [
-        "P0.3",
-        "B.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "PX.2",
-      "title": "Scientific credits",
-      "group": "infrastructure",
-      "status": "in progress",
-      "dependsOn": [
-        "R.1",
-        "P2.1"
-      ],
-      "evidence": [
-        {
-          "ref": "file:research/sources/2026-12-06-credits-verification.md"
-        }
-      ],
-      "note": "sources verified; the credits file is written once the methods in the code are final"
-    },
-    {
-      "id": "R.1",
-      "title": "State of the art and bibliography",
-      "group": "research",
-      "status": "in progress",
-      "dependsOn": [],
-      "evidence": [],
-      "note": "survey delegated, result not integrated yet"
-    },
-    {
-      "id": "R.7",
-      "title": "Funding application draft",
-      "group": "research",
-      "status": "in progress",
-      "dependsOn": [],
-      "evidence": [
-        {
-          "ref": "file:research/sources/2026-12-06-anthropic-programmes.md"
-        }
-      ],
-      "note": "programme facts verified; draft not written yet"
-    },
-    {
-      "id": "P1.3",
-      "title": "Harmonic ratios and type scale",
-      "group": "engine",
-      "status": "done",
-      "dependsOn": [],
-      "evidence": [
-        {
-          "ref": "check:CHK-unit"
-        }
-      ]
-    },
-    {
-      "id": "P1.1",
-      "title": "Profile schema and provisional profile",
-      "group": "engine",
-      "status": "ready",
-      "dependsOn": [],
-      "evidence": []
-    },
-    {
-      "id": "P1.2",
-      "title": "Contracts and conflict policy",
-      "group": "engine",
-      "status": "ready",
-      "dependsOn": [],
-      "evidence": []
-    },
-    {
-      "id": "P2.1",
-      "title": "Core solver",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P1.1",
-        "P1.2",
-        "P1.3"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P2.2",
-      "title": "Reference states and interpolation",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P2.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P2.3",
-      "title": "Browser adapter",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P2.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P2.4",
-      "title": "Development view with dials and diagnostics",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P2.3"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P1.4",
-      "title": "Moodboard-to-profile procedure",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P1.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P3.1",
-      "title": "Hysteresis and resize paths",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P2.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P3.2",
-      "title": "Accessible re-parking",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P2.3"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P3.3",
-      "title": "Transitions",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P3.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P4.4",
-      "title": "Independent review of the core",
-      "group": "engine",
-      "status": "planned",
-      "dependsOn": [
-        "P2.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "PX.3",
-      "title": "Third-party notices",
-      "group": "infrastructure",
-      "status": "planned",
-      "dependsOn": [
-        "P2.3"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "R.2",
-      "title": "Novelty analysis",
-      "group": "research",
-      "status": "planned",
-      "dependsOn": [
-        "R.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "R.5",
-      "title": "Mathematical foundations",
-      "group": "research",
-      "status": "planned",
-      "dependsOn": [
-        "P2.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "R.6",
-      "title": "Paper draft",
-      "group": "research",
-      "status": "planned",
-      "dependsOn": [
-        "R.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "R.8",
-      "title": "Reproducibility commands",
-      "group": "research",
-      "status": "planned",
-      "dependsOn": [
-        "X.0"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.0",
-      "title": "Experiment harness",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "P2.3",
-        "B.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.1",
-      "title": "E1 geometry and content sweep",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "X.0"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.2",
-      "title": "E2 parameter recovery",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "X.0"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.3",
-      "title": "E3 generalisation of derived profiles",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "X.2"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.4",
-      "title": "E4 preference calibration",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "P2.1"
-      ],
-      "evidence": [],
-      "note": "the human part needs a person"
-    },
-    {
-      "id": "X.5",
-      "title": "E5 runtime independence",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "P2.3"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.6",
-      "title": "E6 constraint preservation",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "X.0"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.7",
-      "title": "E7 efficiency",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "X.0"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.8",
-      "title": "E8 ablations",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "X.1"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "X.9",
-      "title": "E9 dial audit",
-      "group": "experiments",
-      "status": "planned",
-      "dependsOn": [
-        "X.0"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "P5.1",
-      "title": "Results report and integration decision",
-      "group": "closing",
-      "status": "planned",
-      "dependsOn": [
-        "X.1",
-        "X.6",
-        "X.7"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "W.1",
-      "title": "Website trial (outside the repository)",
-      "group": "closing",
-      "status": "planned",
-      "dependsOn": [
-        "P0.2",
-        "P3.2"
-      ],
-      "evidence": []
-    }
+    {"id":"PX.1","title":"Repository, licence, state files","group":"infrastructure","status":"done","dependsOn":[],"evidence":[{"ref":"file:LICENSE"},{"ref":"decision:D-009"}],"note":"public repository, branches main and develop, push verified with git ls-remote"},
+    {"id":"R.3","title":"Hypotheses operationalised","group":"research","status":"done","dependsOn":[],"evidence":[{"ref":"file:research/HYPOTHESES.md"}],"note":"thresholds fixed 6 Dec 2026"},
+    {"id":"R.4","title":"Experimental protocol","group":"research","status":"done","dependsOn":["R.3"],"evidence":[{"ref":"file:research/EXPERIMENTAL_PROTOCOL.md"}],"note":"fixed 6 Dec 2026"},
+    {"id":"P0.1","title":"Discovery and inventory","group":"engine","status":"done","dependsOn":[],"evidence":[{"ref":"file:IMPLEMENTATION_PLAN.md"}],"note":"plan section 1"},
+    {"id":"P0.2","title":"Website audit (outside the repository)","group":"engine","status":"done","dependsOn":[],"evidence":[],"note":"done and stored in the website's own workspace; no reference here on purpose, so it cannot count as evidence in this repository"},
+    {"id":"C.1","title":"Cockpit data basis and status logic","group":"cockpit","status":"done","dependsOn":[],"evidence":[{"ref":"check:CHK-unit"}],"note":"logic and data integrity covered by the unit tests"},
+    {"id":"C.2","title":"Cockpit interface: overview and roadmap, methods and comparisons, experiments and questions, chronicle; presentation view","group":"cockpit","status":"done","dependsOn":["C.1"],"evidence":[{"ref":"check:CHK-cockpit-browser"}],"note":"five views and a marked demo mode; 16 browser tests in Edge; not checked in other browsers, in print or with a screen reader"},
+    {"id":"C.3","title":"Event and report logic without duplicates","group":"cockpit","status":"done","dependsOn":["C.1"],"evidence":[{"ref":"check:CHK-unit"}],"note":"derived events with deterministic ids and reports that cover each event once; tested"},
+    {"id":"C.4","title":"Status documents generated from the data","group":"cockpit","status":"done","dependsOn":["C.1"],"evidence":[{"ref":"check:CHK-unit"}],"note":"npm run docs; the generator mark is tested"},
+    {"id":"C.5","title":"Checks of the cockpit's own risks","group":"cockpit","status":"done","dependsOn":["C.2","C.3"],"evidence":[{"ref":"check:CHK-unit"},{"ref":"check:CHK-cockpit-browser"}],"note":"logic risks tested; interface risks (filters, comparison, links) wait for the interface"},
+    {"id":"P0.3","title":"Demo section and native CSS baseline A2","group":"engine","status":"done","dependsOn":[],"evidence":[{"ref":"file:demo/index.html"},{"ref":"file:baselines/a2-native.css"},{"ref":"file:demo/data/contract.json"}],"note":"A2 was written once, before any measurement, and is not tuned against results; the contract is partial until P1.2"},
+    {"id":"B.1","title":"Breakpoint baseline A1","group":"engine","status":"done","dependsOn":["P0.3"],"evidence":[{"ref":"file:baselines/a1-breakpoints.css"}],"note":"written by an assistant that did not see A2 or the measuring tools"},
+    {"id":"C.6","title":"First comparison P-VIS-1 with its counter-measurement","group":"cockpit","status":"done","dependsOn":["P0.3","B.1"],"evidence":[{"ref":"finding:F-002"},{"ref":"finding:F-003"},{"ref":"decision:D-013"}],"note":"protocol version 2 fixed before the first run; controls, pilot, two passes with both methods"},
+    {"id":"PX.2","title":"Scientific credits","group":"infrastructure","status":"in progress","dependsOn":["R.1","P2.1"],"evidence":[{"ref":"file:research/sources/2026-12-06-credits-verification.md"}],"note":"sources verified; the credits file is written once the methods in the code are final"},
+    {"id":"R.1","title":"State of the art and bibliography","group":"research","status":"in review","dependsOn":[],"evidence":[{"ref":"file:research/STATE_OF_THE_ART.md"},{"ref":"file:research/BIBLIOGRAPHY.bib"},{"ref":"file:research/sources/2026-12-06-bibliography-spot-check.md"}],"note":"163 entries, abstracts and records only; a second assistant compared 20 seeded entries with their primary records and found no differing field; full texts unread; not yet reviewed by a person"},
+    {"id":"R.7","title":"Funding application draft","group":"research","status":"in progress","dependsOn":[],"evidence":[{"ref":"file:research/sources/2026-12-06-anthropic-programmes.md"}],"note":"programme facts verified; draft not written yet"},
+    {"id":"P1.3","title":"Harmonic ratios and type scale","group":"engine","status":"done","dependsOn":[],"evidence":[{"ref":"check:CHK-unit"}]},
+    {"id":"P1.1","title":"Profile schema and provisional profile","group":"engine","status":"ready","dependsOn":[],"evidence":[]},
+    {"id":"P1.2","title":"Contracts and conflict policy","group":"engine","status":"ready","dependsOn":[],"evidence":[]},
+    {"id":"P2.1","title":"Core solver","group":"engine","status":"planned","dependsOn":["P1.1","P1.2","P1.3"],"evidence":[]},
+    {"id":"P2.2","title":"Reference states and interpolation","group":"engine","status":"planned","dependsOn":["P2.1"],"evidence":[]},
+    {"id":"P2.3","title":"Browser adapter","group":"engine","status":"planned","dependsOn":["P2.1"],"evidence":[]},
+    {"id":"P2.4","title":"Development view with dials and diagnostics","group":"engine","status":"planned","dependsOn":["P2.3"],"evidence":[]},
+    {"id":"P1.4","title":"Moodboard-to-profile procedure","group":"engine","status":"planned","dependsOn":["P1.1"],"evidence":[]},
+    {"id":"P3.1","title":"Hysteresis and resize paths","group":"engine","status":"planned","dependsOn":["P2.1"],"evidence":[]},
+    {"id":"P3.2","title":"Accessible re-parking","group":"engine","status":"planned","dependsOn":["P2.3"],"evidence":[]},
+    {"id":"P3.3","title":"Transitions","group":"engine","status":"planned","dependsOn":["P3.1"],"evidence":[]},
+    {"id":"P4.4","title":"Independent review of the core","group":"engine","status":"planned","dependsOn":["P2.1"],"evidence":[]},
+    {"id":"PX.3","title":"Third-party notices","group":"infrastructure","status":"planned","dependsOn":["P2.3"],"evidence":[]},
+    {"id":"R.2","title":"Novelty analysis","group":"research","status":"in review","dependsOn":["R.1"],"evidence":[{"ref":"file:research/NOVELTY_ANALYSIS.md"}],"note":"no component is new; five conditional candidates; thirteen reviewer objections listed; rests on an abstract-level search"},
+    {"id":"R.5","title":"Mathematical foundations","group":"research","status":"planned","dependsOn":["P2.1"],"evidence":[]},
+    {"id":"R.6","title":"Paper draft","group":"research","status":"planned","dependsOn":["R.1"],"evidence":[]},
+    {"id":"R.8","title":"Reproducibility commands","group":"research","status":"in progress","dependsOn":["X.0"],"evidence":[{"ref":"check:CHK-unit"}],"note":"tests/unit/reproduce.test.js recomputes every number of the findings from the raw data; a one-command re-run of the measurement and a continuous-integration job are still open (QF.5)"},
+    {"id":"X.0","title":"Experiment harness","group":"experiments","status":"planned","dependsOn":["P2.3","B.1"],"evidence":[]},
+    {"id":"X.1","title":"E1 geometry and content sweep","group":"experiments","status":"planned","dependsOn":["X.0"],"evidence":[]},
+    {"id":"X.2","title":"E2 parameter recovery","group":"experiments","status":"planned","dependsOn":["X.0"],"evidence":[]},
+    {"id":"X.3","title":"E3 generalisation of derived profiles","group":"experiments","status":"planned","dependsOn":["X.2"],"evidence":[]},
+    {"id":"X.4","title":"E4 preference calibration","group":"experiments","status":"planned","dependsOn":["P2.1"],"evidence":[],"note":"the human part needs a person"},
+    {"id":"X.5","title":"E5 runtime independence","group":"experiments","status":"planned","dependsOn":["P2.3"],"evidence":[]},
+    {"id":"X.6","title":"E6 constraint preservation","group":"experiments","status":"planned","dependsOn":["X.0"],"evidence":[]},
+    {"id":"X.7","title":"E7 efficiency","group":"experiments","status":"planned","dependsOn":["X.0"],"evidence":[]},
+    {"id":"X.8","title":"E8 ablations","group":"experiments","status":"planned","dependsOn":["X.1"],"evidence":[]},
+    {"id":"X.9","title":"E9 dial audit","group":"experiments","status":"planned","dependsOn":["X.0"],"evidence":[]},
+    {"id":"P5.1","title":"Results report and integration decision","group":"closing","status":"planned","dependsOn":["X.1","X.6","X.7"],"evidence":[]},
+    {"id":"W.1","title":"Website trial (outside the repository)","group":"closing","status":"planned","dependsOn":["P0.2","P3.2"],"evidence":[]},
+    {"id":"V.2","title":"Limits of the first comparison: other content, edge cases, an attempt to refute","group":"cockpit","status":"ready","dependsOn":["C.6"],"evidence":[],"note":"protocol P-VIS-2 before any run: content variants and 200 % text, widths at the breakpoints of A1 plus and minus one pixel, cases where boxes are known to be blind; feeds milestone M4"},
+    {"id":"R.9","title":"Read the closest prior work in full","group":"research","status":"planned","dependsOn":["R.2"],"evidence":[],"note":"SUPPLE and its preference elicitation, SMT-Layout, the multi-agent UI optimisation paper, ReDeCheck, the five unread candidates named in the novelty analysis; no novelty sentence is published before this"},
+    {"id":"R.10","title":"Take the reviewer objections into the protocol","group":"research","status":"planned","dependsOn":["R.2"],"evidence":[],"note":"correction for multiple comparisons, a baseline written or reviewed by an outside practitioner, an equivalence test before a model judge is reported, an extraction test on boards the project did not render; each is a new protocol version, not an edit"},
+    {"id":"QF.1","title":"Standards register with verified sources","group":"quality","status":"in progress","dependsOn":[],"evidence":[],"note":"fifteen reference standards: version, source, access, scope, reason, requirements, acceptance criteria, evidence, deviations, check status; no claim of conformity"},
+    {"id":"QF.2","title":"Standards register in the cockpit, with status computed from evidence","group":"quality","status":"planned","dependsOn":["QF.1"],"evidence":[],"note":"a status above \"implementation planned\" needs evidence that resolves; \"independently reviewed\" needs a recorded review by someone who did not do the work"},
+    {"id":"QF.3","title":"Traceability over stable identifiers, checked automatically","group":"quality","status":"planned","dependsOn":[],"evidence":[],"note":"requirements, questions, hypotheses, decisions, protocols, runs, raw data, counter-measurements, findings and milestones linked both ways; gaps are listed, not hidden"},
+    {"id":"QF.4","title":"Contributions (CRediT) and a separate record of AI assistance","group":"quality","status":"planned","dependsOn":[],"evidence":[],"note":"human roles are proposals until the contributor confirms them; AI assistance records model, task, inputs, outputs and the human decision about them"},
+    {"id":"QF.5","title":"Open-science files prepared: citation file, research object metadata, archive metadata, reproducibility job","group":"quality","status":"planned","dependsOn":["QF.1"],"evidence":[],"note":"prepared only: no DOI, ORCID link, preregistration or archive deposit without the owner's release; the continuous-integration file stays an example because the access token may not push workflows"},
+    {"id":"QF.6","title":"Quality milestones in the roadmap and quality events in the update system","group":"quality","status":"planned","dependsOn":["QF.2","QF.3"],"evidence":[],"note":"introduced, checked, improved; deviations, validations and method improvements become events"},
+    {"id":"QF.7","title":"Independent review of one area by someone who did not do the work","group":"quality","status":"planned","dependsOn":["QF.2"],"evidence":[],"note":"a person outside the project, or at least a reviewer with no access to the author's reasoning; recorded with what was and was not independent"}
   ]
 }

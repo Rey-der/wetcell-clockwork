@@ -1,10 +1,12 @@
 // Harmonic proportions.
 //
-// The engine takes its proportions from a finite set of simple integer ratios: the unison and the seven
-// consonances that Kepler derives in Harmonices Mundi, Book III (octave, fifth, fourth, major and minor third,
-// major and minor sixth). The set is small on purpose: it makes the search over proportions finite and it lets
-// the area rule be solved in closed form for each candidate. It is a design choice under test, not a claim
-// that these ratios are the ones people prefer.
+// The engine takes its proportions from a finite set of simple integer ratios: the unison and seven ratios
+// named after the musical intervals they correspond to in just intonation (octave, fifth, fourth, major and
+// minor third, major and minor sixth). The project's name is a homage to Kepler's Harmonices Mundi (1619).
+// Whether Book III derives exactly this list has not been verified against the source, so no such attribution
+// is made (research/sources/2026-12-06-credits-verification.md). The set is small on purpose: it makes the
+// search over proportions finite and it lets the area rule be solved in closed form for each candidate. It is
+// a design choice under test, not a claim that these ratios are the ones people prefer.
 
 /** @typedef {{id: string, a: number, b: number, name: string}} Ratio  a >= b >= 1 */
 

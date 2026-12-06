@@ -1,0 +1,56 @@
+{
+  "id": "R-0002",
+  "protocol": "P-VIS-1",
+  "protocolVersion": 2,
+  "at": "2026-12-06T21:23:39.185Z",
+  "commit": "18cc671",
+  "dirty": false,
+  "snapshot": null,
+  "command": "node experiments/vis.mjs controls",
+  "models": [],
+  "data": "experiments/data/R-0002/",
+  "title": "Control cases for MV-vis-pixel",
+  "phase": "controls",
+  "method": "MV-vis-pixel",
+  "parameters": {
+    "viewport": {
+      "w": 800,
+      "h": 600
+    },
+    "expected": {
+      "valid": 1,
+      "under-bar": 0.7,
+      "half-below": 0.5,
+      "clip-2": 0.98,
+      "clip-3": 0.97,
+      "vh-half": 0.5
+    },
+    "resolution": 0.005
+  },
+  "environment": {
+    "browser": "chromium 158.0.4370.61",
+    "channel": "msedge",
+    "headless": true,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "AMD Ryzen 7 8745HX with Radeon Graphics",
+    "cores": 16,
+    "memoryGb": 32,
+    "node": "v24.22.1"
+  },
+  "validity": "valid",
+  "evidenceKind": "synthetic-control",
+  "checkKind": null,
+  "passed": true,
+  "codePaths": [
+    "experiments/vis.mjs",
+    "experiments/visibility.js",
+    "experiments/vis-evaluate.js",
+    "experiments/png.js",
+    "experiments/geometry.js",
+    "tools/serve.mjs",
+    "experiments/fixtures"
+  ],
+  "outcome": "6 of 6 constructed cases within 0.005 of the expected share; near-tolerance cases separated: passed"
+}

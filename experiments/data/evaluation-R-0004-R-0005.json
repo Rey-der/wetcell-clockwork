@@ -1,0 +1,142 @@
+{
+  "protocol": "P-VIS-1",
+  "protocolVersion": 2,
+  "evaluatedAt": "2026-12-06T21:26:34.039Z",
+  "commit": "18cc671",
+  "runs": {
+    "dom": "R-0004",
+    "pixel": "R-0005",
+    "repeat": "R-0006",
+    "repeatPixel": "R-0007"
+  },
+  "mandatory": [
+    "claim",
+    "action",
+    "visual",
+    "figures"
+  ],
+  "perArchitecture": {
+    "a1": {
+      "states": 48,
+      "fullyVisible": 20,
+      "fullyVisibleShare": 0.4167,
+      "medianWorstShare": 0.401,
+      "minWorstShare": 0,
+      "statesWithSidewaysOverflow": 0,
+      "medianPageHeightPerViewport": 1.65
+    },
+    "a2": {
+      "states": 48,
+      "fullyVisible": 27,
+      "fullyVisibleShare": 0.5625,
+      "medianWorstShare": 1,
+      "minWorstShare": 0,
+      "statesWithSidewaysOverflow": 0,
+      "medianPageHeightPerViewport": 1.48
+    }
+  },
+  "difference": {
+    "a": "a1",
+    "b": "a2",
+    "pairs": 48,
+    "difference": 0.1458,
+    "interval95": [
+      0.0625,
+      0.25
+    ],
+    "includesZero": false,
+    "bOnlyFull": 7,
+    "aOnlyFull": 0,
+    "verdict": "a2 better by at least the practical difference"
+  },
+  "perSet": {
+    "X": {
+      "a1": {
+        "states": 8,
+        "fullyVisible": 3,
+        "fullyVisibleShare": 0.375,
+        "medianWorstShare": 0,
+        "minWorstShare": 0,
+        "statesWithSidewaysOverflow": 0,
+        "medianPageHeightPerViewport": 2.55
+      },
+      "a2": {
+        "states": 8,
+        "fullyVisible": 3,
+        "fullyVisibleShare": 0.375,
+        "medianWorstShare": 0.3151,
+        "minWorstShare": 0,
+        "statesWithSidewaysOverflow": 0,
+        "medianPageHeightPerViewport": 1.86
+      }
+    },
+    "H": {
+      "a2": {
+        "states": 40,
+        "fullyVisible": 24,
+        "fullyVisibleShare": 0.6,
+        "medianWorstShare": 1,
+        "minWorstShare": 0,
+        "statesWithSidewaysOverflow": 0,
+        "medianPageHeightPerViewport": 1.47
+      },
+      "a1": {
+        "states": 40,
+        "fullyVisible": 17,
+        "fullyVisibleShare": 0.425,
+        "medianWorstShare": 0.4317,
+        "minWorstShare": 0,
+        "statesWithSidewaysOverflow": 0,
+        "medianPageHeightPerViewport": 1.62
+      }
+    }
+  },
+  "methodAgreement": {
+    "compared": 576,
+    "agreeing": 576,
+    "rate": 1,
+    "maxDifference": 0.0152,
+    "missingStates": 0,
+    "disagreements": []
+  },
+  "perArchitecturePixel": {
+    "a1": {
+      "states": 48,
+      "fullyVisible": 20,
+      "fullyVisibleShare": 0.4167,
+      "medianWorstShare": 0.4012,
+      "minWorstShare": 0
+    },
+    "a2": {
+      "states": 48,
+      "fullyVisible": 27,
+      "fullyVisibleShare": 0.5625,
+      "medianWorstShare": 1,
+      "minWorstShare": 0
+    }
+  },
+  "differencePixel": {
+    "a": "a1",
+    "b": "a2",
+    "pairs": 48,
+    "difference": 0.1458,
+    "interval95": [
+      0.0625,
+      0.25
+    ],
+    "includesZero": false,
+    "bOnlyFull": 7,
+    "aOnlyFull": 0,
+    "verdict": "a2 better by at least the practical difference"
+  },
+  "scatter": {
+    "compared": 576,
+    "maxDifference": 0,
+    "identical": true
+  },
+  "scatterPixel": {
+    "compared": 576,
+    "maxDifference": 0,
+    "identical": true
+  }
+}

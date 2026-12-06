@@ -1,0 +1,88 @@
+{
+ "measured": {
+  "components": {
+   "valid": {
+    "share": 1,
+    "visiblePixels": 20000,
+    "totalPixels": 20000
+   },
+   "under-bar": {
+    "share": 0.7,
+    "visiblePixels": 14000,
+    "totalPixels": 20000
+   },
+   "half-below": {
+    "share": 0.5,
+    "visiblePixels": 20000,
+    "totalPixels": 40000
+   },
+   "clip-2": {
+    "share": 0.98,
+    "visiblePixels": 19600,
+    "totalPixels": 20000
+   },
+   "clip-3": {
+    "share": 0.97,
+    "visiblePixels": 19400,
+    "totalPixels": 20000
+   },
+   "vh-half": {
+    "share": 0.5,
+    "visiblePixels": 15000,
+    "totalPixels": 30000
+   }
+  },
+  "viewport": {
+   "w": 800,
+   "h": 600
+  },
+  "pagePicture": {
+   "w": 800,
+   "h": 1000
+  },
+  "layoutShift": 0,
+  "errors": []
+ },
+ "result": {
+  "cases": [
+   {
+    "id": "valid",
+    "expected": 1,
+    "measured": 1,
+    "ok": true
+   },
+   {
+    "id": "under-bar",
+    "expected": 0.7,
+    "measured": 0.7,
+    "ok": true
+   },
+   {
+    "id": "half-below",
+    "expected": 0.5,
+    "measured": 0.5,
+    "ok": true
+   },
+   {
+    "id": "clip-2",
+    "expected": 0.98,
+    "measured": 0.98,
+    "ok": true
+   },
+   {
+    "id": "clip-3",
+    "expected": 0.97,
+    "measured": 0.97,
+    "ok": true
+   },
+   {
+    "id": "vh-half",
+    "expected": 0.5,
+    "measured": 0.5,
+    "ok": true
+   }
+  ],
+  "separatesNearTolerance": true,
+  "passed": true
+ }
+}

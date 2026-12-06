@@ -1,0 +1,55 @@
+{
+  "id": "R-0003",
+  "protocol": "P-VIS-1",
+  "protocolVersion": 2,
+  "at": "2026-12-06T21:23:50.534Z",
+  "commit": "18cc671",
+  "dirty": false,
+  "snapshot": null,
+  "command": "node experiments/vis.mjs pilot",
+  "models": [],
+  "data": "experiments/data/R-0003/",
+  "title": "Pilot on the development set (procedure check, not part of the comparison)",
+  "phase": "pilot",
+  "method": "MV-vis-dom",
+  "parameters": {
+    "sets": [
+      "D"
+    ],
+    "architectures": [
+      "a1",
+      "a2"
+    ],
+    "content": "C0",
+    "typography": "T0",
+    "seed": 1619,
+    "order": "shuffled",
+    "fullyVisibleFrom": 0.98
+  },
+  "environment": {
+    "browser": "chromium 158.0.4370.61",
+    "channel": "msedge",
+    "headless": true,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "AMD Ryzen 7 8745HX with Radeon Graphics",
+    "cores": 16,
+    "memoryGb": 32,
+    "node": "v24.22.1"
+  },
+  "validity": "valid",
+  "evidenceKind": "pilot",
+  "checkKind": null,
+  "codePaths": [
+    "experiments/vis.mjs",
+    "experiments/visibility.js",
+    "experiments/vis-evaluate.js",
+    "experiments/png.js",
+    "experiments/geometry.js",
+    "tools/serve.mjs",
+    "demo",
+    "baselines"
+  ],
+  "outcome": "a1: 6 of 12 states fully visible, median worst share 0.8775; a2: 8 of 12 states fully visible, median worst share 1"
+}

@@ -1,0 +1,4708 @@
+{
+ "states": [
+  {
+   "order": 0,
+   "set": "X",
+   "arch": "a1",
+   "w": 320,
+   "h": 1200,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 70272,
+     "totalPixels": 70272
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 55296,
+     "totalPixels": 55296
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 80640,
+     "totalPixels": 80640
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 60192,
+     "totalPixels": 60192
+    },
+    "details": {
+     "share": 0.2727272727272727,
+     "visiblePixels": 2592,
+     "totalPixels": 9504
+    }
+   },
+   "viewport": {
+    "w": 320,
+    "h": 1200
+   },
+   "pagePicture": {
+    "w": 320,
+    "h": 1385
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 1,
+   "set": "H",
+   "arch": "a2",
+   "w": 2322,
+   "h": 1023,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 235200,
+     "totalPixels": 235200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 450276,
+     "totalPixels": 450276
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 93296,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 119168,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 2322,
+    "h": 1023
+   },
+   "pagePicture": {
+    "w": 2322,
+    "h": 1128
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 2,
+   "set": "H",
+   "arch": "a1",
+   "w": 2039,
+   "h": 450,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 156900,
+     "totalPixels": 156900
+    },
+    "action": {
+     "share": 0.22727272727272727,
+     "visiblePixels": 5230,
+     "totalPixels": 23012
+    },
+    "visual": {
+     "share": 0.7346072186836518,
+     "visiblePixels": 217634,
+     "totalPixels": 296259
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71651
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86173
+    }
+   },
+   "viewport": {
+    "w": 2039,
+    "h": 450
+   },
+   "pagePicture": {
+    "w": 2039,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 3,
+   "set": "H",
+   "arch": "a1",
+   "w": 769,
+   "h": 373,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 119680,
+     "totalPixels": 119680
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 30976,
+     "totalPixels": 30976
+    },
+    "visual": {
+     "share": 0.08806818181818182,
+     "visiblePixels": 21824,
+     "totalPixels": 247808
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 76736
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 96448
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23232
+    }
+   },
+   "viewport": {
+    "w": 769,
+    "h": 373
+   },
+   "pagePicture": {
+    "w": 769,
+    "h": 1190
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 4,
+   "set": "H",
+   "arch": "a1",
+   "w": 1100,
+   "h": 862,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 122016,
+     "totalPixels": 122016
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 21648,
+     "totalPixels": 21648
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 181548,
+     "totalPixels": 181548
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 87040,
+     "totalPixels": 87040
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 140288,
+     "totalPixels": 140288
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 33792,
+     "totalPixels": 33792
+    }
+   },
+   "viewport": {
+    "w": 1100,
+    "h": 862
+   },
+   "pagePicture": {
+    "w": 1100,
+    "h": 949
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 5,
+   "set": "H",
+   "arch": "a2",
+   "w": 376,
+   "h": 714,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 79120,
+     "totalPixels": 79120
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 33368,
+     "totalPixels": 33368
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 78776,
+     "totalPixels": 78776
+    },
+    "figures": {
+     "share": 0.21645021645021645,
+     "visiblePixels": 17200,
+     "totalPixels": 79464
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 63984
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 11352
+    }
+   },
+   "viewport": {
+    "w": 376,
+    "h": 714
+   },
+   "pagePicture": {
+    "w": 376,
+    "h": 1288
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 6,
+   "set": "H",
+   "arch": "a1",
+   "w": 457,
+   "h": 877,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 70550,
+     "totalPixels": 70550
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 18700,
+     "totalPixels": 18700
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 120275,
+     "totalPixels": 120275
+    },
+    "figures": {
+     "share": 0.9142857142857143,
+     "visiblePixels": 108800,
+     "totalPixels": 119000
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 68425
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 14025
+    }
+   },
+   "viewport": {
+    "w": 457,
+    "h": 877
+   },
+   "pagePicture": {
+    "w": 457,
+    "h": 1272
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 7,
+   "set": "H",
+   "arch": "a2",
+   "w": 1850,
+   "h": 366,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 127762,
+     "totalPixels": 127762
+    },
+    "action": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 22132
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 96012,
+     "totalPixels": 96012
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 73438,
+     "totalPixels": 73438
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 90037
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 18108
+    }
+   },
+   "viewport": {
+    "w": 1850,
+    "h": 366
+   },
+   "pagePicture": {
+    "w": 1850,
+    "h": 710
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 8,
+   "set": "H",
+   "arch": "a1",
+   "w": 1294,
+   "h": 1392,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 156900,
+     "totalPixels": 156900
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23012,
+     "totalPixels": 23012
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 294690,
+     "totalPixels": 294690
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 104404,
+     "totalPixels": 104404
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 71651,
+     "totalPixels": 71651
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 85899,
+     "totalPixels": 85899
+    }
+   },
+   "viewport": {
+    "w": 1294,
+    "h": 1392
+   },
+   "pagePicture": {
+    "w": 1294,
+    "h": 1392
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 9,
+   "set": "H",
+   "arch": "a1",
+   "w": 633,
+   "h": 525,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 99450,
+     "totalPixels": 99450
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 25740,
+     "totalPixels": 25740
+    },
+    "visual": {
+     "share": 0.6267123287671232,
+     "visiblePixels": 107055,
+     "totalPixels": 170820
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 63765
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 80145
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 19305
+    }
+   },
+   "viewport": {
+    "w": 633,
+    "h": 525
+   },
+   "pagePicture": {
+    "w": 633,
+    "h": 1130
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 10,
+   "set": "H",
+   "arch": "a2",
+   "w": 2176,
+   "h": 591,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 234416,
+     "totalPixels": 234416
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 259992,
+     "totalPixels": 259992
+    },
+    "figures": {
+     "share": 0.8067226890756303,
+     "visiblePixels": 75264,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 2176,
+    "h": 591
+   },
+   "pagePicture": {
+    "w": 2176,
+    "h": 1011
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 11,
+   "set": "H",
+   "arch": "a2",
+   "w": 935,
+   "h": 498,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 128484,
+     "totalPixels": 128484
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 22704,
+     "totalPixels": 22704
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 102856,
+     "totalPixels": 102856
+    },
+    "figures": {
+     "share": 0.7692307692307693,
+     "visiblePixels": 46440,
+     "totalPixels": 60372
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 90816
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 12040
+    }
+   },
+   "viewport": {
+    "w": 935,
+    "h": 498
+   },
+   "pagePicture": {
+    "w": 935,
+    "h": 854
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 12,
+   "set": "X",
+   "arch": "a1",
+   "w": 2560,
+   "h": 400,
+   "components": {
+    "claim": {
+     "share": 0.9866666666666667,
+     "visiblePixels": 155104,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 0.6284501061571125,
+     "visiblePixels": 185888,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 2560,
+    "h": 400
+   },
+   "pagePicture": {
+    "w": 2560,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 13,
+   "set": "H",
+   "arch": "a2",
+   "w": 633,
+   "h": 525,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 101745,
+     "totalPixels": 101745
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 26180,
+     "totalPixels": 26180
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 93415,
+     "totalPixels": 93415
+    },
+    "figures": {
+     "share": 0.37168141592920356,
+     "visiblePixels": 24990,
+     "totalPixels": 67235
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 85085
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 20230
+    }
+   },
+   "viewport": {
+    "w": 633,
+    "h": 525
+   },
+   "pagePicture": {
+    "w": 633,
+    "h": 926
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 14,
+   "set": "H",
+   "arch": "a1",
+   "w": 676,
+   "h": 690,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 106760,
+     "totalPixels": 106760
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 27632,
+     "totalPixels": 27632
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 197192,
+     "totalPixels": 197192
+    },
+    "figures": {
+     "share": 0.09174311926605505,
+     "visiblePixels": 6280,
+     "totalPixels": 68452
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86036
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 20724
+    }
+   },
+   "viewport": {
+    "w": 676,
+    "h": 690
+   },
+   "pagePicture": {
+    "w": 676,
+    "h": 1152
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 15,
+   "set": "H",
+   "arch": "a2",
+   "w": 389,
+   "h": 543,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 74256,
+     "totalPixels": 74256
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34986,
+     "totalPixels": 34986
+    },
+    "visual": {
+     "share": 0.8895705521472392,
+     "visiblePixels": 51765,
+     "totalPixels": 58191
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 82824
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 66402
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 11781
+    }
+   },
+   "viewport": {
+    "w": 389,
+    "h": 543
+   },
+   "pagePicture": {
+    "w": 389,
+    "h": 1200
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 16,
+   "set": "X",
+   "arch": "a2",
+   "w": 600,
+   "h": 360,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 94752,
+     "totalPixels": 94752
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 24816,
+     "totalPixels": 24816
+    },
+    "visual": {
+     "share": 0.49074074074074076,
+     "visiblePixels": 29892,
+     "totalPixels": 60912
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 63732
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 80088
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 19176
+    }
+   },
+   "viewport": {
+    "w": 600,
+    "h": 360
+   },
+   "pagePicture": {
+    "w": 600,
+    "h": 870
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 17,
+   "set": "H",
+   "arch": "a1",
+   "w": 2176,
+   "h": 591,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 157200,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23056,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 295788,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 2176,
+    "h": 591
+   },
+   "pagePicture": {
+    "w": 2176,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 18,
+   "set": "X",
+   "arch": "a2",
+   "w": 400,
+   "h": 1400,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 76912,
+     "totalPixels": 76912
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 16192,
+     "totalPixels": 16192
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 90160,
+     "totalPixels": 90160
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 85376,
+     "totalPixels": 85376
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 68448,
+     "totalPixels": 68448
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 12144,
+     "totalPixels": 12144
+    }
+   },
+   "viewport": {
+    "w": 400,
+    "h": 1400
+   },
+   "pagePicture": {
+    "w": 400,
+    "h": 1529
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 19,
+   "set": "H",
+   "arch": "a1",
+   "w": 721,
+   "h": 971,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 114410,
+     "totalPixels": 114410
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 29612,
+     "totalPixels": 29612
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 226128,
+     "totalPixels": 226128
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 73357,
+     "totalPixels": 73357
+    },
+    "support": {
+     "share": 0.9927007299270073,
+     "visiblePixels": 91528,
+     "totalPixels": 92201
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 22209
+    }
+   },
+   "viewport": {
+    "w": 721,
+    "h": 971
+   },
+   "pagePicture": {
+    "w": 721,
+    "h": 1174
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 20,
+   "set": "H",
+   "arch": "a2",
+   "w": 1253,
+   "h": 465,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 101023,
+     "totalPixels": 101023
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 17996,
+     "totalPixels": 17996
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 108371,
+     "totalPixels": 108371
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 102250,
+     "totalPixels": 102250
+    },
+    "support": {
+     "share": 0.5048543689320388,
+     "visiblePixels": 42536,
+     "totalPixels": 84254
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 14724
+    }
+   },
+   "viewport": {
+    "w": 1253,
+    "h": 465
+   },
+   "pagePicture": {
+    "w": 1253,
+    "h": 710
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 21,
+   "set": "X",
+   "arch": "a2",
+   "w": 1100,
+   "h": 380,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 95135,
+     "totalPixels": 95135
+    },
+    "action": {
+     "share": 0.12244897959183673,
+     "visiblePixels": 4308,
+     "totalPixels": 35182
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 72360,
+     "totalPixels": 72360
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 89750,
+     "totalPixels": 89750
+    },
+    "support": {
+     "share": 0.05150214592274678,
+     "visiblePixels": 4308,
+     "totalPixels": 83647
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 12924
+    }
+   },
+   "viewport": {
+    "w": 1100,
+    "h": 380
+   },
+   "pagePicture": {
+    "w": 1100,
+    "h": 739
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 22,
+   "set": "H",
+   "arch": "a2",
+   "w": 1100,
+   "h": 862,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 162676,
+     "totalPixels": 162676
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 26708,
+     "totalPixels": 26708
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 193185,
+     "totalPixels": 193185
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 72233,
+     "totalPixels": 72233
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 92264,
+     "totalPixels": 92264
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 14580,
+     "totalPixels": 14580
+    }
+   },
+   "viewport": {
+    "w": 1100,
+    "h": 862
+   },
+   "pagePicture": {
+    "w": 1100,
+    "h": 967
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 23,
+   "set": "X",
+   "arch": "a1",
+   "w": 1920,
+   "h": 360,
+   "components": {
+    "claim": {
+     "share": 0.8533333333333334,
+     "visiblePixels": 134144,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 0.5435244161358811,
+     "visiblePixels": 160768,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 1920,
+    "h": 360
+   },
+   "pagePicture": {
+    "w": 1920,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 24,
+   "set": "H",
+   "arch": "a1",
+   "w": 429,
+   "h": 386,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 65902,
+     "totalPixels": 65902
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 17468,
+     "totalPixels": 17468
+    },
+    "visual": {
+     "share": 0.25660377358490566,
+     "visiblePixels": 26996,
+     "totalPixels": 105205
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 110763
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 63917
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 13101
+    }
+   },
+   "viewport": {
+    "w": 429,
+    "h": 386
+   },
+   "pagePicture": {
+    "w": 429,
+    "h": 1253
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 25,
+   "set": "X",
+   "arch": "a2",
+   "w": 320,
+   "h": 1200,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 72576,
+     "totalPixels": 72576
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 55296,
+     "totalPixels": 55296
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 80352,
+     "totalPixels": 80352
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 60192,
+     "totalPixels": 60192
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 9504,
+     "totalPixels": 9504
+    }
+   },
+   "viewport": {
+    "w": 320,
+    "h": 1200
+   },
+   "pagePicture": {
+    "w": 320,
+    "h": 1344
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 26,
+   "set": "H",
+   "arch": "a2",
+   "w": 1678,
+   "h": 552,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 234416,
+     "totalPixels": 234416
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 242408,
+     "totalPixels": 242408
+    },
+    "figures": {
+     "share": 0.4789915966386555,
+     "visiblePixels": 44688,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 1678,
+    "h": 552
+   },
+   "pagePicture": {
+    "w": 1678,
+    "h": 1011
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 27,
+   "set": "X",
+   "arch": "a1",
+   "w": 3440,
+   "h": 1440,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 157200,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23056,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 295788,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103360,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 71788,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 86036,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 3440,
+    "h": 1440
+   },
+   "pagePicture": {
+    "w": 3440,
+    "h": 1440
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 28,
+   "set": "H",
+   "arch": "a1",
+   "w": 1572,
+   "h": 1256,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 157200,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23056,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 295788,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103360,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 71788,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 86036,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 1572,
+    "h": 1256
+   },
+   "pagePicture": {
+    "w": 1572,
+    "h": 1256
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 29,
+   "set": "H",
+   "arch": "a1",
+   "w": 1381,
+   "h": 406,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 156900,
+     "totalPixels": 156900
+    },
+    "action": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23012
+    },
+    "visual": {
+     "share": 0.6411889596602972,
+     "visiblePixels": 189958,
+     "totalPixels": 296259
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71651
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86173
+    }
+   },
+   "viewport": {
+    "w": 1381,
+    "h": 406
+   },
+   "pagePicture": {
+    "w": 1381,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 30,
+   "set": "H",
+   "arch": "a1",
+   "w": 376,
+   "h": 714,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 67424,
+     "totalPixels": 67424
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 33712,
+     "totalPixels": 33712
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 78776,
+     "totalPixels": 78776
+    },
+    "figures": {
+     "share": 0.225,
+     "visiblePixels": 21672,
+     "totalPixels": 96320
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 63640
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 11352
+    }
+   },
+   "viewport": {
+    "w": 376,
+    "h": 714
+   },
+   "pagePicture": {
+    "w": 376,
+    "h": 1350
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 31,
+   "set": "H",
+   "arch": "a1",
+   "w": 1253,
+   "h": 465,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 151200,
+     "totalPixels": 151200
+    },
+    "action": {
+     "share": 0.5681818181818182,
+     "visiblePixels": 12600,
+     "totalPixels": 22176
+    },
+    "visual": {
+     "share": 0.7951541850220264,
+     "visiblePixels": 218405,
+     "totalPixels": 274670
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 99705
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 69048
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 82885
+    }
+   },
+   "viewport": {
+    "w": 1253,
+    "h": 465
+   },
+   "pagePicture": {
+    "w": 1253,
+    "h": 1021
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 32,
+   "set": "H",
+   "arch": "a1",
+   "w": 654,
+   "h": 1368,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 103020,
+     "totalPixels": 103020
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 26664,
+     "totalPixels": 26664
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 183618,
+     "totalPixels": 183618
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 66054,
+     "totalPixels": 66054
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 83022,
+     "totalPixels": 83022
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 19998,
+     "totalPixels": 19998
+    }
+   },
+   "viewport": {
+    "w": 654,
+    "h": 1368
+   },
+   "pagePicture": {
+    "w": 654,
+    "h": 1368
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 33,
+   "set": "H",
+   "arch": "a2",
+   "w": 676,
+   "h": 690,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 111300,
+     "totalPixels": 111300
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 27984,
+     "totalPixels": 27984
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 201612,
+     "totalPixels": 201612
+    },
+    "figures": {
+     "share": 0.37719298245614036,
+     "visiblePixels": 27348,
+     "totalPixels": 72504
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 91584
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 22260
+    }
+   },
+   "viewport": {
+    "w": 676,
+    "h": 690
+   },
+   "pagePicture": {
+    "w": 676,
+    "h": 1094
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 34,
+   "set": "H",
+   "arch": "a2",
+   "w": 331,
+   "h": 1076,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 68172,
+     "totalPixels": 68172
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 29302,
+     "totalPixels": 29302
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 59800,
+     "totalPixels": 59800
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 83720,
+     "totalPixels": 83720
+    },
+    "support": {
+     "share": 0.7177033492822966,
+     "visiblePixels": 44850,
+     "totalPixels": 62491
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 9867
+    }
+   },
+   "viewport": {
+    "w": 331,
+    "h": 1076
+   },
+   "pagePicture": {
+    "w": 331,
+    "h": 1328
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 35,
+   "set": "H",
+   "arch": "a2",
+   "w": 998,
+   "h": 751,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 141350,
+     "totalPixels": 141350
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 24200,
+     "totalPixels": 24200
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 165517,
+     "totalPixels": 165517
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 64900,
+     "totalPixels": 64900
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 97350,
+     "totalPixels": 97350
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 12845,
+     "totalPixels": 12845
+    }
+   },
+   "viewport": {
+    "w": 998,
+    "h": 751
+   },
+   "pagePicture": {
+    "w": 998,
+    "h": 871
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 36,
+   "set": "H",
+   "arch": "a2",
+   "w": 769,
+   "h": 373,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 131586,
+     "totalPixels": 131586
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 31812,
+     "totalPixels": 31812
+    },
+    "visual": {
+     "share": 0.2558139534883721,
+     "visiblePixels": 31812,
+     "totalPixels": 124356
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 83145
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 105558
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 25305
+    }
+   },
+   "viewport": {
+    "w": 769,
+    "h": 373
+   },
+   "pagePicture": {
+    "w": 769,
+    "h": 972
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 37,
+   "set": "H",
+   "arch": "a2",
+   "w": 2399,
+   "h": 678,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 234416,
+     "totalPixels": 234416
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 298300,
+     "totalPixels": 298300
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 93296,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 0.23684210526315788,
+     "visiblePixels": 28224,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 2399,
+    "h": 678
+   },
+   "pagePicture": {
+    "w": 2399,
+    "h": 1011
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 38,
+   "set": "H",
+   "arch": "a2",
+   "w": 556,
+   "h": 791,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 85608,
+     "totalPixels": 85608
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 22968,
+     "totalPixels": 22968
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 181656,
+     "totalPixels": 181656
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 58464,
+     "totalPixels": 58464
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 74124
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 17748
+    }
+   },
+   "viewport": {
+    "w": 556,
+    "h": 791
+   },
+   "pagePicture": {
+    "w": 556,
+    "h": 1103
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 39,
+   "set": "H",
+   "arch": "a1",
+   "w": 998,
+   "h": 751,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 110856,
+     "totalPixels": 110856
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 19668,
+     "totalPixels": 19668
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 149745,
+     "totalPixels": 149745
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 80324,
+     "totalPixels": 80324
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 127958,
+     "totalPixels": 127958
+    },
+    "details": {
+     "share": 0.24242424242424243,
+     "visiblePixels": 7472,
+     "totalPixels": 30822
+    }
+   },
+   "viewport": {
+    "w": 998,
+    "h": 751
+   },
+   "pagePicture": {
+    "w": 998,
+    "h": 929
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 40,
+   "set": "H",
+   "arch": "a2",
+   "w": 1426,
+   "h": 923,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 218700,
+     "totalPixels": 218700
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 32076,
+     "totalPixels": 32076
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 377201,
+     "totalPixels": 377201
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 86751,
+     "totalPixels": 86751
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 110808,
+     "totalPixels": 110808
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 26244,
+     "totalPixels": 26244
+    }
+   },
+   "viewport": {
+    "w": 1426,
+    "h": 923
+   },
+   "pagePicture": {
+    "w": 1426,
+    "h": 1028
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 41,
+   "set": "X",
+   "arch": "a1",
+   "w": 400,
+   "h": 1400,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 72128,
+     "totalPixels": 72128
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 16192,
+     "totalPixels": 16192
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 90528,
+     "totalPixels": 90528
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 102672,
+     "totalPixels": 102672
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 68080,
+     "totalPixels": 68080
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 12144,
+     "totalPixels": 12144
+    }
+   },
+   "viewport": {
+    "w": 400,
+    "h": 1400
+   },
+   "pagePicture": {
+    "w": 400,
+    "h": 1400
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 42,
+   "set": "H",
+   "arch": "a1",
+   "w": 389,
+   "h": 543,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 69972,
+     "totalPixels": 69972
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34986,
+     "totalPixels": 34986
+    },
+    "visual": {
+     "share": 0.592436974789916,
+     "visiblePixels": 50337,
+     "totalPixels": 84966
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 99960
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 66045
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 11781
+    }
+   },
+   "viewport": {
+    "w": 389,
+    "h": 543
+   },
+   "pagePicture": {
+    "w": 389,
+    "h": 1359
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 43,
+   "set": "X",
+   "arch": "a1",
+   "w": 1100,
+   "h": 380,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 122016,
+     "totalPixels": 122016
+    },
+    "action": {
+     "share": 0.36363636363636365,
+     "visiblePixels": 7872,
+     "totalPixels": 21648
+    },
+    "visual": {
+     "share": 0.7913279132791328,
+     "visiblePixels": 143664,
+     "totalPixels": 181548
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 87040
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 140288
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 33792
+    }
+   },
+   "viewport": {
+    "w": 1100,
+    "h": 380
+   },
+   "pagePicture": {
+    "w": 1100,
+    "h": 949
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 44,
+   "set": "H",
+   "arch": "a1",
+   "w": 443,
+   "h": 1005,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 68226,
+     "totalPixels": 68226
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 18084,
+     "totalPixels": 18084
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 112614,
+     "totalPixels": 112614
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 115080,
+     "totalPixels": 115080
+    },
+    "support": {
+     "share": 0.577639751552795,
+     "visiblePixels": 38223,
+     "totalPixels": 66171
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 13563
+    }
+   },
+   "viewport": {
+    "w": 443,
+    "h": 1005
+   },
+   "pagePicture": {
+    "w": 443,
+    "h": 1263
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 45,
+   "set": "H",
+   "arch": "a1",
+   "w": 1426,
+   "h": 923,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 157200,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23056,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 295788,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103360,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 71788,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 86036,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 1426,
+    "h": 923
+   },
+   "pagePicture": {
+    "w": 1426,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 46,
+   "set": "H",
+   "arch": "a2",
+   "w": 443,
+   "h": 1005,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 88365,
+     "totalPixels": 88365
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 18084,
+     "totalPixels": 18084
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 112614,
+     "totalPixels": 112614
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 85899,
+     "totalPixels": 85899
+    },
+    "support": {
+     "share": 0.8711656441717791,
+     "visiblePixels": 58362,
+     "totalPixels": 66993
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 13563
+    }
+   },
+   "viewport": {
+    "w": 443,
+    "h": 1005
+   },
+   "pagePicture": {
+    "w": 443,
+    "h": 1195
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 47,
+   "set": "H",
+   "arch": "a1",
+   "w": 402,
+   "h": 939,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 61420,
+     "totalPixels": 61420
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 16280,
+     "totalPixels": 16280
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 91390,
+     "totalPixels": 91390
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103230,
+     "totalPixels": 103230
+    },
+    "support": {
+     "share": 0.2972972972972973,
+     "visiblePixels": 20350,
+     "totalPixels": 68450
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 12210
+    }
+   },
+   "viewport": {
+    "w": 402,
+    "h": 939
+   },
+   "pagePicture": {
+    "w": 402,
+    "h": 1283
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 48,
+   "set": "H",
+   "arch": "a2",
+   "w": 488,
+   "h": 1322,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 100320,
+     "totalPixels": 100320
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 20064,
+     "totalPixels": 20064
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 138624,
+     "totalPixels": 138624
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 61560,
+     "totalPixels": 61560
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 74784,
+     "totalPixels": 74784
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 15048,
+     "totalPixels": 15048
+    }
+   },
+   "viewport": {
+    "w": 488,
+    "h": 1322
+   },
+   "pagePicture": {
+    "w": 488,
+    "h": 1427
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 49,
+   "set": "H",
+   "arch": "a2",
+   "w": 721,
+   "h": 971,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 120506,
+     "totalPixels": 120506
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 29788,
+     "totalPixels": 29788
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 301942,
+     "totalPixels": 301942
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 77855,
+     "totalPixels": 77855
+    },
+    "support": {
+     "share": 0.4,
+     "visiblePixels": 39266,
+     "totalPixels": 98165
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23018
+    }
+   },
+   "viewport": {
+    "w": 721,
+    "h": 971
+   },
+   "pagePicture": {
+    "w": 721,
+    "h": 1234
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 50,
+   "set": "H",
+   "arch": "a1",
+   "w": 593,
+   "h": 1193,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 79662,
+     "totalPixels": 79662
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 24684,
+     "totalPixels": 24684
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 209814,
+     "totalPixels": 209814
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 157080,
+     "totalPixels": 157080
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 76857,
+     "totalPixels": 76857
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 18513,
+     "totalPixels": 18513
+    }
+   },
+   "viewport": {
+    "w": 593,
+    "h": 1193
+   },
+   "pagePicture": {
+    "w": 593,
+    "h": 1315
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 51,
+   "set": "H",
+   "arch": "a2",
+   "w": 848,
+   "h": 427,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 124488,
+     "totalPixels": 124488
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 20592,
+     "totalPixels": 20592
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 80184,
+     "totalPixels": 80184
+    },
+    "figures": {
+     "share": 0.06338028169014084,
+     "visiblePixels": 4212,
+     "totalPixels": 66456
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 80964
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 10920
+    }
+   },
+   "viewport": {
+    "w": 848,
+    "h": 427
+   },
+   "pagePicture": {
+    "w": 848,
+    "h": 882
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 52,
+   "set": "H",
+   "arch": "a2",
+   "w": 1136,
+   "h": 435,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 99057,
+     "totalPixels": 99057
+    },
+    "action": {
+     "share": 0.6428571428571429,
+     "visiblePixels": 23373,
+     "totalPixels": 36358
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 89794,
+     "totalPixels": 89794
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 92750,
+     "totalPixels": 92750
+    },
+    "support": {
+     "share": 0.3058252427184466,
+     "visiblePixels": 23373,
+     "totalPixels": 76426
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 13356
+    }
+   },
+   "viewport": {
+    "w": 1136,
+    "h": 435
+   },
+   "pagePicture": {
+    "w": 1136,
+    "h": 717
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 53,
+   "set": "X",
+   "arch": "a2",
+   "w": 2560,
+   "h": 400,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 127762,
+     "totalPixels": 127762
+    },
+    "action": {
+     "share": 0.5,
+     "visiblePixels": 11066,
+     "totalPixels": 22132
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 108864,
+     "totalPixels": 108864
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 73438,
+     "totalPixels": 73438
+    },
+    "support": {
+     "share": 0.12290502793296089,
+     "visiblePixels": 11066,
+     "totalPixels": 90037
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 18108
+    }
+   },
+   "viewport": {
+    "w": 2560,
+    "h": 400
+   },
+   "pagePicture": {
+    "w": 2560,
+    "h": 710
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 54,
+   "set": "H",
+   "arch": "a2",
+   "w": 2039,
+   "h": 450,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 127762,
+     "totalPixels": 127762
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 22132,
+     "totalPixels": 22132
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 127426,
+     "totalPixels": 127426
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 73584,
+     "totalPixels": 73584
+    },
+    "support": {
+     "share": 0.4022346368715084,
+     "visiblePixels": 36288,
+     "totalPixels": 90216
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 18108
+    }
+   },
+   "viewport": {
+    "w": 2039,
+    "h": 450
+   },
+   "pagePicture": {
+    "w": 2039,
+    "h": 710
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 55,
+   "set": "H",
+   "arch": "a1",
+   "w": 1791,
+   "h": 833,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 156900,
+     "totalPixels": 156900
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23012,
+     "totalPixels": 23012
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 296259,
+     "totalPixels": 296259
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103360,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0.7372262773722628,
+     "visiblePixels": 52823,
+     "totalPixels": 71651
+    },
+    "details": {
+     "share": 0.7372262773722628,
+     "visiblePixels": 63529,
+     "totalPixels": 86173
+    }
+   },
+   "viewport": {
+    "w": 1791,
+    "h": 833
+   },
+   "pagePicture": {
+    "w": 1791,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 56,
+   "set": "H",
+   "arch": "a1",
+   "w": 935,
+   "h": 498,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 103168,
+     "totalPixels": 103168
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 18304,
+     "totalPixels": 18304
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 129480,
+     "totalPixels": 129480
+    },
+    "figures": {
+     "share": 0.3953488372093023,
+     "visiblePixels": 29614,
+     "totalPixels": 74906
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 119327
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 28743
+    }
+   },
+   "viewport": {
+    "w": 935,
+    "h": 498
+   },
+   "pagePicture": {
+    "w": 935,
+    "h": 929
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 57,
+   "set": "H",
+   "arch": "a1",
+   "w": 848,
+   "h": 427,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 119680,
+     "totalPixels": 119680
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 30976,
+     "totalPixels": 30976
+    },
+    "visual": {
+     "share": 0.24147727272727273,
+     "visiblePixels": 59840,
+     "totalPixels": 247808
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 76736
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 96448
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23232
+    }
+   },
+   "viewport": {
+    "w": 848,
+    "h": 427
+   },
+   "pagePicture": {
+    "w": 848,
+    "h": 1190
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 58,
+   "set": "H",
+   "arch": "a2",
+   "w": 429,
+   "h": 386,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 84561,
+     "totalPixels": 84561
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 17468,
+     "totalPixels": 17468
+    },
+    "visual": {
+     "share": 0.3103448275862069,
+     "visiblePixels": 14292,
+     "totalPixels": 46052
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 82576
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 64711
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 13498
+    }
+   },
+   "viewport": {
+    "w": 429,
+    "h": 386
+   },
+   "pagePicture": {
+    "w": 429,
+    "h": 1035
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 59,
+   "set": "H",
+   "arch": "a2",
+   "w": 1911,
+   "h": 1095,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 235200,
+     "totalPixels": 235200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 479164,
+     "totalPixels": 479164
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 93296,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 119168,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 1911,
+    "h": 1095
+   },
+   "pagePicture": {
+    "w": 1911,
+    "h": 1200
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 60,
+   "set": "H",
+   "arch": "a1",
+   "w": 2107,
+   "h": 1173,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 156900,
+     "totalPixels": 156900
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23012,
+     "totalPixels": 23012
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 296259,
+     "totalPixels": 296259
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103360,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 71651,
+     "totalPixels": 71651
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 86173,
+     "totalPixels": 86173
+    }
+   },
+   "viewport": {
+    "w": 2107,
+    "h": 1173
+   },
+   "pagePicture": {
+    "w": 2107,
+    "h": 1173
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 61,
+   "set": "H",
+   "arch": "a1",
+   "w": 2322,
+   "h": 1023,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 157200,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23056,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 295788,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103360,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 71788,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 86036,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 2322,
+    "h": 1023
+   },
+   "pagePicture": {
+    "w": 2322,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 62,
+   "set": "H",
+   "arch": "a1",
+   "w": 1136,
+   "h": 435,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 122016,
+     "totalPixels": 122016
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 21648,
+     "totalPixels": 21648
+    },
+    "visual": {
+     "share": 0.940379403794038,
+     "visiblePixels": 170724,
+     "totalPixels": 181548
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 87040
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 140288
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 33792
+    }
+   },
+   "viewport": {
+    "w": 1136,
+    "h": 435
+   },
+   "pagePicture": {
+    "w": 1136,
+    "h": 949
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 63,
+   "set": "H",
+   "arch": "a2",
+   "w": 821,
+   "h": 644,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 117972,
+     "totalPixels": 117972
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 19888,
+     "totalPixels": 19888
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 116572,
+     "totalPixels": 116572
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 98536,
+     "totalPixels": 98536
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 78196
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 10570
+    }
+   },
+   "viewport": {
+    "w": 821,
+    "h": 644
+   },
+   "pagePicture": {
+    "w": 821,
+    "h": 950
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 64,
+   "set": "H",
+   "arch": "a2",
+   "w": 654,
+   "h": 1368,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 106222,
+     "totalPixels": 106222
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 27016,
+     "totalPixels": 27016
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 251126,
+     "totalPixels": 251126
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 69382,
+     "totalPixels": 69382
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 87802,
+     "totalPixels": 87802
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 20876,
+     "totalPixels": 20876
+    }
+   },
+   "viewport": {
+    "w": 654,
+    "h": 1368
+   },
+   "pagePicture": {
+    "w": 654,
+    "h": 1473
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 65,
+   "set": "H",
+   "arch": "a2",
+   "w": 745,
+   "h": 739,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 126881,
+     "totalPixels": 126881
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 30844,
+     "totalPixels": 30844
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 238340,
+     "totalPixels": 238340
+    },
+    "figures": {
+     "share": 0.5043478260869565,
+     "visiblePixels": 40658,
+     "totalPixels": 80615
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 101645
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 24535
+    }
+   },
+   "viewport": {
+    "w": 745,
+    "h": 739
+   },
+   "pagePicture": {
+    "w": 745,
+    "h": 1134
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 66,
+   "set": "H",
+   "arch": "a2",
+   "w": 1572,
+   "h": 1256,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 234416,
+     "totalPixels": 234416
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 478536,
+     "totalPixels": 478536
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 93296,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 119168,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 1572,
+    "h": 1256
+   },
+   "pagePicture": {
+    "w": 1572,
+    "h": 1361
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 67,
+   "set": "H",
+   "arch": "a2",
+   "w": 1065,
+   "h": 1133,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 154968,
+     "totalPixels": 154968
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 25828,
+     "totalPixels": 25828
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 184632,
+     "totalPixels": 184632
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 69853,
+     "totalPixels": 69853
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 89224,
+     "totalPixels": 89224
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 14112,
+     "totalPixels": 14112
+    }
+   },
+   "viewport": {
+    "w": 1065,
+    "h": 1133
+   },
+   "pagePicture": {
+    "w": 1065,
+    "h": 1238
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 68,
+   "set": "X",
+   "arch": "a2",
+   "w": 3440,
+   "h": 1440,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 234416,
+     "totalPixels": 234416
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 478536,
+     "totalPixels": 478536
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 93296,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 119168,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 3440,
+    "h": 1440
+   },
+   "pagePicture": {
+    "w": 3440,
+    "h": 1545
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 69,
+   "set": "H",
+   "arch": "a1",
+   "w": 821,
+   "h": 644,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 119680,
+     "totalPixels": 119680
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 30976,
+     "totalPixels": 30976
+    },
+    "visual": {
+     "share": 0.8579545454545454,
+     "visiblePixels": 212608,
+     "totalPixels": 247808
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 76736
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 96448
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23232
+    }
+   },
+   "viewport": {
+    "w": 821,
+    "h": 644
+   },
+   "pagePicture": {
+    "w": 821,
+    "h": 1190
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 70,
+   "set": "H",
+   "arch": "a2",
+   "w": 457,
+   "h": 877,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 92225,
+     "totalPixels": 92225
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 18700,
+     "totalPixels": 18700
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 120700,
+     "totalPixels": 120700
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 88825,
+     "totalPixels": 88825
+    },
+    "support": {
+     "share": 0.012269938650306749,
+     "visiblePixels": 850,
+     "totalPixels": 69275
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 14025
+    }
+   },
+   "viewport": {
+    "w": 457,
+    "h": 877
+   },
+   "pagePicture": {
+    "w": 457,
+    "h": 1207
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 71,
+   "set": "H",
+   "arch": "a2",
+   "w": 402,
+   "h": 939,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 77700,
+     "totalPixels": 77700
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 16280,
+     "totalPixels": 16280
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 91390,
+     "totalPixels": 91390
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 85840,
+     "totalPixels": 85840
+    },
+    "support": {
+     "share": 0.45698924731182794,
+     "visiblePixels": 31450,
+     "totalPixels": 68820
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 12210
+    }
+   },
+   "viewport": {
+    "w": 402,
+    "h": 939
+   },
+   "pagePicture": {
+    "w": 402,
+    "h": 1233
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 72,
+   "set": "H",
+   "arch": "a1",
+   "w": 556,
+   "h": 791,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 74408,
+     "totalPixels": 74408
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23056,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 182876,
+     "totalPixels": 182876
+    },
+    "figures": {
+     "share": 0.45714285714285713,
+     "visiblePixels": 67072,
+     "totalPixels": 146720
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 17292
+    }
+   },
+   "viewport": {
+    "w": 556,
+    "h": 791
+   },
+   "pagePicture": {
+    "w": 556,
+    "h": 1290
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 73,
+   "set": "H",
+   "arch": "a1",
+   "w": 745,
+   "h": 739,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 118490,
+     "totalPixels": 118490
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 30668,
+     "totalPixels": 30668
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 242556,
+     "totalPixels": 242556
+    },
+    "figures": {
+     "share": 0.22935779816513763,
+     "visiblePixels": 17425,
+     "totalPixels": 75973
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 95489
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23001
+    }
+   },
+   "viewport": {
+    "w": 745,
+    "h": 739
+   },
+   "pagePicture": {
+    "w": 745,
+    "h": 1186
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 74,
+   "set": "H",
+   "arch": "a2",
+   "w": 1213,
+   "h": 612,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 187320,
+     "totalPixels": 187320
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 29436,
+     "totalPixels": 29436
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 164128,
+     "totalPixels": 164128
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 79611,
+     "totalPixels": 79611
+    },
+    "support": {
+     "share": 0.06578947368421052,
+     "visiblePixels": 6690,
+     "totalPixels": 101688
+    },
+    "details": {
+     "share": 0.2777777777777778,
+     "visiblePixels": 4460,
+     "totalPixels": 16056
+    }
+   },
+   "viewport": {
+    "w": 1213,
+    "h": 612
+   },
+   "pagePicture": {
+    "w": 1213,
+    "h": 896
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 75,
+   "set": "X",
+   "arch": "a1",
+   "w": 600,
+   "h": 360,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 93840,
+     "totalPixels": 93840
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 24288,
+     "totalPixels": 24288
+    },
+    "visual": {
+     "share": 0.06521739130434782,
+     "visiblePixels": 9936,
+     "totalPixels": 152352
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 60168
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 75624
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 18216
+    }
+   },
+   "viewport": {
+    "w": 600,
+    "h": 360
+   },
+   "pagePicture": {
+    "w": 600,
+    "h": 1114
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 76,
+   "set": "H",
+   "arch": "a2",
+   "w": 1294,
+   "h": 1392,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 205632,
+     "totalPixels": 205632
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 31416,
+     "totalPixels": 31416
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 240380,
+     "totalPixels": 240380
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 84966,
+     "totalPixels": 84966
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 108528,
+     "totalPixels": 108528
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 17136,
+     "totalPixels": 17136
+    }
+   },
+   "viewport": {
+    "w": 1294,
+    "h": 1392
+   },
+   "pagePicture": {
+    "w": 1294,
+    "h": 1497
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 77,
+   "set": "H",
+   "arch": "a2",
+   "w": 353,
+   "h": 473,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 73188,
+     "totalPixels": 73188
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 31458,
+     "totalPixels": 31458
+    },
+    "visual": {
+     "share": 0.3873239436619718,
+     "visiblePixels": 17655,
+     "totalPixels": 45582
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 73830
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 67089
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 10593
+    }
+   },
+   "viewport": {
+    "w": 353,
+    "h": 473
+   },
+   "pagePicture": {
+    "w": 353,
+    "h": 1221
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 78,
+   "set": "H",
+   "arch": "a1",
+   "w": 488,
+   "h": 1322,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 75696,
+     "totalPixels": 75696
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 20064,
+     "totalPixels": 20064
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 138624,
+     "totalPixels": 138624
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 127680,
+     "totalPixels": 127680
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 73416,
+     "totalPixels": 73416
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 15048,
+     "totalPixels": 15048
+    }
+   },
+   "viewport": {
+    "w": 488,
+    "h": 1322
+   },
+   "pagePicture": {
+    "w": 488,
+    "h": 1322
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 79,
+   "set": "H",
+   "arch": "a2",
+   "w": 504,
+   "h": 581,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 87320,
+     "totalPixels": 87320
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 20768,
+     "totalPixels": 20768
+    },
+    "visual": {
+     "share": 0.9701492537313433,
+     "visiblePixels": 122720,
+     "totalPixels": 126496
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 64192
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 77880
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 16048
+    }
+   },
+   "viewport": {
+    "w": 504,
+    "h": 581
+   },
+   "pagePicture": {
+    "w": 504,
+    "h": 1088
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 80,
+   "set": "H",
+   "arch": "a1",
+   "w": 1850,
+   "h": 366,
+   "components": {
+    "claim": {
+     "share": 0.8733333333333333,
+     "visiblePixels": 137288,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 0.5562632696390658,
+     "visiblePixels": 164536,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 1850,
+    "h": 366
+   },
+   "pagePicture": {
+    "w": 1850,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 81,
+   "set": "H",
+   "arch": "a2",
+   "w": 1381,
+   "h": 406,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 114808,
+     "totalPixels": 114808
+    },
+    "action": {
+     "share": 0.7954545454545454,
+     "visiblePixels": 15820,
+     "totalPixels": 19888
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 99666,
+     "totalPixels": 99666
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 100796,
+     "totalPixels": 100796
+    },
+    "support": {
+     "share": 0.19553072625698323,
+     "visiblePixels": 15820,
+     "totalPixels": 80908
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 16272
+    }
+   },
+   "viewport": {
+    "w": 1381,
+    "h": 406
+   },
+   "pagePicture": {
+    "w": 1381,
+    "h": 696
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 82,
+   "set": "H",
+   "arch": "a2",
+   "w": 1791,
+   "h": 833,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 234416,
+     "totalPixels": 234416
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 366124,
+     "totalPixels": 366124
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 93296,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 119168,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 0.3055555555555556,
+     "visiblePixels": 8624,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 1791,
+    "h": 833
+   },
+   "pagePicture": {
+    "w": 1791,
+    "h": 1011
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 83,
+   "set": "H",
+   "arch": "a1",
+   "w": 504,
+   "h": 581,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 67024,
+     "totalPixels": 67024
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 20768,
+     "totalPixels": 20768
+    },
+    "visual": {
+     "share": 0.9111111111111111,
+     "visiblePixels": 135464,
+     "totalPixels": 148680
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 131688
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 75992
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 15576
+    }
+   },
+   "viewport": {
+    "w": 504,
+    "h": 581
+   },
+   "pagePicture": {
+    "w": 504,
+    "h": 1279
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 84,
+   "set": "X",
+   "arch": "a2",
+   "w": 1920,
+   "h": 360,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 127762,
+     "totalPixels": 127762
+    },
+    "action": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 22132
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 93744,
+     "totalPixels": 93744
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 73438,
+     "totalPixels": 73438
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 90037
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 18108
+    }
+   },
+   "viewport": {
+    "w": 1920,
+    "h": 360
+   },
+   "pagePicture": {
+    "w": 1920,
+    "h": 710
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 85,
+   "set": "X",
+   "arch": "a1",
+   "w": 320,
+   "h": 480,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 70272,
+     "totalPixels": 70272
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    },
+    "visual": {
+     "share": 0.15625,
+     "visiblePixels": 8640,
+     "totalPixels": 55296
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 80640
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 60192
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 9504
+    }
+   },
+   "viewport": {
+    "w": 320,
+    "h": 480
+   },
+   "pagePicture": {
+    "w": 320,
+    "h": 1385
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 86,
+   "set": "H",
+   "arch": "a1",
+   "w": 1911,
+   "h": 1095,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 156900,
+     "totalPixels": 156900
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23012,
+     "totalPixels": 23012
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 296259,
+     "totalPixels": 296259
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 103360,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 71651,
+     "totalPixels": 71651
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 86173,
+     "totalPixels": 86173
+    }
+   },
+   "viewport": {
+    "w": 1911,
+    "h": 1095
+   },
+   "pagePicture": {
+    "w": 1911,
+    "h": 1095
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 87,
+   "set": "H",
+   "arch": "a1",
+   "w": 1065,
+   "h": 1133,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 119288,
+     "totalPixels": 119288
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 21164,
+     "totalPixels": 21164
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 172800,
+     "totalPixels": 172800
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 86086,
+     "totalPixels": 86086
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 137137,
+     "totalPixels": 137137
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 33033,
+     "totalPixels": 33033
+    }
+   },
+   "viewport": {
+    "w": 1065,
+    "h": 1133
+   },
+   "pagePicture": {
+    "w": 1065,
+    "h": 1133
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 88,
+   "set": "X",
+   "arch": "a2",
+   "w": 320,
+   "h": 480,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 72576,
+     "totalPixels": 72576
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    },
+    "visual": {
+     "share": 0.2638888888888889,
+     "visiblePixels": 10944,
+     "totalPixels": 41472
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 80352
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 60192
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 9504
+    }
+   },
+   "viewport": {
+    "w": 320,
+    "h": 480
+   },
+   "pagePicture": {
+    "w": 320,
+    "h": 1296
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 89,
+   "set": "H",
+   "arch": "a1",
+   "w": 1678,
+   "h": 552,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 157200,
+     "totalPixels": 157200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23056,
+     "totalPixels": 23056
+    },
+    "visual": {
+     "share": 0.9511677282377919,
+     "visiblePixels": 281344,
+     "totalPixels": 295788
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71788
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86036
+    }
+   },
+   "viewport": {
+    "w": 1678,
+    "h": 552
+   },
+   "pagePicture": {
+    "w": 1678,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 90,
+   "set": "H",
+   "arch": "a1",
+   "w": 1213,
+   "h": 612,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 145800,
+     "totalPixels": 145800
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 21384,
+     "totalPixels": 21384
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 254771,
+     "totalPixels": 254771
+    },
+    "figures": {
+     "share": 0.4069767441860465,
+     "visiblePixels": 39655,
+     "totalPixels": 97438
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 78246
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 93863
+    }
+   },
+   "viewport": {
+    "w": 1213,
+    "h": 612
+   },
+   "pagePicture": {
+    "w": 1213,
+    "h": 1029
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 91,
+   "set": "H",
+   "arch": "a1",
+   "w": 353,
+   "h": 473,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 70620,
+     "totalPixels": 70620
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 31458,
+     "totalPixels": 31458
+    },
+    "visual": {
+     "share": 0.21962616822429906,
+     "visiblePixels": 15087,
+     "totalPixels": 68694
+    },
+    "figures": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 89880
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 67089
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 10593
+    }
+   },
+   "viewport": {
+    "w": 353,
+    "h": 473
+   },
+   "pagePicture": {
+    "w": 353,
+    "h": 1383
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 92,
+   "set": "H",
+   "arch": "a1",
+   "w": 331,
+   "h": 1076,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 65780,
+     "totalPixels": 65780
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 29302,
+     "totalPixels": 29302
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 59501,
+     "totalPixels": 59501
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 83720,
+     "totalPixels": 83720
+    },
+    "support": {
+     "share": 0.6267942583732058,
+     "visiblePixels": 39169,
+     "totalPixels": 62491
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 9867
+    }
+   },
+   "viewport": {
+    "w": 331,
+    "h": 1076
+   },
+   "pagePicture": {
+    "w": 331,
+    "h": 1368
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 93,
+   "set": "H",
+   "arch": "a2",
+   "w": 593,
+   "h": 1193,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 93576,
+     "totalPixels": 93576
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 24508,
+     "totalPixels": 24508
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 206647,
+     "totalPixels": 206647
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 62384,
+     "totalPixels": 62384
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 79094,
+     "totalPixels": 79094
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 18938,
+     "totalPixels": 18938
+    }
+   },
+   "viewport": {
+    "w": 593,
+    "h": 1193
+   },
+   "pagePicture": {
+    "w": 593,
+    "h": 1298
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 94,
+   "set": "H",
+   "arch": "a1",
+   "w": 2399,
+   "h": 678,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 156900,
+     "totalPixels": 156900
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 23012,
+     "totalPixels": 23012
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 296259,
+     "totalPixels": 296259
+    },
+    "figures": {
+     "share": 0.788235294117647,
+     "visiblePixels": 81472,
+     "totalPixels": 103360
+    },
+    "support": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 71651
+    },
+    "details": {
+     "share": 0,
+     "visiblePixels": 0,
+     "totalPixels": 86173
+    }
+   },
+   "viewport": {
+    "w": 2399,
+    "h": 678
+   },
+   "pagePicture": {
+    "w": 2399,
+    "h": 1038
+   },
+   "layoutShift": 0,
+   "errors": []
+  },
+  {
+   "order": 95,
+   "set": "H",
+   "arch": "a2",
+   "w": 2107,
+   "h": 1173,
+   "components": {
+    "claim": {
+     "share": 1,
+     "visiblePixels": 235200,
+     "totalPixels": 235200
+    },
+    "action": {
+     "share": 1,
+     "visiblePixels": 34496,
+     "totalPixels": 34496
+    },
+    "visual": {
+     "share": 1,
+     "visiblePixels": 479164,
+     "totalPixels": 479164
+    },
+    "figures": {
+     "share": 1,
+     "visiblePixels": 93296,
+     "totalPixels": 93296
+    },
+    "support": {
+     "share": 1,
+     "visiblePixels": 119168,
+     "totalPixels": 119168
+    },
+    "details": {
+     "share": 1,
+     "visiblePixels": 28224,
+     "totalPixels": 28224
+    }
+   },
+   "viewport": {
+    "w": 2107,
+    "h": 1173
+   },
+   "pagePicture": {
+    "w": 2107,
+    "h": 1278
+   },
+   "layoutShift": 0,
+   "errors": []
+  }
+ ]
+}

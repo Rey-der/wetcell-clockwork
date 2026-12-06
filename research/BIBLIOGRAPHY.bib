@@ -1,0 +1,1596 @@
+% Bibliography of wetCell Clockwork (research initiative: Kepler's Clockwork).
+%
+% Sources of verification, both of 6 Dec 2026:
+%   (1) a literature survey by a web-research assistant (Crossref records, arXiv records and
+%       abstracts, GitHub API, author and publisher pages);
+%   (2) research/sources/2026-12-06-credits-verification.md (marks P = primary page,
+%       M = registered DOI metadata at Crossref). Only P and M items from (2) are included.
+% Every entry carries a `note` saying where it was verified. "record only" means that the
+% bibliographic record was confirmed and the content was not read. No full text was read
+% except where a note says so. Fields were not corrected from memory; where the survey's
+% own record does not support a field, the note says so.
+% Keys follow firstauthorYEARword. Discussion: STATE_OF_THE_ART.md, NOVELTY_ANALYSIS.md.
+
+% ---------------------------------------------------------------- Computational aesthetics
+
+@book{birkhoff1933aesthetic,
+  author = {Birkhoff, George David},
+  title = {Aesthetic Measure},
+  publisher = {Harvard University Press},
+  year = {1933},
+  doi = {10.4159/harvard.9780674734470},
+  note = {verified: Crossref record https://api.crossref.org/works/10.4159/harvard.9780674734470 (record only; book not read)}
+}
+
+@inproceedings{reinecke2013predicting,
+  author = {Reinecke, Katharina and Yeh, Tom and Miratrix, Luke and Mardiko, Rahmatri and Zhao, Yuechen and Liu, Jenny and Gajos, Krzysztof Z.},
+  title = {Predicting Users' First Impressions of Website Aesthetics with a Quantification of Perceived Visual Complexity and Colorfulness},
+  booktitle = {Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '13)},
+  year = {2013},
+  pages = {2049--2058},
+  doi = {10.1145/2470654.2481281},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/2470654.2481281 ; summary from https://www.eecs.harvard.edu/~kgajos/papers/2013/reinecke13predicting.shtml}
+}
+
+@inproceedings{miniukovich2015computation,
+  author = {Miniukovich, Aliaksei and De Angeli, Antonella},
+  title = {Computation of Interface Aesthetics},
+  booktitle = {Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems (CHI '15)},
+  year = {2015},
+  pages = {1163--1172},
+  doi = {10.1145/2702123.2702575},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/2702123.2702575 ; variance figures from https://iris.unitn.it/handle/11572/116796}
+}
+
+@inproceedings{miniukovich2014quantification,
+  author = {Miniukovich, Aliaksei and De Angeli, Antonella},
+  title = {Quantification of Interface Visual Complexity},
+  booktitle = {Proceedings of the 2014 International Working Conference on Advanced Visual Interfaces (AVI '14)},
+  year = {2014},
+  doi = {10.1145/2598153.2598173},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/2598153.2598173 (record only)}
+}
+
+@article{dou2019webthetics,
+  author = {Dou, Qi and Zheng, Xianjun Sam and Sun, Tongfang and Heng, Pheng-Ann},
+  title = {Webthetics: Quantifying Webpage Aesthetics with Deep Learning},
+  journal = {International Journal of Human-Computer Studies},
+  year = {2019},
+  volume = {124},
+  pages = {56--66},
+  doi = {10.1016/j.ijhcs.2018.11.006},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1016/j.ijhcs.2018.11.006}
+}
+
+@misc{wu2024uiclip,
+  author = {Wu, Jason and Peng, Yi-Hao and Li, Amanda and Swearngin, Amanda and others},
+  title = {{UIClip}: A Data-driven Model for Assessing User Interface Design},
+  year = {2024},
+  eprint = {2404.12500},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2404.12500 (abstract read)}
+}
+
+@article{lavie2004assessing,
+  author = {Lavie, Talia and Tractinsky, Noam},
+  title = {Assessing Dimensions of Perceived Visual Aesthetics of Web Sites},
+  journal = {International Journal of Human-Computer Studies},
+  year = {2004},
+  doi = {10.1016/j.ijhcs.2003.09.002},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1016/j.ijhcs.2003.09.002}
+}
+
+@article{tractinsky2000beautiful,
+  author = {Tractinsky, Noam and Katz, A. S. and Ikar, D.},
+  title = {What is Beautiful is Usable},
+  journal = {Interacting with Computers},
+  year = {2000},
+  doi = {10.1016/s0953-5438(00)00031-x},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1016/s0953-5438(00)00031-x (record only)}
+}
+
+@article{ngo2003modelling,
+  author = {Ngo, D. C. L. and Teo, L. S. and Byrne, J. G.},
+  title = {Modelling Interface Aesthetics},
+  journal = {Information Sciences},
+  volume = {152},
+  pages = {25--46},
+  year = {2003},
+  doi = {10.1016/S0020-0255(02)00404-8},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (content not read)}
+}
+
+@inproceedings{patnaik2025aesthetiq,
+  author = {Patnaik, S. and Jain, R. and Krishnamurthy, B. and Sarkar, M.},
+  title = {{AesthetiQ}: Enhancing Graphic Layout Design via Aesthetic-Aware Preference Alignment of Multi-modal Large Language Models},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025)},
+  pages = {23701--23711},
+  year = {2025},
+  doi = {10.1109/CVPR52734.2025.02207},
+  note = {verified: Crossref record and https://arxiv.org/abs/2503.00591, credits-verification record 2026-12-06, mark M (record only)}
+}
+
+@article{rosenholtz2007measuring,
+  author = {Rosenholtz, Ruth and Li, Yuanzhen and Nakano, Lisa},
+  title = {Measuring Visual Clutter},
+  journal = {Journal of Vision},
+  volume = {7},
+  number = {2},
+  pages = {17},
+  year = {2007},
+  doi = {10.1167/7.2.17},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1167/7.2.17}
+}
+
+@inproceedings{michailidou2008visual,
+  author = {Michailidou, Eleni and Harper, Simon and Bechhofer, Sean},
+  title = {Visual Complexity and Aesthetic Perception of Web Pages},
+  booktitle = {Proceedings of the 26th Annual ACM International Conference on Design of Communication},
+  year = {2008},
+  doi = {10.1145/1456536.1456581},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1456536.1456581 (record only)}
+}
+
+@article{tuch2009visual,
+  author = {Tuch, Alexandre N. and Bargas-Avila, Javier A. and Opwis, Klaus and Wilhelm, Frank H.},
+  title = {Visual Complexity of Websites: Effects on Users' Experience, Physiology, Performance, and Memory},
+  journal = {International Journal of Human-Computer Studies},
+  year = {2009},
+  doi = {10.1016/j.ijhcs.2009.04.002},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1016/j.ijhcs.2009.04.002 (record only)}
+}
+
+@inproceedings{reinecke2014quantifying,
+  author = {Reinecke, Katharina and Gajos, Krzysztof Z.},
+  title = {Quantifying Visual Preferences Around the World},
+  booktitle = {Proceedings of the SIGCHI Conference on Human Factors in Computing Systems},
+  year = {2014},
+  doi = {10.1145/2556288.2557052},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/2556288.2557052 (record only)}
+}
+
+% ---------------------------------------------------------------- Proportion and the golden section
+
+@book{kepler1619harmonices,
+  author = {Kepler, Johannes},
+  title = {Harmonices Mundi libri V},
+  publisher = {sumptibus Godofredi Tampachii; excudebat Ioannes Plancus},
+  year = {1619},
+  url = {https://library.si.edu/digital-library/book/ioanniskepplerih00kepl},
+  note = {verified: imprint on the Smithsonian Libraries page, credits-verification record 2026-12-06, mark P. Not verified: that Book III derives exactly the seven consonances used by the project}
+}
+
+@article{green1995all,
+  author = {Green, C. D.},
+  title = {All that Glitters: A Review of Psychological Research on the Aesthetics of the Golden Section},
+  journal = {Perception},
+  volume = {24},
+  number = {8},
+  pages = {937--968},
+  year = {1995},
+  doi = {10.1068/p240937},
+  note = {verified: Crossref record with abstract, credits-verification record 2026-12-06, mark M}
+}
+
+@article{boselie1992golden,
+  author = {Boselie, Frans},
+  title = {The Golden Section has no Special Aesthetic Attractivity!},
+  journal = {Empirical Studies of the Arts},
+  year = {1992},
+  doi = {10.2190/qb14-nk7b-aryt-w5qt},
+  note = {verified: Crossref record https://api.crossref.org/works/10.2190/qb14-nk7b-aryt-w5qt (record only)}
+}
+
+@article{davis1991unity,
+  author = {Davis, Susan T. and Jahnke, John C.},
+  title = {Unity and the Golden Section: Rules for Aesthetic Choice?},
+  journal = {The American Journal of Psychology},
+  year = {1991},
+  doi = {10.2307/1423158},
+  note = {verified: Crossref record https://api.crossref.org/works/10.2307/1423158 (record only)}
+}
+
+@article{godkewitsch1974golden,
+  author = {Godkewitsch, Michael},
+  title = {The 'Golden Section': An Artifact of Stimulus Range and Measure of Preference},
+  journal = {The American Journal of Psychology},
+  year = {1974},
+  doi = {10.2307/1422021},
+  note = {verified: Crossref record https://api.crossref.org/works/10.2307/1422021 (record only)}
+}
+
+@article{mcmanus1980aesthetics,
+  author = {McManus, I. C.},
+  title = {The Aesthetics of Simple Figures},
+  journal = {British Journal of Psychology},
+  year = {1980},
+  doi = {10.1111/j.2044-8295.1980.tb01763.x},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1111/j.2044-8295.1980.tb01763.x (record only)}
+}
+
+@article{mcmanus2010beyond,
+  author = {McManus, I. C. and Cook, Richard and Hunt, Amy},
+  title = {Beyond the Golden Section and Normative Aesthetics: Why Do Individuals Differ so Much in Their Aesthetic Preferences for Rectangles?},
+  journal = {Psychology of Aesthetics, Creativity, and the Arts},
+  year = {2010},
+  doi = {10.1037/a0017316},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1037/a0017316 (record only)}
+}
+
+@article{hoge1995fechner,
+  author = {H{\"o}ge, Holger},
+  title = {Fechner's Experimental Aesthetics and the Golden Section Hypothesis Today},
+  journal = {Empirical Studies of the Arts},
+  year = {1995},
+  doi = {10.2190/uhtq-cfvd-cau2-wy1c},
+  note = {verified: Crossref record https://api.crossref.org/works/10.2190/uhtq-cfvd-cau2-wy1c (record only)}
+}
+
+@article{benjafield1985review,
+  author = {Benjafield, John},
+  title = {A Review of Recent Research on the Golden Section},
+  journal = {Empirical Studies of the Arts},
+  year = {1985},
+  doi = {10.2190/p9cq-hyla-3792-l8h7},
+  note = {verified: Crossref record https://api.crossref.org/works/10.2190/p9cq-hyla-3792-l8h7 (record only)}
+}
+
+% ---------------------------------------------------------------- Constraints and layout optimisation
+
+@inproceedings{sutherland1963sketchpad,
+  author = {Sutherland, I. E.},
+  title = {Sketchpad: A Man-Machine Graphical Communication System},
+  booktitle = {Proceedings of the AFIPS Spring Joint Computer Conference},
+  volume = {23},
+  year = {1963},
+  doi = {10.1145/1461551.1461591},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M}
+}
+
+@inproceedings{badros1999ccss,
+  author = {Badros, Greg J. and Borning, Alan and Marriott, Kim and Stuckey, Peter},
+  title = {Constraint Cascading Style Sheets for the Web},
+  booktitle = {Proceedings of the 12th Annual ACM Symposium on User Interface Software and Technology (UIST '99)},
+  year = {1999},
+  doi = {10.1145/320719.322588},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/320719.322588}
+}
+
+@article{badros2001cassowary,
+  author = {Badros, G. J. and Borning, A. and Stuckey, P. J.},
+  title = {The Cassowary Linear Arithmetic Constraint Solving Algorithm},
+  journal = {ACM Transactions on Computer-Human Interaction},
+  volume = {8},
+  number = {4},
+  pages = {267--306},
+  year = {2001},
+  doi = {10.1145/504704.504705},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M}
+}
+
+@misc{gss2013engine,
+  author = {{GSS contributors}},
+  title = {{GSS} engine (Grid Style Sheets)},
+  year = {2013},
+  howpublished = {GitHub repository, MIT licence, created 2013-06-01, last push 2019-12-17},
+  url = {https://github.com/gss/engine},
+  note = {verified: GitHub API record gss/engine, 2026-12-06}
+}
+
+@inproceedings{gajos2004supple,
+  author = {Gajos, Krzysztof and Weld, Daniel S.},
+  title = {{SUPPLE}: Automatically Generating User Interfaces},
+  booktitle = {Proceedings of the 9th International Conference on Intelligent User Interfaces (IUI '04)},
+  year = {2004},
+  pages = {93--100},
+  doi = {10.1145/964442.964461},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/964442.964461 ; page https://www.eecs.harvard.edu/~kgajos/papers/2004/gajos04supple.shtml}
+}
+
+@article{gajos2010supple,
+  author = {Gajos, Krzysztof Z. and Weld, Daniel S. and Wobbrock, Jacob O.},
+  title = {Automatically Generating Personalized User Interfaces with {Supple}},
+  journal = {Artificial Intelligence},
+  year = {2010},
+  doi = {10.1016/j.artint.2010.05.005},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1016/j.artint.2010.05.005}
+}
+
+@article{oulasvirta2020combinatorial,
+  author = {Oulasvirta, Antti and Dayama, Niraj Ramesh and Shiripour, Morteza and John, Maximilian and Karrenbauer, Andreas},
+  title = {Combinatorial Optimization of Graphical User Interface Designs},
+  journal = {Proceedings of the IEEE},
+  year = {2020},
+  volume = {108},
+  number = {3},
+  pages = {434--464},
+  doi = {10.1109/JPROC.2020.2969687},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1109/JPROC.2020.2969687}
+}
+
+@inproceedings{dayama2020grids,
+  author = {Dayama, N. R. and Todi, K. and Saarelainen, T. and Oulasvirta, A.},
+  title = {{GRIDS}: Interactive Layout Design with Integer Programming},
+  booktitle = {Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems},
+  year = {2020},
+  doi = {10.1145/3313831.3376553},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (record only)}
+}
+
+@inproceedings{jiang2019orc,
+  author = {Jiang, Y. and Du, R. and Lutteroth, C. and Stuerzlinger, W.},
+  title = {{ORC} Layout: Adaptive {GUI} Layout with {OR}-Constraints},
+  booktitle = {Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems},
+  year = {2019},
+  doi = {10.1145/3290605.3300643},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (record only)}
+}
+
+@article{jacobs2003adaptive,
+  author = {Jacobs, C. and Li, W. and Schrier, E. and Bargeron, D. and Salesin, D.},
+  title = {Adaptive Grid-Based Document Layout},
+  journal = {ACM Transactions on Graphics},
+  volume = {22},
+  number = {3},
+  pages = {838--847},
+  year = {2003},
+  doi = {10.1145/882262.882353},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (record only)}
+}
+
+@inproceedings{hurst2009review,
+  author = {Hurst, N. and Li, W. and Marriott, K.},
+  title = {Review of Automatic Document Formatting},
+  booktitle = {Proceedings of the 9th ACM Symposium on Document Engineering (DocEng '09)},
+  pages = {99--108},
+  year = {2009},
+  doi = {10.1145/1600193.1600217},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (record only)}
+}
+
+@article{ye2020penrose,
+  author = {Ye, K. and Ni, W. and Krieger, M. and Ma'ayan, D. and Wise, J. and Aldrich, J. and Sunshine, J. and Crane, K.},
+  title = {Penrose: From Mathematical Notation to Beautiful Diagrams},
+  journal = {ACM Transactions on Graphics},
+  volume = {39},
+  number = {4},
+  year = {2020},
+  doi = {10.1145/3386569.3392375},
+  note = {verified: Crossref record and https://github.com/penrose/penrose (MIT), credits-verification record 2026-12-06, marks M and P (record only)}
+}
+
+@article{deb2000efficient,
+  author = {Deb, K.},
+  title = {An Efficient Constraint Handling Method for Genetic Algorithms},
+  journal = {Computer Methods in Applied Mechanics and Engineering},
+  volume = {186},
+  number = {2--4},
+  pages = {311--338},
+  year = {2000},
+  doi = {10.1016/S0045-7825(99)00389-8},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (abstract level: feasible preferred over infeasible)}
+}
+
+@misc{li2024smtlayout,
+  author = {Li, Bohan and Li, Dawei and Fu, Ming and Cai, Shaowei},
+  title = {{SMT-Layout}: A {MaxSMT}-based Approach Supporting Real-time Interaction of Real-world {GUI} Layout},
+  year = {2024},
+  eprint = {2411.12271},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2411.12271 (abstract read)}
+}
+
+@inproceedings{li2026automating,
+  author = {Li, Z. and Gebhardt, C. and Liao, Y.-C. and Holz, C.},
+  title = {Automating {UI} Optimization through Multi-Agentic Reasoning},
+  booktitle = {Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems},
+  year = {2026},
+  doi = {10.1145/3772318.3791444},
+  note = {verified: Crossref record and https://arxiv.org/abs/2602.13126, credits-verification record 2026-12-06, mark M. The framework is called AutoOptimization; that is not the title}
+}
+
+@inproceedings{song2025preference,
+  author = {Song, Y. and Gebhardt, C. and Liao, Y.-C. and Holz, C.},
+  title = {Preference-Guided Multi-Objective {UI} Adaptation},
+  booktitle = {Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology (UIST '25)},
+  year = {2025},
+  doi = {10.1145/3746059.3747645},
+  note = {verified: Crossref record and arXiv 2509.18960, credits-verification record 2026-12-06, mark M (record only)}
+}
+
+@inproceedings{wong1986new,
+  author = {Wong, D. F. and Liu, C. L.},
+  title = {A New Algorithm for Floorplan Design},
+  booktitle = {23rd ACM/IEEE Design Automation Conference},
+  year = {1986},
+  doi = {10.1109/dac.1986.1586075},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1109/dac.1986.1586075 ; content from search snippets of IEEE Xplore and HKBU pages}
+}
+
+@inproceedings{otten1982automatic,
+  author = {Otten, Ralph H. J. M.},
+  title = {Automatic Floorplan Design},
+  booktitle = {Proceedings of the 19th Design Automation Conference (DAC '82)},
+  year = {1982},
+  doi = {10.1145/800263.809216},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/800263.809216 (record only; slicing content not confirmed)}
+}
+
+@article{stockmeyer1983optimal,
+  author = {Stockmeyer, Larry},
+  title = {Optimal Orientations of Cells in Slicing Floorplan Designs},
+  journal = {Information and Control},
+  year = {1983},
+  volume = {57},
+  pages = {91--101},
+  doi = {10.1016/S0019-9958(83)80038-2},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1016/S0019-9958(83)80038-2}
+}
+
+@inproceedings{bruls2000squarified,
+  author = {Bruls, Mark and Huizing, Kees and van Wijk, Jarke J.},
+  title = {Squarified Treemaps},
+  booktitle = {Data Visualization 2000 (Eurographics)},
+  year = {2000},
+  doi = {10.1007/978-3-7091-6783-0_4},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1007/978-3-7091-6783-0_4}
+}
+
+@misc{xiang2025colayout,
+  author = {Xiang, Chucheng and Bao, Ruchao and Feng, Biyin and Wu, Wenzheng and others},
+  title = {Co-Layout: {LLM}-driven Co-optimization for Interior Layout},
+  howpublished = {AAAI 2026},
+  year = {2025},
+  eprint = {2511.12474},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2511.12474 (abstract read)}
+}
+
+@misc{ciszkin2026draftsllman,
+  author = {{ciszkin}},
+  title = {{DraftsLLMan}: constraint-correct {SVG} from text and sketches with an {LLM} and a {Cassowary} solver},
+  year = {2026},
+  howpublished = {GitHub repository, MIT licence},
+  url = {https://github.com/ciszkin/DraftsLLMan},
+  note = {verified: https://github.com/ciszkin/DraftsLLMan (README read). The page shows no dates; the year is the survey's and is not supported by its record}
+}
+
+% ---------------------------------------------------------------- Learning objectives from examples
+
+@article{ahuja2001inverse,
+  author = {Ahuja, Ravindra K. and Orlin, James B.},
+  title = {Inverse Optimization},
+  journal = {Operations Research},
+  volume = {49},
+  number = {5},
+  pages = {771--783},
+  year = {2001},
+  doi = {10.1287/opre.49.5.771.10607},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1287/opre.49.5.771.10607}
+}
+
+@inproceedings{ng2000algorithms,
+  author = {Ng, Andrew Y. and Russell, Stuart},
+  title = {Algorithms for Inverse Reinforcement Learning},
+  booktitle = {Proceedings of the 17th International Conference on Machine Learning (ICML 2000)},
+  year = {2000},
+  pages = {663--670},
+  note = {verified: dblp record https://dblp.dagstuhl.de/rec/conf/icml/NgR00.html and a researchr record (search records; the author-hosted PDF could not be read)}
+}
+
+@inproceedings{abbeel2004apprenticeship,
+  author = {Abbeel, Pieter and Ng, Andrew Y.},
+  title = {Apprenticeship Learning via Inverse Reinforcement Learning},
+  booktitle = {Proceedings of the 21st International Conference on Machine Learning (ICML '04)},
+  year = {2004},
+  doi = {10.1145/1015330.1015430},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1015330.1015430}
+}
+
+@article{odonovan2014learning,
+  author = {O'Donovan, Peter and Agarwala, Aseem and Hertzmann, Aaron},
+  title = {Learning Layouts for Single-Page Graphic Designs},
+  journal = {IEEE Transactions on Visualization and Computer Graphics},
+  year = {2014},
+  doi = {10.1109/tvcg.2014.48},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1109/tvcg.2014.48 (record only)}
+}
+
+@inproceedings{odonovan2015designscape,
+  author = {O'Donovan, Peter and Agarwala, Aseem and Hertzmann, Aaron},
+  title = {{DesignScape}: Design with Interactive Layout Suggestions},
+  booktitle = {Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems (CHI '15)},
+  year = {2015},
+  doi = {10.1145/2702123.2702149},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/2702123.2702149 (record only)}
+}
+
+@article{merrell2011interactive,
+  author = {Merrell, Paul and Schkufza, Eric and Li, Zeyang and Agrawala, Maneesh and Koltun, Vladlen},
+  title = {Interactive Furniture Layout Using Interior Design Guidelines},
+  journal = {ACM Transactions on Graphics},
+  year = {2011},
+  doi = {10.1145/2010324.1964982},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/2010324.1964982 (record only)}
+}
+
+% ---------------------------------------------------------------- Multi-objective and human-in-the-loop optimisation
+
+@article{liao2023interaction,
+  author = {Liao, Yi-Chi and Dudley, John J. and Mo, George B. and Cheng, Chun-Lien and Chan, Liwei and Oulasvirta, Antti and Kristensson, Per Ola},
+  title = {Interaction Design With Multi-Objective Bayesian Optimization},
+  journal = {IEEE Pervasive Computing},
+  year = {2023},
+  doi = {10.1109/mprv.2022.3230597},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1109/mprv.2022.3230597 (record only)}
+}
+
+@article{dudley2026putting,
+  author = {Dudley, John and Oulasvirta, Antti and Chan, Liwei and Kristensson, Per Ola},
+  title = {Putting the Human Back in the Loop: A Review of Interactive Bayesian Optimization},
+  journal = {ACM Computing Surveys},
+  year = {2026},
+  doi = {10.1145/3805804},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3805804 (record only)}
+}
+
+@inproceedings{dudley2019crowdsourcing,
+  author = {Dudley, John J. and Jacques, Jason T. and Kristensson, Per Ola},
+  title = {Crowdsourcing Interface Feature Design with Bayesian Optimization},
+  booktitle = {Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems},
+  year = {2019},
+  doi = {10.1145/3290605.3300482},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3290605.3300482 (title level)}
+}
+
+@article{chan2022investigating,
+  author = {Chan, Liwei and Liao, Yi-Chi and Mo, George B. and Dudley, John J. and Cheng, Chun-Lien and Kristensson, Per Ola and Oulasvirta, Antti},
+  title = {Investigating Positive and Negative Qualities of Human-in-the-Loop Optimization for Designing Interaction Techniques},
+  journal = {CHI Conference on Human Factors in Computing Systems},
+  year = {2022},
+  doi = {10.1145/3491102.3501850},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3491102.3501850 (record only)}
+}
+
+@article{takagi2001interactive,
+  author = {Takagi, Hideyuki},
+  title = {Interactive Evolutionary Computation: Fusion of the Capabilities of {EC} Optimization and Human Evaluation},
+  journal = {Proceedings of the IEEE},
+  year = {2001},
+  doi = {10.1109/5.949485},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1109/5.949485}
+}
+
+% ---------------------------------------------------------------- Preference learning
+
+@article{thurstone1927law,
+  author = {Thurstone, L. L.},
+  title = {A Law of Comparative Judgment},
+  journal = {Psychological Review},
+  year = {1927},
+  volume = {34},
+  number = {4},
+  pages = {273--286},
+  doi = {10.1037/h0070288},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1037/h0070288}
+}
+
+@article{bradley1952rank,
+  author = {Bradley, Ralph Allan and Terry, Milton E.},
+  title = {Rank Analysis of Incomplete Block Designs: {I}. The Method of Paired Comparisons},
+  journal = {Biometrika},
+  year = {1952},
+  volume = {39},
+  pages = {324--345},
+  doi = {10.2307/2334029},
+  note = {verified: Crossref record https://api.crossref.org/works/10.2307/2334029}
+}
+
+@book{furnkranz2011preference,
+  editor = {F{\"u}rnkranz, Johannes and H{\"u}llermeier, Eyke},
+  title = {Preference Learning},
+  publisher = {Springer},
+  year = {2011},
+  doi = {10.1007/978-3-642-14125-6},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1007/978-3-642-14125-6 ; editors and publisher from https://www.springer.com/gp/book/9783642141249 seen in a search result}
+}
+
+@inproceedings{chu2005preference,
+  author = {Chu, Wei and Ghahramani, Zoubin},
+  title = {Preference Learning with {Gaussian} Processes},
+  booktitle = {Proceedings of the 22nd International Conference on Machine Learning (ICML '05)},
+  year = {2005},
+  doi = {10.1145/1102351.1102369},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1102351.1102369}
+}
+
+@misc{gonzalez2017preferential,
+  author = {Gonz{\'a}lez, Javier and Dai, Zhenwen and Damianou, Andreas and Lawrence, Neil D.},
+  title = {Preferential Bayesian Optimization},
+  year = {2017},
+  eprint = {1704.03651},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/1704.03651 (abstract read; the page shows a preprint only)}
+}
+
+@inproceedings{gajos2005preference,
+  author = {Gajos, Krzysztof and Weld, Daniel S.},
+  title = {Preference Elicitation for Interface Optimization},
+  booktitle = {Proceedings of the 18th Annual ACM Symposium on User Interface Software and Technology (UIST '05)},
+  year = {2005},
+  pages = {173--182},
+  doi = {10.1145/1095034.1095063},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1095034.1095063}
+}
+
+@article{koyama2017sequential,
+  author = {Koyama, Yuki and Sato, Issei and Sakamoto, Daisuke and Igarashi, Takeo},
+  title = {Sequential Line Search for Efficient Visual Design Optimization by Crowds},
+  journal = {ACM Transactions on Graphics},
+  volume = {36},
+  number = {4},
+  year = {2017},
+  doi = {10.1145/3072959.3073598},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3072959.3073598}
+}
+
+@article{koyama2020sequential,
+  author = {Koyama, Yuki and Sato, Issei and Goto, Masataka},
+  title = {Sequential Gallery for Interactive Visual Design Optimization},
+  journal = {ACM Transactions on Graphics},
+  volume = {39},
+  number = {4},
+  year = {2020},
+  doi = {10.1145/3386569.3392444},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3386569.3392444}
+}
+
+@misc{koyama2018slsrepo,
+  author = {Koyama, Yuki},
+  title = {sequential-line-search and sequential-gallery},
+  year = {2018},
+  howpublished = {GitHub repositories, MIT licence, last push 2025-11-11},
+  url = {https://github.com/yuki-koyama/sequential-line-search},
+  note = {verified: GitHub API records yuki-koyama/sequential-line-search and yuki-koyama/sequential-gallery, 2026-12-06. The year is the survey's; its GitHub record states only the last push}
+}
+
+@inproceedings{brochu2007preference,
+  author = {Brochu, Eric and Ghosh, Abhijeet and de Freitas, Nando},
+  title = {Preference Galleries for Material Design},
+  booktitle = {ACM SIGGRAPH 2007 Posters},
+  year = {2007},
+  doi = {10.1145/1280720.1280834},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1280720.1280834}
+}
+
+@misc{wu2021lq2,
+  author = {Wu, Aoyu and Xie, Liwenhan and Lee, Bongshin and Wang, Yun and others},
+  title = {Learning to Automate Chart Layout Configurations Using Crowdsourced Paired Comparison},
+  howpublished = {CHI 2021},
+  year = {2021},
+  eprint = {2101.03680},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2101.03680 (abstract read)}
+}
+
+@misc{gopal2026designsense,
+  author = {Gopal, Varun and Jain, Rishabh and Mathur, Aradhya and SR, Nikitha and others},
+  title = {{DesignSense}: A Human Preference Dataset and Reward Modeling Framework for Graphic Layout Generation},
+  year = {2026},
+  eprint = {2602.23438},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2602.23438 (abstract read)}
+}
+
+@misc{kobalczyk2025lilo,
+  author = {Kobalczyk, Katarzyna and Lin, Zhiyuan Jerry and Letham, Benjamin and Zhao, Zhuokai and others},
+  title = {{LILO}: Bayesian Optimization with Natural Language Feedback},
+  howpublished = {ICML 2026 (per arXiv record)},
+  year = {2025},
+  eprint = {2510.17671},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2510.17671 (abstract read)}
+}
+
+% ---------------------------------------------------------------- Inverse graphics and parameter recovery
+
+@article{yuille2006vision,
+  author = {Yuille, Alan and Kersten, Daniel},
+  title = {Vision as {Bayesian} Inference: Analysis by Synthesis?},
+  journal = {Trends in Cognitive Sciences},
+  year = {2006},
+  doi = {10.1016/j.tics.2006.05.002},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1016/j.tics.2006.05.002}
+}
+
+@misc{kulkarni2015deep,
+  author = {Kulkarni, Tejas D. and Whitney, Will and Kohli, Pushmeet and Tenenbaum, Joshua B.},
+  title = {Deep Convolutional Inverse Graphics Network},
+  year = {2015},
+  eprint = {1503.03167},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/1503.03167}
+}
+
+@misc{kulits2024rethinking,
+  author = {Kulits, Peter and Feng, Haiwen and Liu, Weiyang and Abrevaya, Victoria and Black, Michael J.},
+  title = {Re-Thinking Inverse Graphics With Large Language Models},
+  year = {2024},
+  eprint = {2404.15228},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2404.15228 (abstract read)}
+}
+
+@misc{li2025vlmaterial,
+  author = {Li, Beichen and Wu, Rundi and Solar-Lezama, Armando and Zheng, Changxi and others},
+  title = {{VLMaterial}: Procedural Material Generation with Large Vision-Language Models},
+  howpublished = {ICLR 2025},
+  year = {2025},
+  eprint = {2501.18623},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2501.18623 (abstract read)}
+}
+
+@misc{zhou2024design2garmentcode,
+  author = {Zhou, Feng and Liu, Ruiyang and Liu, Chen and He, Gaofeng and others},
+  title = {{Design2GarmentCode}: Turning Design Concepts to Tangible Garments Through Program Synthesis},
+  howpublished = {CVPR 2025},
+  year = {2024},
+  eprint = {2412.08603},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2412.08603 (abstract read)}
+}
+
+@misc{yin2026viga,
+  author = {Yin, Shaofeng and Ge, Jiaxin and Wang, Zora Zhiruo and Wang, Chenyang and others},
+  title = {Vision-as-Inverse-Graphics Agent via Interleaved Multimodal Reasoning},
+  year = {2026},
+  eprint = {2601.11109},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2601.11109 (abstract read)}
+}
+
+@misc{gu2025blendergym,
+  author = {Gu, Yunqi and Huang, Ian and Je, Jihyeon and Yang, Guandao and others},
+  title = {{BlenderGym}: Benchmarking Foundational Model Systems for Graphics Editing},
+  howpublished = {CVPR 2025},
+  year = {2025},
+  eprint = {2504.01786},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2504.01786 (abstract read)}
+}
+
+% ---------------------------------------------------------------- Distillation and program discovery with models
+
+@misc{hinton2015distilling,
+  author = {Hinton, Geoffrey and Vinyals, Oriol and Dean, Jeff},
+  title = {Distilling the Knowledge in a Neural Network},
+  year = {2015},
+  eprint = {1503.02531},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/1503.02531}
+}
+
+@inproceedings{bucilua2006model,
+  author = {Buciluǎ, Cristian and Caruana, Rich and Niculescu-Mizil, Alexandru},
+  title = {Model Compression},
+  booktitle = {Proceedings of the 12th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year = {2006},
+  doi = {10.1145/1150402.1150464},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1150402.1150464}
+}
+
+@misc{frosst2017distilling,
+  author = {Frosst, Nicholas and Hinton, Geoffrey},
+  title = {Distilling a Neural Network Into a Soft Decision Tree},
+  year = {2017},
+  eprint = {1711.09784},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/1711.09784 (abstract read)}
+}
+
+@inproceedings{verma2018programmatically,
+  author = {Verma, Abhinav and Murali, Vijayaraghavan and Singh, Rishabh and Kohli, Pushmeet and Chaudhuri, Swarat},
+  title = {Programmatically Interpretable Reinforcement Learning},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML 2018)},
+  series = {PMLR},
+  volume = {80},
+  pages = {5045--5054},
+  year = {2018},
+  eprint = {1804.02477},
+  note = {verified: arXiv record https://arxiv.org/abs/1804.02477 (abstract read)}
+}
+
+@article{romeraparedes2024funsearch,
+  author = {Romera-Paredes, Bernardino and Barekatain, Mohammadamin and Novikov, Alexander and Balog, Matej and Kumar, M. Pawan and Dupont, Emilien and Ruiz, Francisco J. R. and Ellenberg, Jordan S. and Wang, Pengming and Fawzi, Omar and Kohli, Pushmeet and Fawzi, Alhussein},
+  title = {Mathematical Discoveries from Program Search with Large Language Models},
+  journal = {Nature},
+  volume = {625},
+  pages = {468--475},
+  year = {2024},
+  doi = {10.1038/s41586-023-06924-6},
+  note = {verified: https://pmc.ncbi.nlm.nih.gov/articles/PMC10794145/ (the Nature page required a login); published online 2023-12-14. Code: github.com/google-deepmind/funsearch, Apache-2.0, last push 2024-02-05 (GitHub API)}
+}
+
+@misc{novikov2025alphaevolve,
+  author = {Novikov, Alexander and V{\~u}, Ng{\^a}n and Eisenberger, Marvin and Dupont, Emilien and others},
+  title = {{AlphaEvolve}: A Coding Agent for Scientific and Algorithmic Discovery},
+  year = {2025},
+  eprint = {2506.13131},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2506.13131 (abstract read)}
+}
+
+@misc{georgiev2025mathematical,
+  author = {Georgiev, Bogdan and G{\'o}mez-Serrano, Javier and Tao, Terence and Wagner, Adam Zsolt},
+  title = {Mathematical Exploration and Discovery at Scale},
+  year = {2025},
+  eprint = {2511.02864},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2511.02864}
+}
+
+@inproceedings{ma2024eureka,
+  author = {Ma, Yecheng Jason and Liang, William and Wang, Guanzhi and Huang, De-An and others},
+  title = {Eureka: Human-Level Reward Design via Coding Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR 2024)},
+  year = {2024},
+  eprint = {2310.12931},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2310.12931 (abstract read)}
+}
+
+@inproceedings{ma2024dreureka,
+  author = {Ma, Yecheng Jason and Liang, William and Wang, Hung-Ju and Wang, Sam and others},
+  title = {{DrEureka}: Language Model Guided Sim-To-Real Transfer},
+  booktitle = {Robotics: Science and Systems (RSS 2024)},
+  year = {2024},
+  eprint = {2406.01967},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2406.01967 (abstract read)}
+}
+
+@inproceedings{xie2024text2reward,
+  author = {Xie, Tianbao and Zhao, Siheng and Wu, Chen Henry and Liu, Yitao and others},
+  title = {{Text2Reward}: Reward Shaping with Language Models for Reinforcement Learning},
+  booktitle = {International Conference on Learning Representations (ICLR 2024)},
+  year = {2024},
+  eprint = {2309.11489},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2309.11489 (abstract read)}
+}
+
+@inproceedings{shojaee2025llmsr,
+  author = {Shojaee, Parshin and Meidani, Kazem and Gupta, Shashank and Barati Farimani, Amir and Reddy, Chandan K.},
+  title = {{LLM-SR}: Scientific Equation Discovery via Programming with Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR 2025)},
+  year = {2025},
+  eprint = {2404.18400},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2404.18400 (abstract read)}
+}
+
+@inproceedings{shojaee2025llmsrbench,
+  author = {Shojaee, Parshin and Nguyen, Ngoc-Hieu and Meidani, Kazem and Barati Farimani, Amir and others},
+  title = {{LLM-SRBench}: A New Benchmark for Scientific Equation Discovery with Large Language Models},
+  booktitle = {International Conference on Machine Learning (ICML 2025)},
+  year = {2025},
+  eprint = {2504.10415},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2504.10415 (abstract read)}
+}
+
+@misc{liu2024eoh,
+  author = {Liu, Fei and Tong, Xialiang and Yuan, Mingxuan and Lin, Xi and others},
+  title = {Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model},
+  year = {2024},
+  eprint = {2401.02051},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2401.02051 (abstract read)}
+}
+
+@misc{lehman2022evolution,
+  author = {Lehman, Joel and Gordon, Jonathan and Jain, Shawn and Ndousse, Kamal and Yeh, Cathy and Stanley, Kenneth O.},
+  title = {Evolution through Large Models},
+  year = {2022},
+  eprint = {2206.08896},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2206.08896}
+}
+
+@inproceedings{yang2024opro,
+  author = {Yang, Chengrun and Wang, Xuezhi and Lu, Yifeng and Liu, Hanxiao and others},
+  title = {Large Language Models as Optimizers},
+  booktitle = {International Conference on Learning Representations (ICLR 2024)},
+  year = {2024},
+  eprint = {2309.03409},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2309.03409}
+}
+
+@misc{wang2023voyager,
+  author = {Wang, Guanzhi and Xie, Yuqi and Jiang, Yunfan and Mandlekar, Ajay and others},
+  title = {Voyager: An Open-Ended Embodied Agent with Large Language Models},
+  year = {2023},
+  eprint = {2305.16291},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2305.16291}
+}
+
+@misc{liang2022code,
+  author = {Liang, Jacky and Huang, Wenlong and Xia, Fei and Xu, Peng and others},
+  title = {Code as Policies: Language Model Programs for Embodied Control},
+  year = {2022},
+  eprint = {2209.07753},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2209.07753}
+}
+
+@misc{ellis2020dreamcoder,
+  author = {Ellis, Kevin and Wong, Catherine and Nye, Maxwell and Sabl{\'e}-Meyer, Mathias and others},
+  title = {{DreamCoder}: Growing Generalizable, Interpretable Knowledge with Wake-Sleep Bayesian Program Learning},
+  year = {2020},
+  eprint = {2006.08381},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2006.08381}
+}
+
+@misc{lu2024aiscientist,
+  author = {Lu, Chris and Lu, Cong and Lange, Robert Tjarko and Foerster, Jakob and others},
+  title = {The {AI} Scientist: Towards Fully Automated Open-Ended Scientific Discovery},
+  year = {2024},
+  eprint = {2408.06292},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2408.06292}
+}
+
+@misc{lange2025shinkaevolve,
+  author = {Lange, Robert Tjarko and Imajuku, Yuki and Cetin, Edoardo},
+  title = {{ShinkaEvolve}: Towards Open-Ended and Sample-Efficient Program Evolution},
+  year = {2025},
+  eprint = {2509.19349},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2509.19349 ; repository github.com/SakanaAI/ShinkaEvolve, Apache-2.0, last push 2026-12-06 (GitHub API)}
+}
+
+@misc{assumpcao2025codeevolve,
+  author = {Assump{\c{c}}{\~a}o, Henrique and Ferreira, Diego and Campos, Leandro and Murai, Fabricio},
+  title = {{CodeEvolve}: An Open Source Evolutionary Coding Agent for Algorithmic Discovery and Optimization},
+  year = {2025},
+  eprint = {2510.14150},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2510.14150}
+}
+
+@misc{openevolve2025openevolve,
+  author = {{OpenEvolve contributors}},
+  title = {{OpenEvolve}: Open-source implementation of {AlphaEvolve}},
+  year = {2025},
+  howpublished = {GitHub repository, Apache-2.0, created 2025-05-15, last push 2026-12-05},
+  url = {https://github.com/algorithmicsuperintelligence/openevolve},
+  note = {verified: GitHub API record, 2026-12-06}
+}
+
+% ---------------------------------------------------------------- Design-space exploration and differentiable optimisation
+
+@inproceedings{marks1997design,
+  author = {Marks, Joe and Ruml, Wheeler and Ryall, Kathy and Seims, Joshua and Shieber, Stuart and others},
+  title = {Design Galleries: A General Approach to Setting Parameters for Computer Graphics and Animation},
+  booktitle = {Proceedings of the 24th Annual Conference on Computer Graphics and Interactive Techniques (SIGGRAPH '97)},
+  year = {1997},
+  pages = {389--400},
+  doi = {10.1145/258734.258887},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/258734.258887 . The Crossref title field reads "Design galleries"; the subtitle is the survey's and was not confirmed on a record}
+}
+
+@misc{suh2023luminate,
+  author = {Suh, Sangho and Chen, Meng and Min, Bryan and Li, Toby Jia-Jun and Xia, Haijun},
+  title = {Luminate: Structured Generation and Exploration of Design Space with Large Language Models for Human-{AI} Co-Creation},
+  howpublished = {CHI 2024},
+  year = {2023},
+  eprint = {2310.12953},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2310.12953 (abstract read)}
+}
+
+@inproceedings{duan2020optimizing,
+  author = {Duan, Peitong and Wierzynski, Casimir and Nachman, Lama},
+  title = {Optimizing User Interface Layouts via Gradient Descent},
+  booktitle = {Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems},
+  year = {2020},
+  doi = {10.1145/3313831.3376589},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3313831.3376589 and https://arxiv.org/abs/2002.10702}
+}
+
+@article{li2020differentiable,
+  author = {Li, Tzu-Mao and Luk{\'a}{\v{c}}, Michal and Gharbi, Micha{\"e}l and Ragan-Kelley, Jonathan},
+  title = {Differentiable Vector Graphics Rasterization for Editing and Learning},
+  journal = {ACM Transactions on Graphics},
+  year = {2020},
+  doi = {10.1145/3414685.3417871},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3414685.3417871}
+}
+
+% ---------------------------------------------------------------- Interpolation and switching
+
+@inproceedings{shepard1968two,
+  author = {Shepard, D.},
+  title = {A Two-Dimensional Interpolation Function for Irregularly-Spaced Data},
+  booktitle = {Proceedings of the 1968 23rd ACM National Conference},
+  pages = {517--524},
+  year = {1968},
+  doi = {10.1145/800186.810616},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M}
+}
+
+@article{schmitt1938thermionic,
+  author = {Schmitt, O. H.},
+  title = {A Thermionic Trigger},
+  journal = {Journal of Scientific Instruments},
+  volume = {15},
+  number = {1},
+  pages = {24--26},
+  year = {1938},
+  doi = {10.1088/0950-7671/15/1/305},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (record only)}
+}
+
+@inproceedings{gajos2008predictability,
+  author = {Gajos, Krzysztof Z. and Everitt, Katherine and Tan, Desney S. and Czerwinski, Mary and Weld, Daniel S.},
+  title = {Predictability and Accuracy in Adaptive User Interfaces},
+  booktitle = {Proceedings of the SIGCHI Conference on Human Factors in Computing Systems},
+  year = {2008},
+  doi = {10.1145/1357054.1357252},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1357054.1357252 (record only)}
+}
+
+@inproceedings{findlater2008impact,
+  author = {Findlater, Leah and McGrenere, Joanna},
+  title = {Impact of Screen Size on Performance, Awareness, and User Satisfaction with Adaptive Graphical User Interfaces},
+  booktitle = {Proceedings of the SIGCHI Conference on Human Factors in Computing Systems},
+  year = {2008},
+  doi = {10.1145/1357054.1357249},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/1357054.1357249 (record only)}
+}
+
+% ---------------------------------------------------------------- Gestalt, grouping and UI structure
+
+@article{wertheimer1923untersuchungen,
+  author = {Wertheimer, M.},
+  title = {Untersuchungen zur Lehre von der Gestalt. {II}},
+  journal = {Psychologische Forschung},
+  volume = {4},
+  number = {1},
+  pages = {301--350},
+  year = {1923},
+  doi = {10.1007/BF00410640},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M}
+}
+
+@book{desolneux2008gestalt,
+  author = {Desolneux, Agn{\`e}s and Moisan, Lionel and Morel, Jean-Michel},
+  title = {From Gestalt Theory to Image Analysis},
+  publisher = {Springer},
+  series = {Interdisciplinary Applied Mathematics},
+  year = {2008},
+  doi = {10.1007/978-0-387-74378-3},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1007/978-0-387-74378-3}
+}
+
+@inproceedings{xie2022psychologically,
+  author = {Xie, Mulong and Xing, Zhenchang and Feng, Sidong and Chen, Chunyang and Zhu, Liming and Xu, Xiwei},
+  title = {Psychologically-Inspired, Unsupervised Inference of Perceptual Groups of {GUI} Widgets from {GUI} Images},
+  booktitle = {Proceedings of ESEC/FSE 2022},
+  year = {2022},
+  eprint = {2206.10352},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2206.10352 (abstract read)}
+}
+
+@article{xiao2024uisemantic,
+  author = {Xiao, Shuhong and Chen, Yunnong and Song, Yaxuan and Chen, Liuqing and others},
+  title = {{UI} Semantic Group Detection: Grouping {UI} Elements with Similar Semantics in Mobile Graphical User Interface},
+  journal = {Displays},
+  year = {2024},
+  eprint = {2403.04984},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2403.04984}
+}
+
+@inproceedings{johnson2018image,
+  author = {Johnson, Justin and Gupta, Agrim and Fei-Fei, Li},
+  title = {Image Generation from Scene Graphs},
+  booktitle = {2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year = {2018},
+  doi = {10.1109/cvpr.2018.00133},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1109/cvpr.2018.00133}
+}
+
+@inproceedings{deka2017rico,
+  author = {Deka, Biplab and Huang, Zifeng and Franzen, Chad and Hibschman, Joshua and Afergan, Daniel and Li, Yang and Nichols, Jeffrey and Kumar, Ranjitha},
+  title = {Rico: A Mobile App Dataset for Building Data-Driven Design Applications},
+  booktitle = {Proceedings of the 30th Annual ACM Symposium on User Interface Software and Technology (UIST '17)},
+  year = {2017},
+  doi = {10.1145/3126594.3126651},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3126594.3126651 (Crossref title field reads "Rico")}
+}
+
+@inproceedings{zhang2021screen,
+  author = {Zhang, Xiaoyi and de Greef, Lilian and Swearngin, Amanda and White, Samuel and others},
+  title = {Screen Recognition: Creating Accessibility Metadata for Mobile Applications from Pixels},
+  booktitle = {Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems},
+  year = {2021},
+  doi = {10.1145/3411764.3445186},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3411764.3445186}
+}
+
+@inproceedings{lee2020neural,
+  author = {Lee, Hsin-Ying and Jiang, Lu and Essa, Irfan and Le, Phuong B. and others},
+  title = {Neural Design Network: Graphic Layout Generation with Constraints},
+  booktitle = {Computer Vision -- ECCV 2020, LNCS},
+  year = {2020},
+  doi = {10.1007/978-3-030-58580-8_29},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1007/978-3-030-58580-8_29}
+}
+
+% ---------------------------------------------------------------- Typography and responsive practice
+
+@article{knuth1981breaking,
+  author = {Knuth, D. E. and Plass, M. F.},
+  title = {Breaking Paragraphs into Lines},
+  journal = {Software: Practice and Experience},
+  volume = {11},
+  number = {11},
+  pages = {1119--1184},
+  year = {1981},
+  doi = {10.1002/spe.4380111102},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M}
+}
+
+@article{dyson2001influence,
+  author = {Dyson, M. C. and Haselgrove, M.},
+  title = {The Influence of Reading Speed and Line Length on the Effectiveness of Reading from Screen},
+  journal = {International Journal of Human-Computer Studies},
+  volume = {54},
+  number = {4},
+  pages = {585--612},
+  year = {2001},
+  doi = {10.1006/ijhc.2001.0458},
+  note = {verified: Crossref record, credits-verification record 2026-12-06, mark M (findings not read)}
+}
+
+@misc{brown2011more,
+  author = {Brown, Tim},
+  title = {More Meaningful Typography},
+  howpublished = {A List Apart, issue 327, 3 May 2011},
+  year = {2011},
+  url = {https://alistapart.com/article/more-meaningful-typography/},
+  note = {verified: primary page, credits-verification record 2026-12-06, mark P}
+}
+
+@misc{gilyead2021utopia,
+  author = {Gilyead, James and Mudford, Trys},
+  title = {Meet {Utopia}: Designing And Building With Fluid Type And Space Scales},
+  howpublished = {Smashing Magazine, 2021-04-01},
+  year = {2021},
+  url = {https://www.smashingmagazine.com/2021/04/designing-developing-fluid-type-space-scales/},
+  note = {verified: https://www.smashingmagazine.com/2021/04/designing-developing-fluid-type-space-scales/}
+}
+
+@misc{trys2024utopiacore,
+  author = {{trys}},
+  title = {utopia-core: the calculations behind Utopia.fyi},
+  year = {2024},
+  howpublished = {GitHub repository, no licence declared, created 2024-01-17, last push 2024-09-19},
+  url = {https://github.com/trys/utopia-core},
+  note = {verified: GitHub API record, 2026-12-06}
+}
+
+@misc{madebymike2015precise,
+  author = {{MadeByMike}},
+  title = {Precise control over responsive typography},
+  howpublished = {madebymike.com.au, 2015-03-17},
+  year = {2015},
+  url = {https://www.madebymike.com.au/writing/precise-control-responsive-typography},
+  note = {verified: https://www.madebymike.com.au/writing/precise-control-responsive-typography ; the page shows no surname}
+}
+
+@misc{pickering2019every,
+  author = {Pickering, Heydon and Bell, Andy},
+  title = {Every Layout: Relearn {CSS} Layout},
+  howpublished = {Book and site, 3rd edition shown},
+  year = {2019},
+  url = {https://every-layout.dev/},
+  note = {verified: https://every-layout.dev/ (authors and edition on the page). The year 2019 comes from a search result, not from the page}
+}
+
+@misc{argyle2023textwrap,
+  author = {Argyle, Adam},
+  title = {{CSS} text-wrap: pretty},
+  howpublished = {Chrome for Developers blog (Chrome 117)},
+  year = {2023},
+  url = {https://developer.chrome.com/blog/css-text-wrap-pretty},
+  note = {verified: https://developer.chrome.com/blog/css-text-wrap-pretty . The page shows no date; the year was inferred from Chrome 117}
+}
+
+@misc{marcotte2010responsive,
+  author = {Marcotte, Ethan},
+  title = {Responsive Web Design},
+  howpublished = {A List Apart, issue 306, 2010-05-25},
+  year = {2010},
+  url = {https://alistapart.com/article/responsive-web-design/},
+  note = {verified: https://alistapart.com/article/responsive-web-design/}
+}
+
+@misc{zeldman2018intrinsic,
+  author = {Zeldman, Jeffrey and Simmons, Jen},
+  title = {Transcript: Intrinsic Web Design with Jen Simmons (The Big Web Show)},
+  year = {2018},
+  howpublished = {zeldman.com, 2018-05-02},
+  url = {https://zeldman.com/2018/05/02/transcript-intrinsic-web-design-with-jen-simmons-the-big-web-show/},
+  note = {verified: https://zeldman.com/2018/05/02/transcript-intrinsic-web-design-with-jen-simmons-the-big-web-show/}
+}
+
+@misc{atkins2025cssgrid2,
+  author = {Atkins Jr., Tab and Etemad, Elika J. and Atanassov, Rossen and Brufau, Oriol},
+  title = {{CSS} Grid Layout Level 2},
+  howpublished = {W3C Candidate Recommendation Draft, 26 March 2025},
+  year = {2025},
+  url = {https://www.w3.org/TR/css-grid-2/},
+  note = {verified: primary page, credits-verification record 2026-12-06, mark P}
+}
+
+@misc{baron2025cssconditional5,
+  author = {Baron, L. David and Etemad, Elika J. and Lilley, Chris and Suzanne, Miriam E. and Verou, Lea},
+  title = {{CSS} Conditional Rules Level 5},
+  howpublished = {W3C Working Draft, 30 October 2025 (contains container queries)},
+  year = {2025},
+  url = {https://www.w3.org/TR/css-conditional-5/},
+  note = {verified: primary page, credits-verification record 2026-12-06, mark P}
+}
+
+@misc{w3c2024wcag22,
+  author = {{W3C}},
+  title = {Web Content Accessibility Guidelines ({WCAG}) 2.2},
+  howpublished = {W3C Recommendation, 12 December 2024},
+  year = {2024},
+  url = {https://www.w3.org/TR/WCAG22/},
+  note = {verified: primary page, credits-verification record 2026-12-06, mark P (success criteria 1.4.4, 1.4.10, 2.5.8)}
+}
+
+@inproceedings{walsh2017redecheck,
+  author = {Walsh, Thomas A. and Kapfhammer, Gregory M. and McMinn, Phil},
+  title = {{ReDeCheck}: An Automatic Layout Failure Checking Tool for Responsively Designed Web Pages},
+  booktitle = {Proceedings of the 26th ACM SIGSOFT International Symposium on Software Testing and Analysis},
+  year = {2017},
+  doi = {10.1145/3092703.3098221},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3092703.3098221 (record only)}
+}
+
+@inproceedings{althomali2019automatic,
+  author = {Althomali, Ibrahim and Kapfhammer, Gregory M. and McMinn, Phil},
+  title = {Automatic Visual Verification of Layout Failures in Responsively Designed Web Pages},
+  booktitle = {2019 12th IEEE Conference on Software Testing, Validation and Verification (ICST)},
+  year = {2019},
+  doi = {10.1109/icst.2019.00027},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1109/icst.2019.00027 (record only)}
+}
+
+@inproceedings{mahajan2018automated,
+  author = {Mahajan, Sonal and Abolhassani, Negarsadat and McMinn, Phil and Halfond, William G. J.},
+  title = {Automated Repair of Mobile Friendly Problems in Web Pages},
+  booktitle = {Proceedings of the 40th International Conference on Software Engineering},
+  year = {2018},
+  doi = {10.1145/3180155.3180262},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1145/3180155.3180262 (record only)}
+}
+
+@article{groth2015efficiency,
+  author = {Groth, Aleksander and Haslwanter, Daniel},
+  title = {Efficiency, Effectiveness, and Satisfaction of Responsive Mobile Tourism Websites: A Mobile Usability Study},
+  journal = {Information Technology \& Tourism},
+  year = {2015},
+  doi = {10.1007/s40558-015-0041-0},
+  note = {verified: Crossref record https://api.crossref.org/works/10.1007/s40558-015-0041-0 (record only)}
+}
+
+% ---------------------------------------------------------------- Vision-language models as judges
+
+@misc{luera2025mllm,
+  author = {Luera, Reuben A. and Rossi, Ryan and Dernoncourt, Franck and Basu, Samyadeep and others},
+  title = {{MLLM} as a {UI} Judge: Benchmarking Multimodal {LLMs} for Predicting Human Perception of User Interfaces},
+  year = {2025},
+  eprint = {2510.08783},
+  archivePrefix = {arXiv},
+  note = {verified: https://arxiv.org/abs/2510.08783 ; full HTML page https://arxiv.org/html/2510.08783v1 read}
+}
+
+@misc{peng2025designpref,
+  author = {Peng, Yi-Hao and Bigham, Jeffrey P. and Wu, Jason},
+  title = {{DesignPref}: Capturing Personal Preferences in Visual Design Generation},
+  year = {2025},
+  eprint = {2511.20513},
+  archivePrefix = {arXiv},
+  note = {verified: https://arxiv.org/abs/2511.20513 ; HTML page https://arxiv.org/html/2511.20513v1 read}
+}
+
+@misc{rahmanzadehgervi2024blind,
+  author = {Rahmanzadehgervi, Pooyan and Bolton, Logan and Taesiri, Mohammad Reza and Nguyen, Anh Totti},
+  title = {Vision Language Models are Blind: Failing to Translate Detailed Visual Features into Words},
+  year = {2024},
+  eprint = {2407.06581},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2407.06581 (abstract read)}
+}
+
+@misc{edwards2025aijudges,
+  author = {Edwards, Kristen M. and Tehranchi, Farnaz and Miller, Scarlett R. and Ahmed, Faez},
+  title = {{AI} Judges in Design: Statistical Perspectives on Achieving Human Expert Equivalence With Vision-Language Models},
+  year = {2025},
+  eprint = {2504.00938},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2504.00938 (abstract read)}
+}
+
+@misc{jeon2025wiserui,
+  author = {Jeon, Jaehyun and Kim, Min Soo and Yoon, Jang Han and Shim, Sumin and others},
+  title = {Do {MLLMs} Capture How Interfaces Guide User Behavior? A Benchmark for Multimodal {UI/UX} Design Understanding},
+  year = {2025},
+  eprint = {2505.05026},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2505.05026 (results not read)}
+}
+
+@inproceedings{chen2024mllmjudge,
+  author = {Chen, Dongping and Chen, Ruoxi and Zhang, Shilin and Liu, Yinuo and others},
+  title = {{MLLM-as-a-Judge}: Assessing Multimodal {LLM-as-a-Judge} with Vision-Language Benchmark},
+  booktitle = {International Conference on Machine Learning (ICML 2024)},
+  year = {2024},
+  eprint = {2402.04788},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2402.04788 (abstract read only in part)}
+}
+
+@misc{huang2024aesbench,
+  author = {Huang, Yipo and Yuan, Quan and Sheng, Xiangfei and Yang, Zhichao and others},
+  title = {{AesBench}: An Expert Benchmark for Multimodal Large Language Models on Image Aesthetics Perception},
+  year = {2024},
+  eprint = {2401.08276},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2401.08276 (results not read)}
+}
+
+@misc{wu2023qalign,
+  author = {Wu, Haoning and Zhang, Zicheng and Zhang, Weixia and Chen, Chaofeng and others},
+  title = {Q-Align: Teaching {LMMs} for Visual Scoring via Discrete Text-Defined Levels},
+  year = {2023},
+  eprint = {2312.17090},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2312.17090 (results not read)}
+}
+
+@inproceedings{zheng2023judging,
+  author = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and others},
+  title = {Judging {LLM-as-a-Judge} with {MT-Bench} and Chatbot Arena},
+  booktitle = {Advances in Neural Information Processing Systems 36},
+  year = {2023},
+  doi = {10.52202/075280-2020},
+  note = {verified: Crossref record https://api.crossref.org/works/10.52202/075280-2020 (record only)}
+}
+
+@misc{jung2025uibench,
+  author = {Jung, Sam and Garcinuno, Agustin and Mateega, Spencer},
+  title = {{UI-Bench}: A Benchmark for Evaluating Design Capabilities of {AI} Text-to-App Tools},
+  year = {2025},
+  eprint = {2508.20410},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2508.20410 (record only)}
+}
+
+@misc{huang2026figmaeval,
+  author = {Huang, Xinyue and Gao, Yongyong and Pan, Zhengyuan and Wei, Zheng and others},
+  title = {{FigmaEval}: A Benchmark for Evaluating {AI} Agents in Professional {UI} Design},
+  year = {2026},
+  eprint = {2611.32321},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2611.32321 (record only)}
+}
+
+% ---------------------------------------------------------------- Layout and UI generation with models
+
+@inproceedings{feng2023layoutgpt,
+  author = {Feng, Weixi and Zhu, Wanrong and Fu, Tsu-jui and Jampani, Varun and others},
+  title = {{LayoutGPT}: Compositional Visual Planning and Generation with Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS 2023)},
+  year = {2023},
+  eprint = {2305.15393},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2305.15393 (abstract read)}
+}
+
+@inproceedings{lin2023layoutprompter,
+  author = {Lin, Jiawei and Guo, Jiaqi and Sun, Shizhao and Yang, Zijiang James and Lou, Jian-Guang and Zhang, Dongmei},
+  title = {{LayoutPrompter}: Awaken the Design Ability of Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS 2023)},
+  year = {2023},
+  eprint = {2311.06495},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2311.06495 (abstract read)}
+}
+
+@misc{shi2025layoutcot,
+  author = {Shi, Hengyu and Su, Junhao and Han, Tianyang and Luo, Junfeng and others},
+  title = {{LayoutCoT}: Unleashing the Deep Reasoning Potential of Large Language Models for Layout Generation},
+  year = {2025},
+  eprint = {2504.10829},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2504.10829 (abstract read)}
+}
+
+@misc{li2025layspa,
+  author = {Li, Sha and Petrangeli, Stefano and Shen, Yu and Chen, Xiang and others},
+  title = {{LLMs} as Layout Designers: Enhanced Spatial Reasoning for Content-Aware Layout Generation ({LaySPA})},
+  year = {2025},
+  eprint = {2509.16891},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2509.16891 (abstract read)}
+}
+
+@inproceedings{si2025design2code,
+  author = {Si, Chenglei and Zhang, Yanzhe and Li, Ryan and Yang, Zhengyuan and Liu, Ruibo and Yang, Diyi},
+  title = {{Design2Code}: Benchmarking Multimodal Code Generation for Automated Front-End Engineering},
+  booktitle = {Proceedings of NAACL 2025},
+  year = {2025},
+  eprint = {2403.03163},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2403.03163 (abstract read)}
+}
+
+@inproceedings{wan2025dcgen,
+  author = {Wan, Yuxuan and Wang, Chaozheng and Dong, Yi and Wang, Wenxuan and others},
+  title = {Automatically Generating {UI} Code from Screenshot: A Divide-and-Conquer-Based Approach},
+  booktitle = {Proceedings of FSE 2025},
+  year = {2025},
+  eprint = {2406.16386},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2406.16386 (abstract read)}
+}
+
+@misc{xiao2024interaction2code,
+  author = {Xiao, Jingyu and Wan, Yuxuan and Huo, Yintong and Wang, Zixin and others},
+  title = {{Interaction2Code}: Benchmarking {MLLM}-based Interactive Webpage Code Generation from Interactive Prototyping},
+  year = {2024},
+  eprint = {2411.03292},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2411.03292 (abstract read)}
+}
+
+@misc{li2024sketch2code,
+  author = {Li, Ryan and Zhang, Yanzhe and Yang, Diyi},
+  title = {{Sketch2Code}: Evaluating Vision-Language Models for Interactive Web Design Prototyping},
+  year = {2024},
+  eprint = {2410.16232},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2410.16232 (abstract read)}
+}
+
+@inproceedings{gui2025webcode2m,
+  author = {Gui, Yi and Li, Zhen and Wan, Yao and Shi, Yemin and others},
+  title = {{WebCode2M}: A Real-World Dataset for Code Generation from Webpage Designs},
+  booktitle = {Proceedings of the ACM Web Conference (WWW '25)},
+  year = {2025},
+  eprint = {2404.06369},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2404.06369 (abstract read)}
+}
+
+@inproceedings{yun2024web2code,
+  author = {Yun, Sukmin and Lin, Haokun and Thushara, Rusiru and Bhat, Mohammad Qazim and others},
+  title = {{Web2Code}: A Large-scale Webpage-to-Code Dataset and Evaluation Framework for Multimodal {LLMs}},
+  booktitle = {NeurIPS 2024 Datasets and Benchmarks},
+  year = {2024},
+  eprint = {2406.20098},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2406.20098 (abstract read)}
+}
+
+@misc{chen2025generativeinterfaces,
+  author = {Chen, Jiaqi and Zhang, Yanzhe and Zhang, Yutong and Shao, Yijia and others},
+  title = {Generative Interfaces for Language Models},
+  year = {2025},
+  eprint = {2508.19227},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2508.19227 (ACL 2026 Findings per arXiv comment)}
+}
+
+@misc{leviathan2026generativeui,
+  author = {Leviathan, Yaniv and Valevski, Dani and Kalman, Matan and Lumen, Danny and others},
+  title = {Generative {UI}: {LLMs} are Effective {UI} Generators},
+  year = {2026},
+  eprint = {2604.09577},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2604.09577 (abstract read)}
+}
+
+@misc{liu2026alignui,
+  author = {Liu, Yimeng and Sra, Misha and Xiao, Chang},
+  title = {{AlignUI}: A Method for Designing {LLM}-Generated {UIs} Aligned with User Preferences},
+  year = {2026},
+  eprint = {2601.17614},
+  archivePrefix = {arXiv},
+  note = {verified: arXiv record https://arxiv.org/abs/2601.17614 (record only)}
+}
+
+% ---------------------------------------------------------------- Open-source repositories (GitHub API, 2026-12-06)
+
+@misc{singh2026designlang,
+  author = {Singh, Manav Arya},
+  title = {designlang (design-extract): extract a website's design system as tokens},
+  year = {2026},
+  howpublished = {GitHub repository, MIT licence, last push 2026-12-02},
+  url = {https://github.com/Manavarya09/design-extract},
+  note = {verified: https://github.com/Manavarya09/design-extract (README read; author name as credited there)}
+}
+
+@misc{hasi982026designpull,
+  author = {{hasi98}},
+  title = {designpull: generate {DESIGN.md} files from any website using {AI} vision},
+  year = {2026},
+  howpublished = {GitHub repository, MIT licence, last push 2026-05-02},
+  url = {https://github.com/hasi98/designpull},
+  note = {verified: GitHub API record, 2026-12-06}
+}
+
+@misc{arvindrk2026extract,
+  author = {{arvindrk}},
+  title = {extract-design-system},
+  year = {2026},
+  howpublished = {GitHub repository, MIT licence, last push 2026-09-05},
+  url = {https://github.com/arvindrk/extract-design-system},
+  note = {verified: GitHub API record, 2026-12-06. The year is that of the last push}
+}
+
+@misc{jpoindexter2026designmd,
+  author = {{jpoindexter}},
+  title = {design-md-extractor},
+  year = {2026},
+  howpublished = {GitHub repository, MIT licence, last push 2026-06-07},
+  url = {https://github.com/jpoindexter/design-md-extractor},
+  note = {verified: GitHub API record, 2026-12-06. The year is that of the last push}
+}
+
+@misc{abi2023screenshot,
+  author = {{abi}},
+  title = {screenshot-to-code},
+  year = {2023},
+  howpublished = {GitHub repository, MIT licence, last push 2026-11-15},
+  url = {https://github.com/abi/screenshot-to-code},
+  note = {verified: GitHub API record, 2026-12-06. The year is the survey's; its GitHub record states only the last push}
+}
+
+@misc{wandb2026openui,
+  author = {{wandb}},
+  title = {openui},
+  year = {2026},
+  howpublished = {GitHub repository, Apache-2.0, last push 2026-11-05},
+  url = {https://github.com/wandb/openui},
+  note = {verified: GitHub API record, 2026-12-06. The year is that of the last push}
+}
+
+@misc{lou2026pretext,
+  author = {Lou, Cheng},
+  title = {Pretext ({@chenglou/pretext} 1.0.0)},
+  year = {2026},
+  howpublished = {GitHub repository, MIT licence with Chromium, WebKit, ICU and ICU4X source notices},
+  url = {https://github.com/chenglou/pretext},
+  note = {verified: primary page, credits-verification record 2026-12-06, mark P. The year is that of the verification; the record states the version, not a release date}
+}
+
+@misc{custer2026outlay,
+  author = {Custer, Alec},
+  title = {Outlay (outlay 1.4.1)},
+  year = {2026},
+  howpublished = {GitHub repository, MIT licence},
+  url = {https://github.com/alechemy/outlay},
+  note = {verified: primary page, credits-verification record 2026-12-06, mark P. The year is that of the verification; the record states the version, not a release date}
+}

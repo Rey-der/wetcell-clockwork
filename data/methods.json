@@ -40,8 +40,9 @@
         "kind": "counter-measurement",
         "independence": "different instrument (raster picture, not layout boxes) and separately written evaluation; same browser, machine, page and window size, so not independent in those"
       },
-      "decision": "pilot",
-      "decisionReason": "cheap and exact for declared covers; adopted as the basis only if the pixel census agrees (protocol P-VIS-1)",
+      "decision": "use-now",
+      "decisionReason": "basis for visible share by decision D-013: all control cases passed and the pixel census agreed on every component-state of the first comparison (findings F-001, F-003)",
+      "decisionRef": "D-013",
       "controlCases": [
         {"id": "valid", "description": "a box fully inside the viewport, nothing on top: expected share 1.00"},
         {"id": "violated", "description": "three boxes: 30 of 100 rows under a fixed bar (0.70); 100 of 200 rows below the bottom edge (0.50); a box sized and placed by the viewport height, half below the edge (0.50)"},
@@ -83,8 +84,9 @@
         "kind": "counter-measurement",
         "independence": "see MV-vis-dom"
       },
-      "decision": "pilot",
-      "decisionReason": "slower, but sees real paint; serves as the counter-measurement for the box method",
+      "decision": "supplementary",
+      "decisionReason": "kept as the counter-measurement by decision D-013: slower, but sees real paint; run again when a page gains overlays, transforms or overflowing text",
+      "decisionRef": "D-013",
       "controlCases": [
         {"id": "valid", "description": "as MV-vis-dom"},
         {"id": "violated", "description": "as MV-vis-dom; the viewport-sized box also shows that photographing the whole page does not change the layout"},

@@ -15,10 +15,10 @@
       "criteriaVersion": 1,
       "dependsOn": [],
       "criteria": [
-        {"id": "M0.c1", "text": "The cockpit starts locally and shows the project's real data in its four areas", "allowed": ["check"], "evidence": []},
-        {"id": "M0.c2", "text": "The roadmap shows every criterion with its evidence or its absence", "allowed": ["check"], "evidence": []},
+        {"id": "M0.c1", "text": "The cockpit starts locally and shows the project's real data in its four areas", "allowed": ["check"], "evidence": [{"ref": "check:CHK-cockpit-browser"}]},
+        {"id": "M0.c2", "text": "The roadmap shows every criterion with its evidence or its absence", "allowed": ["check"], "evidence": [{"ref": "check:CHK-cockpit-browser"}]},
         {"id": "M0.c3", "text": "Verified sources are recorded and reachable from the cockpit", "allowed": ["file"], "evidence": [{"ref": "file:research/sources/2026-12-06-credits-verification.md"}]},
-        {"id": "M0.c4", "text": "Empty states are honest: what has not run is shown as not run", "allowed": ["check"], "evidence": []}
+        {"id": "M0.c4", "text": "Empty states are honest: what has not run is shown as not run", "allowed": ["check"], "evidence": [{"ref": "check:CHK-cockpit-browser"}]}
       ]
     },
     {
@@ -29,8 +29,8 @@
       "criteria": [
         {"id": "M1.c1", "text": "A small comparison of methods exists for one question, with use, prerequisites, effort, uncertainty and limits", "allowed": ["file"], "evidence": [{"ref": "file:data/methods.json"}]},
         {"id": "M1.c2", "text": "A protocol is fixed in a version before the run it governs", "allowed": ["file"], "evidence": [{"ref": "file:data/protocols.json"}]},
-        {"id": "M1.c3", "text": "Control cases (valid, violated, near the tolerance) have been run for the chosen methods", "allowed": ["run"], "acceptsSyntheticControl": true, "evidence": []},
-        {"id": "M1.c4", "text": "A basis is chosen, with the reason recorded", "allowed": ["decision"], "evidence": []}
+        {"id": "M1.c3", "text": "Control cases (valid, violated, near the tolerance) have been run for the chosen methods", "allowed": ["run"], "acceptsSyntheticControl": true, "evidence": [{"ref": "run:R-0001"}, {"ref": "run:R-0002"}]},
+        {"id": "M1.c4", "text": "A basis is chosen, with the reason recorded", "allowed": ["decision"], "evidence": [{"ref": "decision:D-013"}]}
       ]
     },
     {
@@ -39,9 +39,9 @@
       "criteriaVersion": 1,
       "dependsOn": ["M1"],
       "criteria": [
-        {"id": "M2.c1", "text": "A real, reproducible run with raw data exists", "allowed": ["run"], "evidence": []},
-        {"id": "M2.c2", "text": "It is evaluated by the rule fixed in its protocol", "allowed": ["finding"], "evidence": []},
-        {"id": "M2.c3", "text": "A bounded finding states what the run shows and what it does not", "allowed": ["finding"], "evidence": []}
+        {"id": "M2.c1", "text": "A real, reproducible run with raw data exists", "allowed": ["run"], "evidence": [{"ref": "run:R-0004"}]},
+        {"id": "M2.c2", "text": "It is evaluated by the rule fixed in its protocol", "allowed": ["finding"], "evidence": [{"ref": "finding:F-002"}]},
+        {"id": "M2.c3", "text": "A bounded finding states what the run shows and what it does not", "allowed": ["finding"], "evidence": [{"ref": "finding:F-002"}]}
       ]
     },
     {
@@ -50,9 +50,9 @@
       "criteriaVersion": 1,
       "dependsOn": ["M2"],
       "criteria": [
-        {"id": "M3.c1", "text": "A second method or an independent check has been run on the same quantity", "allowed": ["run"], "requiresCheckKind": "counter-measurement", "evidence": []},
-        {"id": "M3.c2", "text": "The evidence is labelled as repetition, counter-measurement or complementary perspective, with what was independent", "allowed": ["finding"], "evidence": []},
-        {"id": "M3.c3", "text": "Agreement or contradiction is documented", "allowed": ["finding"], "evidence": []}
+        {"id": "M3.c1", "text": "A second method or an independent check has been run on the same quantity", "allowed": ["run"], "requiresCheckKind": "counter-measurement", "evidence": [{"ref": "run:R-0005"}]},
+        {"id": "M3.c2", "text": "The evidence is labelled as repetition, counter-measurement or complementary perspective, with what was independent", "allowed": ["finding"], "evidence": [{"ref": "finding:F-003"}]},
+        {"id": "M3.c3", "text": "Agreement or contradiction is documented", "allowed": ["finding"], "evidence": [{"ref": "finding:F-003"}]}
       ]
     },
     {
