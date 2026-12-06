@@ -423,6 +423,30 @@
       "uncertainty": "This is one requirement as the project states it. It is not conformity with the standard and was not checked by an independent person unless the status says so.",
       "consequence": "The requirement counts as met while its evidence holds.",
       "next": "An independent review would be the next level."
+    },
+    {
+      "id": "EV-STD-ORCID.r1-requirement-met",
+      "at": "2026-12-06T21:55:54.842Z",
+      "type": "quality-validation",
+      "title": "STD-ORCID.r1 shown as met",
+      "derived": true,
+      "subject": "STD-ORCID.r1",
+      "question": "Is the requirement STD-ORCID.r1 of ORCID iD met?",
+      "change": "Named human contributors are identified by an ORCID iD in the citation metadata. Acceptance: Each named person in CITATION.cff carries an ORCID iD they supplied.",
+      "evidence": [
+        {
+          "ref": "file:CITATION.cff"
+        },
+        {
+          "ref": "file:data/contributions.json"
+        },
+        {
+          "ref": "check:CHK-open-science"
+        }
+      ],
+      "uncertainty": "This is one requirement as the project states it. It is not conformity with the standard and was not checked by an independent person unless the status says so.",
+      "consequence": "The requirement counts as met while its evidence holds.",
+      "next": "An independent review would be the next level."
     }
   ]
 }

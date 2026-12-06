@@ -72,6 +72,26 @@
         "tools/serve.mjs"
       ],
       "kind": "code-check"
+    },
+    {
+      "id": "CHK-open-science",
+      "title": "Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene",
+      "at": "2026-12-06T21:55:53.222Z",
+      "commit": "95a49d5",
+      "dirty": false,
+      "command": "node --test tests/unit/open-science.test.js tests/unit/hygiene.test.js",
+      "exitCode": 0,
+      "seconds": 0.4,
+      "summary": "ℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 185.3947",
+      "codePaths": [
+        "CITATION.cff",
+        "open-science",
+        "data/contributions.json",
+        "tests/unit/open-science.test.js",
+        "tests/unit/hygiene.test.js",
+        "tools/cockpit.mjs"
+      ],
+      "kind": "code-check"
     }
   ]
 }
