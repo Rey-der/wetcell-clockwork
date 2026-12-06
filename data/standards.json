@@ -150,7 +150,7 @@
       "version": "Revised Edition 2023, DOI 10.26356/ECOC", "issuer": "ALLEA (All European Academies)", "access": "free", "wordingRead": true, "readLevel": "principles and the passages on AI, data and software, authorship",
       "sources": ["https://allea.org/code-of-conduct/", "https://allea.org/wp-content/uploads/2023/06/European-Code-of-Conduct-Revised-Edition-2023.pdf"],
       "scope": "Principles (reliability, honesty, respect, accountability) and good practices for research, including disclosure of AI and automated tools.",
-      "limits": "A code of conduct for researchers and institutions; it is not something a project is certified against.",
+      "limits": "A code of conduct for researchers and institutions; there is no certification against it.",
       "reason": "Most of this project's text, code and analysis is produced with AI assistance. The 2023 edition says how that must be disclosed.",
       "applicability": "Applies to all outputs of the project.",
       "requirements": [

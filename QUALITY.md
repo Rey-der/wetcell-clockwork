@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Quality register
 
-Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted changes.
+Data evaluated 2026-12-06 21:55 UTC at code state `95a49d5` with uncommitted changes.
 
 **No conformity with any standard, no certification and no independent validation is claimed.** The standards below are references the project orients itself by. A requirement is the project's own short statement of what a standard asks for. Its status is shown only as far as the records support it: above "implementation planned" it needs evidence that resolves, "met" also needs wording that was read and no open deviation, and "independently reviewed" needs a review by a person who did not do the work. Versions, sources and what was read: [research/sources/2026-12-06-standards-verification.md](research/sources/2026-12-06-standards-verification.md). The same register, with filters, is in the cockpit.
 
@@ -15,16 +15,16 @@ Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted cha
 | ISO/IEC/IEEE 29119 | 29119-1:2022, 29119-2:2021, 29119-3:2021, 29119-4:2021; TR 29119-6:2021; TR 29119-11:2020 (from search summaries) | paid; catalogue records | Partially implemented | 2026-12-06 |
 | ISO 9241-210:2019 | Edition 2, 2019-07; confirmed 2025-05 | paid; table of contents public; catalogue record and table of contents | Applicability checked | 2026-12-06 |
 | WCAG 2.2 | W3C Recommendation, 12 December 2024 | free; conformance section and list of new success criteria | Implementation planned | 2026-12-06 |
-| FAIR4RS Principles 1.0 | 1.0, 24 May 2022, DOI 10.15497/RDA00068 | free, CC BY 4.0; the principles (table 1) read in full | Applicability checked | 2026-12-06 |
+| FAIR4RS Principles 1.0 | 1.0, 24 May 2022, DOI 10.15497/RDA00068 | free, CC BY 4.0; the principles (table 1) read in full | Implementation planned | 2026-12-06 |
 | NIST/SEMATECH e-Handbook of Statistical Methods | online edition, last updated 2022-04-27, DOI 10.18434/M32189 | free; chapter outline and one page (repeatability) | Partially implemented | 2026-12-06 |
 | DFG Code of Conduct | 1.2, status September 2024 (English translation; the German text prevails), DOI 10.5281/zenodo.14281892 | free, CC BY-SA 4.0; guidelines 7, 11 to 14 and 17 in the English translation | Implementation planned | 2026-12-06 |
 | ALLEA Code of Conduct | Revised Edition 2023, DOI 10.26356/ECOC | free; principles and the passages on AI, data and software, authorship | Partially implemented | 2026-12-06 |
 | OSF Preregistration | service documentation as of 2026-12-06 | free according to secondary sources; not confirmed on the service's own pages; help article on registrations | Partially implemented | 2026-12-06 |
-| RO-Crate 1.3 | 1.3, Recommendation, 22 June 2026 | free; introduction and root data entity pages | Applicability checked | 2026-12-06 |
+| RO-Crate 1.3 | 1.3, Recommendation, 22 June 2026 | free; introduction and root data entity pages | Partially implemented | 2026-12-06 |
 | CRediT, ANSI/NISO Z39.104-2022 | ANSI/NISO Z39.104-2022, published 2022-02-08 | free, CC BY 4.0; role list and NISO overview page | Partially implemented | 2026-12-06 |
 | Citation File Format 1.2.0 | schema 1.2.0, released 2021-08-09 | free; schema guide | Partially implemented | 2026-12-06 |
 | Zenodo software archiving | service documentation as of 2026-12-06 | free to use according to its funding statement; no explicit price statement found; help pages on GitHub releases, versioning and policies | Implementation planned | 2026-12-06 |
-| ORCID iD | service documentation as of 2026-12-06 | free for individuals; information page for researchers | Applicability checked | 2026-12-06 |
+| ORCID iD | service documentation as of 2026-12-06 | free for individuals; information page for researchers | Requirement demonstrably met | 2026-12-06 |
 
 ### STD-42010 ISO/IEC/IEEE 42010:2022: Software, systems and enterprise: Architecture description
 
@@ -117,7 +117,7 @@ Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted cha
 | Requirement | What the project does | Acceptance criterion | Status | Evidence | Open deviations |
 | --- | --- | --- | --- | --- | --- |
 | STD-FAIR4RS.F1 (F1, F1.2): The software has a globally unique and persistent identifier, and each version its own. | None yet. A GitHub address is not persistent. An archive deposit with a DOI is prepared and waits for the owner's release. | A version DOI and a concept DOI exist and are named in CITATION.cff. | Implementation planned; plan: QF.5 | none | no persistent identifier |
-| STD-FAIR4RS.F2 (F2, F3): The software is described with rich metadata that include its identifier. | CITATION.cff and ro-crate-metadata.json describe title, licence, repository, version and description. | Both files exist, pass the structural tests and name the identifier. | Applicability checked (claimed: Partially implemented; evidence does not count: file:ro-crate-metadata.json (file is missing)) | `file:CITATION.cff`, MISSING `file:ro-crate-metadata.json` (file is missing), `check:CHK-unit` | no identifier to include yet; authors are a placeholder entity until the owner names them |
+| STD-FAIR4RS.F2 (F2, F3): The software is described with rich metadata that include its identifier. | CITATION.cff and ro-crate-metadata.json describe title, licence, repository, version and description. | Both files exist, pass the structural tests and name the identifier. | Partially implemented | `file:CITATION.cff`, `file:ro-crate-metadata.json`, `check:CHK-unit` | no identifier to include yet; authors are a placeholder entity until the owner names them |
 | STD-FAIR4RS.R1.1 (R1.1): The software is given a clear and accessible licence. | MIT licence in LICENSE at the repository root, named in package.json, CITATION.cff and the research object metadata. | LICENSE exists at the root and the same licence is named in the metadata files (checked by tests/unit/open-science.test.js). | Requirement demonstrably met | `file:LICENSE`, `file:CITATION.cff`, `check:CHK-unit` | none |
 | STD-FAIR4RS.R1.2 (R1.2): The software is associated with detailed provenance. | Git history; every run record names commit, command, parameters, seed and environment; AI assistance is recorded with model, task, inputs and outputs. | Every run record names commit, command and environment (checked by tests/unit/traceability.test.js), and the AI assistance record exists. | Partially implemented | `check:CHK-unit`, `file:data/contributions.json` | runs are not described in a machine-readable provenance profile; the exact versions of the sub-agent models were not logged |
 | STD-FAIR4RS.R3 (I1, R3): The software meets community standards of its domain. | Plain ES modules, JSON data, CSS; BibTeX for references; Citation File Format and RO-Crate for metadata. | Named standards are listed in this register with their own status. | Partially implemented | `file:data/standards.json` | no community standard for layout-experiment data was looked for |
@@ -156,7 +156,7 @@ Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted cha
 - Scope: Principles (reliability, honesty, respect, accountability) and good practices for research, including disclosure of AI and automated tools.
 - Why chosen: Most of this project's text, code and analysis is produced with AI assistance. The 2023 edition says how that must be disclosed.
 - Applies to: Applies to all outputs of the project.
-- Limits: A code of conduct for researchers and institutions; it is not something a project is certified against.
+- Limits: A code of conduct for researchers and institutions; there is no certification against it.
 - Sources: https://allea.org/code-of-conduct/ ; https://allea.org/wp-content/uploads/2023/06/European-Code-of-Conduct-Revised-Edition-2023.pdf
 
 | Requirement | What the project does | Acceptance criterion | Status | Evidence | Open deviations |
@@ -187,7 +187,7 @@ Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted cha
 
 | Requirement | What the project does | Acceptance criterion | Status | Evidence | Open deviations |
 | --- | --- | --- | --- | --- | --- |
-| STD-ROCRATE.r1 (metadata descriptor and root data entity): The crate has a file ro-crate-metadata.json with a metadata descriptor that points to a root dataset, which carries a publication date and should carry name, description and licence. | ro-crate-metadata.json is generated from the project data by tools/cockpit.mjs docs, so it cannot drift from it. | The file has the descriptor, the root dataset and the named properties (checked by tests/unit/open-science.test.js) and passes an external RO-Crate validator. | Applicability checked (claimed: Partially implemented; evidence does not count: file:ro-crate-metadata.json (file is missing)) | MISSING `file:ro-crate-metadata.json` (file is missing), `check:CHK-unit` | not run through an external validator; runs are listed as files, not described by a run profile |
+| STD-ROCRATE.r1 (metadata descriptor and root data entity): The crate has a file ro-crate-metadata.json with a metadata descriptor that points to a root dataset, which carries a publication date and should carry name, description and licence. | ro-crate-metadata.json is generated from the project data by tools/cockpit.mjs docs, so it cannot drift from it. | The file has the descriptor, the root dataset and the named properties (checked by tests/unit/open-science.test.js) and passes an external RO-Crate validator. | Partially implemented | `file:ro-crate-metadata.json`, `check:CHK-unit` | not run through an external validator; runs are listed as files, not described by a run profile |
 
 ### STD-CREDIT CRediT, ANSI/NISO Z39.104-2022: Contributor Roles Taxonomy
 
@@ -236,7 +236,7 @@ Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted cha
 
 | Requirement | What the project does | Acceptance criterion | Status | Evidence | Open deviations |
 | --- | --- | --- | --- | --- | --- |
-| STD-ORCID.r1 (information page): Named human contributors are identified by an ORCID iD in the citation metadata. | The owner supplied an ORCID iD on 2026-12-06. It stands in CITATION.cff, in data/contributions.json and, as the identifier of the author, in ro-crate-metadata.json. A test verifies the check digit (ISO 7064 MOD 11-2) and that the three places agree. The ORCID record itself was not opened. | Each named person in CITATION.cff carries an ORCID iD they supplied. | Applicability checked (claimed: Requirement demonstrably met; evidence does not count: check:CHK-open-science (this check has never been run)) | `file:CITATION.cff`, `file:data/contributions.json`, MISSING `check:CHK-open-science` (this check has never been run) | none |
+| STD-ORCID.r1 (information page): Named human contributors are identified by an ORCID iD in the citation metadata. | The owner supplied an ORCID iD on 2026-12-06. It stands in CITATION.cff, in data/contributions.json and, as the identifier of the author, in ro-crate-metadata.json. A test verifies the check digit (ISO 7064 MOD 11-2) and that the three places agree. The ORCID record itself was not opened. | Each named person in CITATION.cff carries an ORCID iD they supplied. | Requirement demonstrably met | `file:CITATION.cff`, `file:data/contributions.json`, `check:CHK-open-science` | none |
 
 ## Requirements of the project
 
@@ -281,7 +281,7 @@ From each hypothesis and measurement question to its protocols, runs, counter-ch
 | MQ-operable Does the interface stay operable? |  |  |  |  |  |  |  |
 | MQ-stable Do arrangement and user state stay stable? |  | E8 |  |  |  |  |  |
 
-### Gaps (18)
+### Gaps (15)
 
 - H1: E2: no valid research run yet
 - H2: E1, E3, E8: no valid research run yet
@@ -298,9 +298,6 @@ From each hypothesis and measurement question to its protocols, runs, counter-ch
 - REQ-015: the engine is not built (task P3.2)
 - REQ-016: the engine is not built; experiment E7 will test it
 - REQ-017: no preference experiment has run; the rule is stated in research/EXPERIMENTAL_PROTOCOL.md and has nothing to check yet
-- STD-FAIR4RS.F2: claims 'partially-implemented': evidence does not count: file:ro-crate-metadata.json (file is missing)
-- STD-ROCRATE.r1: claims 'partially-implemented': evidence does not count: file:ro-crate-metadata.json (file is missing)
-- STD-ORCID.r1: claims 'requirement-met': evidence does not count: check:CHK-open-science (this check has never been run)
 
 ### References to records that do not exist (0)
 

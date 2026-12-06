@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted changes.
-Last local commit `6289358` (2026-12-06T22:32:34+01:00). Remote `develop` checked 2026-12-06 21:44 UTC: matches the local commit. A commit is not a proof of upload.
+Data evaluated 2026-12-06 21:55 UTC at code state `95a49d5` with uncommitted changes.
+Last local commit `95a49d5` (2026-12-06T22:55:43+01:00). Remote `develop` checked 2026-12-06 21:55 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
@@ -10,10 +10,10 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
 ### M0 Cockpit visible: reached (4 of 4 criteria have evidence)
 
-- [x] The cockpit starts locally and shows the project's real data in its four areas: `check:CHK-cockpit-browser`
-- [x] The roadmap shows every criterion with its evidence or its absence: `check:CHK-cockpit-browser`
+- [x] The cockpit starts locally and shows the project's real data in its four areas: `check:CHK-cockpit-browser` (marked for a re-check)
+- [x] The roadmap shows every criterion with its evidence or its absence: `check:CHK-cockpit-browser` (marked for a re-check)
 - [x] Verified sources are recorded and reachable from the cockpit: `file:research/sources/2026-12-06-credits-verification.md`
-- [x] Empty states are honest: what has not run is shown as not run: `check:CHK-cockpit-browser`
+- [x] Empty states are honest: what has not run is shown as not run: `check:CHK-cockpit-browser` (marked for a re-check)
 
 ### M1 Measurement basis defined: reached (4 of 4 criteria have evidence)
 
@@ -47,12 +47,12 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 - [ ] Failures and limits are listed next to the successes: no evidence yet
 - [ ] The presentation view shows the time of the data and the state of the code: no evidence yet
 
-### Q1 Quality framework introduced: open (1 of 4 criteria have evidence)
+### Q1 Quality framework introduced: open (3 of 4 criteria have evidence)
 
 - [x] The reference standards are recorded with verified version, source, scope and access, and with what was not verified: `file:data/standards.json`, `file:research/sources/2026-12-06-standards-verification.md`
 - [ ] The register is part of the cockpit and shows, per requirement, the supported status, the evidence and the open deviations: no evidence yet
-- [ ] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, MISSING `check:CHK-open-science` (this check has never been run)
-- [ ] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, MISSING `file:ro-crate-metadata.json` (file is missing), `file:open-science/README.md`, MISSING `check:CHK-open-science` (this check has never been run)
+- [x] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, `check:CHK-open-science`
+- [x] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, `file:ro-crate-metadata.json`, `file:open-science/README.md`, `check:CHK-open-science`
 
 ### Q2 Quality procedures checked: open (1 of 4 criteria have evidence)
 
@@ -89,10 +89,11 @@ Runs: 7 (4 research runs, the rest control cases or pilots). Findings: 4.
 | --- | --- | --- | --- |
 | CHK-unit Unit tests: status logic, data integrity, measuring chain, reproducibility of findings | passed | `30132bb` | 2026-12-06 21:30 |
 | CHK-cockpit-browser Cockpit in the browser: real data in five views, roadmap agrees with the status logic, honest empty states, evidence links resolve | passed | `30132bb` + uncommitted | 2026-12-06 21:31 |
+| CHK-open-science Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene | passed | `95a49d5` | 2026-12-06 21:55 |
 
 ## Quality
 
-16 reference standards with 36 requirements: 3 shown as met, 3 with a status the records do not support. Project requirements: 13 of 18 verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).
+16 reference standards with 36 requirements: 4 shown as met, 0 with a status the records do not support. Project requirements: 13 of 18 verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).
 
 ## Blockers
 

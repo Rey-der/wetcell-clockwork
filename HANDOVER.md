@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Handover
 
-Data evaluated 2026-12-06 21:44 UTC at code state `6289358` with uncommitted changes.
+Data evaluated 2026-12-06 21:55 UTC at code state `95a49d5` with uncommitted changes.
 
 ## Next step
 
