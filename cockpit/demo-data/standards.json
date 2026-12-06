@@ -1,7 +1,7 @@
 {
   "schema": "cw/standards@1",
   "demo": true,
-  "note": "Demo data. Not project results.",
+  "note": "Demo data. Not project results. Every standard below is invented; no real standard is described.",
   "statuses": [
     {
       "id": "identified",
@@ -46,5 +46,126 @@
       "needs": "a reason"
     }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "DS-1",
+      "name": "Example Standard 1",
+      "title": "Demo: an invented standard whose wording was read",
+      "version": "Demo: edition 0",
+      "issuer": "Demo: an invented body",
+      "access": "Demo: free of charge",
+      "wordingRead": true,
+      "readLevel": "Demo: the full invented text",
+      "sources": [
+        "https://example.org/demo/standard-1"
+      ],
+      "scope": "Demo: invented requirements for an invented widget.",
+      "limits": "Demo: nothing real was checked against this text.",
+      "reason": "Demo: it exists to show a supported status, an unsupported claim and a requirement that does not apply.",
+      "applicability": "Demo: applies to the invented widget only.",
+      "requirements": [
+        {
+          "id": "DS-1.r1",
+          "clause": "Demo: clause 1",
+          "text": "Demo: the widget has a start-up note.",
+          "implementation": "Demo: README.md has the note.",
+          "acceptance": "Demo: the file exists.",
+          "status": "requirement-met",
+          "evidence": [
+            {
+              "ref": "file:README.md"
+            }
+          ],
+          "deviations": [],
+          "demo": true
+        },
+        {
+          "id": "DS-1.r2",
+          "clause": "Demo: clause 2",
+          "text": "Demo: the widget has a test report.",
+          "implementation": "Demo: a report is said to exist.",
+          "acceptance": "Demo: the report file exists.",
+          "status": "requirement-met",
+          "plan": "DT-1",
+          "evidence": [
+            {
+              "ref": "file:does/not/exist.md"
+            }
+          ],
+          "deviations": [],
+          "demo": true
+        },
+        {
+          "id": "DS-1.r3",
+          "clause": "Demo: clause 3",
+          "text": "Demo: the widget talks to a server in a defined way.",
+          "implementation": "Demo: not done, the invented widget has no server.",
+          "acceptance": "Demo: not needed.",
+          "status": "not-applicable",
+          "reason": "Demo: the invented widget has no server.",
+          "evidence": [],
+          "deviations": [],
+          "demo": true
+        }
+      ],
+      "lastChecked": "2026-02-04",
+      "checkedBy": "Demo: an invented checker",
+      "demo": true
+    },
+    {
+      "id": "DS-2",
+      "name": "Example Standard 2",
+      "title": "Demo: an invented standard whose wording was not read",
+      "version": "Demo: edition 1",
+      "issuer": "Demo: another invented body",
+      "access": "Demo: paid; only the table of contents was seen",
+      "wordingRead": false,
+      "readLevel": "Demo: table of contents only",
+      "sources": [
+        "https://example.org/demo/standard-2"
+      ],
+      "scope": "Demo: invented requirements about invented records.",
+      "limits": "Demo: the normative wording was not read, so no requirement can be shown as met.",
+      "reason": "Demo: it exists to show that an unread standard caps the status.",
+      "applicability": "Demo: applies to the invented records.",
+      "requirements": [
+        {
+          "id": "DS-2.r1",
+          "clause": "Demo: clause 4 (table of contents)",
+          "text": "Demo: records carry an identifier.",
+          "implementation": "Demo: every invented record has one.",
+          "acceptance": "Demo: each record has an id.",
+          "status": "requirement-met",
+          "plan": "DT-1",
+          "evidence": [
+            {
+              "ref": "file:README.md"
+            }
+          ],
+          "deviations": [],
+          "demo": true
+        },
+        {
+          "id": "DS-2.r2",
+          "clause": "Demo: clause 5 (table of contents)",
+          "text": "Demo: records can be traced to a run.",
+          "implementation": "Demo: partly; one invented run is cited.",
+          "acceptance": "Demo: every record names its run.",
+          "status": "partially-implemented",
+          "evidence": [
+            {
+              "ref": "run:DR-real"
+            }
+          ],
+          "deviations": [
+            "Demo: one invented record names no run"
+          ],
+          "demo": true
+        }
+      ],
+      "lastChecked": "2026-02-04",
+      "checkedBy": "Demo: an invented checker",
+      "demo": true
+    }
+  ]
 }

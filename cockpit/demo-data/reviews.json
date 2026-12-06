@@ -2,5 +2,19 @@
   "schema": "cw/reviews@1",
   "demo": true,
   "note": "Demo data. Not project results.",
-  "items": []
+  "items": [
+    {
+      "id": "DRV-1",
+      "date": "2026-02-04",
+      "subject": "README.md",
+      "reviewerKind": "ai-assistant",
+      "reviewer": "DAI-1",
+      "independent": false,
+      "independence": "Demo: a second instance of the same invented model, so a second check and not an independent review.",
+      "scope": "Demo: the invented README",
+      "outcome": "Demo: no difference found.",
+      "record": null,
+      "demo": true
+    }
+  ]
 }

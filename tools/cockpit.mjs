@@ -79,8 +79,10 @@ function check(args) {
   if (!id || !command.length) { console.error('usage: check --id ID --title T [--paths a,b] -- <command ...>'); process.exit(2); }
   const started = Date.now(), result = spawnSync(command.join(' '), {cwd: ROOT, shell: true, encoding: 'utf8'});
   const output = ((result.stdout || '') + (result.stderr || '')).trim().split('\n');
-  const record = {id, title, at: new Date().toISOString(), commit: git('rev-parse', '--short', 'HEAD'), dirty: !!git('status', '--porcelain', '--', '.', ':(exclude)data/checks.json'), command: command.join(' '), exitCode: result.status ?? 1,
-    seconds: Math.round((Date.now() - started) / 100) / 10, summary: output.slice(-6).join('\n').slice(0, 600), codePaths: (option(own, 'paths') || '').split(',').filter(Boolean), kind: 'code-check'};
+  // "dirty" means: the code this check exercises differs from the commit named in the record (the paths given, else the whole tree)
+  const paths = (option(own, 'paths') || '').split(',').filter(Boolean);
+  const record = {id, title, at: new Date().toISOString(), commit: git('rev-parse', '--short', 'HEAD'), dirty: !!git('status', '--porcelain', '--', ...(paths.length ? paths : ['.']), ':(exclude)data/checks.json'), command: command.join(' '), exitCode: result.status ?? 1,
+    seconds: Math.round((Date.now() - started) / 100) / 10, summary: output.slice(-6).join('\n').slice(0, 600), codePaths: paths, kind: 'code-check'};
   const checks = read('checks'); checks.items.push(record); write('checks', checks);
   console.log(`${id}: exit code ${record.exitCode} at ${record.commit}${record.dirty ? ' + uncommitted changes' : ''}`);
   console.log(record.summary);

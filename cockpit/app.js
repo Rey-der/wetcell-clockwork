@@ -1,12 +1,13 @@
 // Research cockpit: a read-only view of the project's data files. All status rules live in logic.js; this file only
 // loads the data, calls the logic and draws the result. Text always goes through textContent, never innerHTML.
-import {DATA_FILES, buildDb, resolveRef, hypothesisStatus, taskView, compareMethods, unreportedEvents, overview} from './logic.js';
+import {DATA_FILES, buildDb, resolveRef, hypothesisStatus, taskView, compareMethods, unreportedEvents, overview,
+  standardsView, requirementsView, traceability, STATUS_ORDER} from './logic.js';
 
 const DEMO = new URLSearchParams(location.search).get('demo') === '1';
 const BASE = new URL(DEMO ? './demo-data/' : '../data/', import.meta.url);
 const VIEWS = {
   overview: 'Overview and roadmap', methods: 'Methods and comparisons', experiments: 'Experiments and questions',
-  chronicle: 'Chronicle and updates', present: 'Presentation',
+  chronicle: 'Chronicle and updates', quality: 'Quality and standards', present: 'Presentation',
 };
 const resetters = [];   // functions that clear the filters, so that a link target is never hidden by a filter
 
@@ -162,11 +163,22 @@ function criterionItem(db, c, source) {
     c.missing && has && !c.met ? h('p', {class: 'why-not'}, h('strong', null, 'Why it does not count: '), c.missing) : null);
 }
 
-function milestoneArticle(db, m) {
+/** The research milestones first, then the quality track as its own group; the group headings appear only when there is a quality track. */
+function milestoneGroups(db, milestones) {
+  const isQuality = m => db.milestones.find(x => x.id === m.id)?.track === 'quality';
+  const groups = [['research', 'Research milestones', milestones.filter(m => !isQuality(m)), null],
+    ['quality', 'Quality track', milestones.filter(isQuality), 'These milestones follow the quality framework. They are computed from evidence like the others and are not research results.']];
+  const titled = groups[1][2].length > 0;
+  return groups.filter(([, , items]) => items.length).map(([track, title, items, note]) => h('div', {class: 'milestone-group', 'data-track': track, role: titled ? 'group' : null, 'aria-labelledby': titled ? `ms-group-${track}` : null},
+    titled ? [h('h4', {id: `ms-group-${track}`}, title), note ? h('p', {class: 'small'}, note) : null] : null,
+    items.map(m => milestoneArticle(db, m, titled ? 'h5' : 'h4'))));
+}
+
+function milestoneArticle(db, m, level = 'h4') {
   const state = milestoneState(m), source = db.milestones.find(x => x.id === m.id);
   return h('article', {class: 'milestone', id: anchor('ms', m.id), 'data-reached': String(m.reached), 'aria-labelledby': `${anchor('ms', m.id)}-h`},
     h('header', null,
-      h('h4', {id: `${anchor('ms', m.id)}-h`}, code(m.id), ' ', m.title),
+      h(level, {id: `${anchor('ms', m.id)}-h`}, code(m.id), ' ', m.title),
       h('p', {class: 'milestone-line'}, chip(state.word, state.tone), ' ', h('span', {class: 'count'}, criteriaSentence(m)), m.needsRecheck ? [' ', chip('Re-check needed', 'warn')] : null),
       h('p', {class: 'small'}, `Criteria version ${m.criteriaVersion}. `, m.dependsOn.length ? ['Depends on ', m.dependsOn.map((d, i) => [i ? ', ' : '', hashLink('ms', d, d)])] : 'Depends on no other milestone.')),
     h('ul', {class: 'criteria'}, m.criteria.map(c => criterionItem(db, c, source.criteria.find(x => x.id === c.id)))));
@@ -195,7 +207,7 @@ function renderOverview(ctx) {
 
   view.append(section('ov-roadmap', 'Roadmap',
     h('p', {class: 'small'}, 'A milestone is reached only when every criterion has valid evidence of an allowed kind and the milestones it depends on are reached. It is computed, never typed in. There is no overall progress figure on purpose.'),
-    roadmap.milestones.map(m => milestoneArticle(db, m))));
+    milestoneGroups(db, roadmap.milestones)));
 
   const next = o.next;
   view.append(section('ov-next', 'Blockers and next task',
@@ -463,6 +475,211 @@ function renderChronicle(ctx) {
   return view;
 }
 
+// ---- view: quality and standards -----------------------------------------------------------------------------------
+
+const statusLabel = (db, id) => db.standardStatuses.find(s => s.id === id)?.label || id;
+const statusTone = id => ({'requirement-met': 'ok', 'independently-reviewed': 'ok', 'partially-implemented': 'accent'}[id] || 'neutral');
+const bigChip = (text, tone) => { const c = chip(text, tone); c.classList.add('chip-lg'); return c; };
+const demoMark = record => (record?.demo ? [' ', chip('Demo record', 'warn')] : null);
+const noneText = text => h('span', {class: 'none-text'}, text);
+const kindWord = kind => ({person: 'Person', 'ai-assistant': 'AI assistant'}[kind] || String(kind ?? 'unknown'));
+const orcidUrl = value => (/^https:\/\/orcid\.org\/\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(value || '') ? value : null);
+const textList = items => (items || []).length ? h('ul', null, items.map(x => h('li', null, x))) : null;
+
+/** Links to records that are drawn in the other views; an id that is drawn nowhere stays plain code. */
+function recordLink(db, kind, id) {
+  const known = {
+    question: () => db.questions.get(id)?.kind === 'hypothesis' ? 'hypothesis' : db.questions.has(id) ? 'question' : null,
+    protocol: () => db.protocols.has(id) && 'protocol', run: () => db.runs.has(id) && 'run', finding: () => db.findingById.has(id) && 'finding',
+    decision: () => db.decisions.has(id) && 'decision', milestone: () => db.milestones.some(m => m.id === id) && 'ms', method: () => db.methods.has(id) && 'method',
+    requirement: () => db.requirements.some(r => r.id === id) && 'req', person: () => db.people.some(p => p.id === id) && 'person', ai: () => db.aiAssistance.some(a => a.id === id) && 'ai',
+    standardRequirement: () => db.standards.some(s => (s.requirements || []).some(r => r.id === id)) && 'stdreq',
+  };
+  const anchorKind = known[kind]?.();
+  return anchorKind ? hashLink(anchorKind, id, id) : code(id);
+}
+const linkList = (db, kind, ids) => ids.length ? joined(ids, id => recordLink(db, kind, id)) : noneText('none');
+/** A gap or broken reference names its subject by an id of any kind: find where that id is drawn. */
+function subjectLink(db, id) {
+  for (const kind of ['question', 'run', 'finding', 'method', 'requirement', 'standardRequirement', 'protocol', 'decision']) {
+    const link = recordLink(db, kind, id);
+    if (link.tagName === 'A') return link;
+  }
+  return code(id);
+}
+
+function requirementItem(db, std, r) {
+  const planned = r.plan ? (db.taskById.has(r.plan) ? hashLink('task', r.plan, r.plan) : code(r.plan)) : null;
+  const review = r.review ? (db.reviews.has(r.review) ? hashLink('review', r.review, r.review) : code(r.review)) : null;
+  const effective = h('span', {class: 'status-effective'}, bigChip(statusLabel(db, r.effective), statusTone(r.effective)));
+  return h('li', {class: 'stdreq', id: anchor('stdreq', r.id), 'data-standard': std.id, 'data-status': r.effective, 'data-claimed': r.claimed, 'data-supported': String(r.supported), 'data-deviations': String((r.deviations || []).length > 0)},
+    h('h5', null, code(r.id), r.clause ? ` (${r.clause})` : null, demoMark(r)),
+    h('p', {class: 'req-text'}, r.text),
+    h('p', {class: 'status-line'}, h('span', {class: 'small'}, 'Status the records support: '), effective,
+      r.supported ? null : [' ', chip('Entered status not supported', 'bad')], r.needsRecheck ? [' ', chip('Re-check needed', 'warn')] : null),
+    r.supported ? null : h('p', {class: 'why-not claim'}, h('strong', null, 'Entered as: '), h('span', {class: 'status-claimed'}, statusLabel(db, r.claimed)),
+      '. The records support only the status shown above. ', h('strong', null, 'Reason: '), r.reason),
+    dl([['Implementation', r.implementation], ['Acceptance criterion', r.acceptance], ['Plan', planned], ['Review', review],
+      ['Evidence', refList(db, r.evidence, true) || noneText('no evidence recorded')],
+      ['Open deviations', textList(r.deviations) || noneText('none recorded')]]));
+}
+
+function standardArticle(db, s) {
+  const id = anchor('std', s.id), reqs = s.requirements || [];
+  const sources = (s.sources || []).map(u => (/^https?:\/\//.test(u) ? h('a', {href: u, target: '_blank', rel: 'noopener noreferrer'}, u) : code(u)));
+  const items = reqs.map(r => requirementItem(db, s, r));
+  const el = h('li', {class: 'standard', id, 'data-standard': s.id, 'aria-labelledby': `${id}-h`},
+    h('header', null,
+      h('h4', {id: `${id}-h`}, code(s.id), ' ', s.name, demoMark(s)),
+      s.title ? h('p', {class: 'std-title'}, s.title) : null,
+      h('p', {class: 'milestone-line'}, chip(`Standard as a whole: ${statusLabel(db, s.status)}`, statusTone(s.status)), ' ',
+        chip(s.wordingRead ? 'Wording read' : 'Wording not read', s.wordingRead ? 'ok' : 'warn'), ' ',
+        h('span', {class: 'count'}, `${reqs.length} requirement${reqs.length === 1 ? '' : 's'}`, s.unsupported.length ? `, ${s.unsupported.length} with a status the records do not support` : ''))),
+    dl([['Version', s.version], ['Issuer', s.issuer], ['Access', s.access], ['What was read', [s.readLevel, s.wordingRead ? ' (the wording of the standard was read)' : ' (the wording of the standard was not read)']]]),
+    h('details', null, h('summary', null, 'Scope, limits, reason, applicability, sources and last check'), dl([
+      ['Scope', s.scope], ['Limits', s.limits], ['Why it is in the register', s.reason], ['Applicability', s.applicability],
+      ['Sources', sources.length ? h('ul', null, sources.map(x => h('li', null, x))) : null], ['Last checked', s.lastChecked], ['Checked by', s.checkedBy]])),
+    reqs.length ? h('ul', {class: 'stdreqs'}, items) : none('This standard has no requirement recorded.'));
+  return {el, items};
+}
+
+function registerSection(db, standards) {
+  const blocks = standards.map(s => ({id: s.id, ...standardArticle(db, s)}));
+  const total = blocks.reduce((n, b) => n + b.items.length, 0);
+  const statuses = db.standardStatuses.length ? db.standardStatuses : [...STATUS_ORDER, 'not-applicable'].map(id => ({id, label: id}));
+  const statusSel = h('select', {id: 'q-status'}, h('option', {value: ''}, 'All statuses'), statuses.map(s => h('option', {value: s.id}, s.label || s.id)));
+  const stdSel = h('select', {id: 'q-standard'}, h('option', {value: ''}, 'All standards'), standards.map(s => h('option', {value: s.id}, `${s.id}: ${s.name}`)));
+  const deviations = h('input', {type: 'checkbox', id: 'q-deviations'});
+  const count = h('p', {class: 'count', id: 'q-count', role: 'status'});
+  const empty = h('p', {class: 'empty', id: 'q-empty', hidden: true}, 'No requirement matches these filters. Use "Reset filters" to see all of them.');
+  const apply = () => {
+    let shownReq = 0, shownStd = 0;
+    const requirementFilter = Boolean(statusSel.value || deviations.checked);
+    for (const b of blocks) {
+      const stdOk = !stdSel.value || b.id === stdSel.value;
+      let any = 0;
+      for (const li of b.items) {
+        const ok = stdOk && (!statusSel.value || li.dataset.status === statusSel.value) && (!deviations.checked || li.dataset.deviations === 'true');
+        li.hidden = !ok; if (ok) any++;
+      }
+      const show = stdOk && (!requirementFilter || any > 0);
+      b.el.hidden = !show; shownReq += any; if (show) shownStd++;
+    }
+    count.textContent = `Showing ${shownReq} of ${total} requirements in ${shownStd} of ${blocks.length} standards.`;
+    empty.hidden = shownStd > 0 || blocks.length === 0;
+  };
+  for (const el of [statusSel, stdSel, deviations]) el.addEventListener('change', apply);
+  const reset = () => { statusSel.value = ''; stdSel.value = ''; deviations.checked = false; apply(); };
+  resetters.push(reset);
+  apply();
+  return section('q-register', 'Standards register',
+    h('p', {class: 'small'}, 'The prominent status of a requirement is the one the records support. An entered status that the evidence does not carry is lowered and shown with its reason; the entered status stays visible next to it.'),
+    blocks.length ? [
+      h('div', {class: 'filters'}, h('label', null, 'Status ', statusSel), h('label', null, 'Standard ', stdSel),
+        h('label', {class: 'check'}, deviations, ' Only requirements with open deviations'), h('button', {type: 'button', class: 'button', id: 'q-reset', onclick: reset}, 'Reset filters')),
+      count, empty, h('ul', {class: 'cards standards'}, blocks.map(b => b.el))] : none('No standard is recorded yet.'));
+}
+
+function projectRequirementsSection(db) {
+  const reqs = requirementsView(db);
+  return section('q-requirements', 'Project requirements',
+    h('p', {class: 'small'}, 'A requirement of the project is shown as verified only if every verification reference resolves; otherwise it is open, with the reason.'),
+    reqs.length ? tableWrap('Project requirements', h('table', {class: 'data wide'},
+      h('thead', null, h('tr', null, ['Requirement', 'Text', 'Source', 'Quality characteristic', 'Status', 'Why open', 'Verification'].map(x => h('th', {scope: 'col'}, x)))),
+      h('tbody', null, reqs.map(r => h('tr', {id: anchor('req', r.id), 'data-status': r.status},
+        h('th', {scope: 'row'}, code(r.id), demoMark(r)), h('td', null, r.text), h('td', null, r.source || ''), h('td', null, r.quality || noneText('not assigned')),
+        h('td', null, chip(r.status === 'verified' ? 'Verified' : 'Open', r.status === 'verified' ? 'ok' : 'warn'), r.needsRecheck ? [' ', chip('Re-check needed', 'warn')] : null),
+        h('td', null, r.why || ''),
+        h('td', null, r.how ? h('p', {class: 'small'}, r.how) : null, refList(db, r.verification, true) || noneText('none named'))))))) : none('No project requirement is recorded yet.'));
+}
+
+function traceabilitySection(db) {
+  const t = traceability(db);
+  const counter = c => [recordLink(db, 'run', c.id), ' ', chip(c.kind === 'none' ? 'not a cross-check' : c.kind, 'accent')];
+  const chains = t.chains.length ? tableWrap('Traceability chains', h('table', {class: 'data wide'},
+    h('thead', null, h('tr', null, ['Question or hypothesis', 'Requirements', 'Protocols', 'Runs', 'Counter-checks', 'Findings', 'Decisions', 'Milestones'].map(x => h('th', {scope: 'col'}, x)))),
+    h('tbody', null, t.chains.map(c => h('tr', {id: anchor('chain', c.id)},
+      h('th', {scope: 'row'}, recordLink(db, 'question', c.id), ' ', chip(c.kind, 'neutral'), c.title ? h('div', {class: 'small'}, c.title) : null),
+      h('td', null, linkList(db, 'requirement', c.requirements)), h('td', null, linkList(db, 'protocol', c.protocols)), h('td', null, linkList(db, 'run', c.runs)),
+      h('td', null, c.counterChecks.length ? joined(c.counterChecks, counter) : noneText('none')),
+      h('td', null, linkList(db, 'finding', c.findings)), h('td', null, linkList(db, 'decision', c.decisions)), h('td', null, linkList(db, 'milestone', c.milestones))))))) : none('No question or hypothesis is recorded.');
+  const gaps = t.gaps.length ? tableWrap('Traceability gaps', h('table', {class: 'data', 'data-gaps': t.gaps.length},
+    h('thead', null, h('tr', null, ['Subject', 'Kind', 'What is missing'].map(x => h('th', {scope: 'col'}, x)))),
+    h('tbody', null, t.gaps.map(g => h('tr', {class: 'gap', 'data-kind': g.kind}, h('th', {scope: 'row'}, subjectLink(db, g.subject)), h('td', null, code(g.kind)), h('td', null, g.text)))))) : none('No gap found.');
+  const broken = t.broken.length
+    ? h('div', {class: 'notice notice-bad', role: 'alert', id: 'q-broken'}, h('p', null, h('strong', null, `${t.broken.length} broken reference${t.broken.length === 1 ? '' : 's'}: a record names something that does not exist.`)),
+      h('ul', null, t.broken.map(b => h('li', {class: 'broken'}, subjectLink(db, b.from), ' refers to ', code(b.ref)))))
+    : h('p', {class: 'small', id: 'q-broken'}, 'No broken reference: every named record exists.');
+  return section('q-trace', 'Traceability',
+    h('p', {class: 'small'}, 'Each question and hypothesis is followed from its protocols through runs, counter-checks, findings and decisions to the milestones that cite them. An empty cell is a gap and is listed below, not hidden.'),
+    chains, h('h4', null, `Gaps (${t.gaps.length})`), h('p', {class: 'small'}, 'A gap is information about the state of the work, not an error.'), gaps, h('h4', null, 'Broken references'), broken);
+}
+
+function personItem(db, p) {
+  return h('li', {class: 'person', id: anchor('person', p.id), 'aria-labelledby': `${anchor('person', p.id)}-h`},
+    h('h4', {id: `${anchor('person', p.id)}-h`}, code(p.handle || p.id), p.name ? ` (${p.name})` : null, demoMark(p)),
+    h('p', null, p.confirmedByContributor ? chip('Roles confirmed by the contributor', 'ok') : chip('Proposed, not confirmed by the contributor', 'warn')),
+    dl([['Identifier', code(p.id)], ['ORCID iD', p.orcid ? (orcidUrl(p.orcid) ? h('a', {href: orcidUrl(p.orcid), target: '_blank', rel: 'noopener noreferrer'}, orcidUrl(p.orcid)) : p.orcid) : null],
+      ['Affiliation', p.affiliation], ['Note', p.note]]),
+    h('h5', null, 'Roles'),
+    (p.roles || []).length ? h('ul', {class: 'plain roles'}, p.roles.map(r => h('li', {class: 'role'}, h('strong', null, r.role), ': ', r.what, r.basis ? h('div', {class: 'small'}, 'Basis: ', r.basis) : null,
+      refList(db, resolveAll(db, r.evidence), false)))) : none('No role recorded.'),
+    p.notRecorded ? h('p', {class: 'not-recorded'}, h('strong', null, 'Not recorded: '), p.notRecorded) : null);
+}
+
+function aiItem(a) {
+  return h('li', {class: 'ai-record', id: anchor('ai', a.id), 'aria-labelledby': `${anchor('ai', a.id)}-h`},
+    h('h4', {id: `${anchor('ai', a.id)}-h`}, code(a.id), ' ', a.tool, demoMark(a)),
+    dl([['Model', [a.model, a.modelId ? [' (', code(a.modelId), ')'] : null]], ['Version note', a.versionNote], ['Date', a.date], ['Mode', a.mode], ['Tasks', textList(a.tasks)], ['Inputs', textList(a.inputs)], ['Outputs', textList(a.outputs)],
+      ['Human decision', a.humanDecision || noneText('not recorded')]]));
+}
+
+function reviewItem(r) {
+  return h('li', {class: 'review', id: anchor('review', r.id), 'data-independent': String(Boolean(r.independent)), 'aria-labelledby': `${anchor('review', r.id)}-h`},
+    h('h4', {id: `${anchor('review', r.id)}-h`}, code(r.id), ' ', chip(r.independent ? 'Independent' : 'Not independent', r.independent ? 'ok' : 'warn'), demoMark(r)),
+    dl([['Date', r.date], ['Subject', r.subject], ['Reviewer kind', kindWord(r.reviewerKind)], ['Reviewer', r.reviewer], ['Independent', r.independent ? 'Yes' : 'No'], ['What was independent', r.independence],
+      ['Scope', r.scope], ['Outcome', r.outcome], ['Record', r.record ? code(r.record) : null]]));
+}
+
+function renderQuality(ctx) {
+  const {db} = ctx, o = overview(db), q = o.quality, standards = standardsView(db), t = traceability(db);
+  const view = h('section', {id: 'view-quality', class: 'view', 'aria-labelledby': 'h-quality', hidden: true}, h('h2', {id: 'h-quality', tabindex: '-1'}, VIEWS.quality));
+
+  view.append(h('div', {class: 'notice', id: 'q-frame'}, h('p', null,
+    'This register records which requirements of reference standards the project has implemented and what was checked, with the evidence for each. It is orientation for the work. It makes no statement of conformity with any standard, no certification and no independent validation; a status shown here reaches only as far as the records behind it support.')));
+  if (DEMO) view.append(h('div', {class: 'notice notice-warn', role: 'note'}, h('p', null, 'Demo: every standard, requirement, person, AI record and review on this page is invented. Nothing here describes the real project.')));
+
+  view.append(section('q-summary', 'Summary', dl([
+    ['Standards in the register', `${q.standards} standards with ${q.requirementsOfStandards} requirements`],
+    ['Requirements shown as met', `${q.met} of ${q.requirementsOfStandards} (including those independently reviewed)`],
+    ['Statuses the records do not support', q.unsupported.length ? h('span', null, `${q.unsupported.length}: `, joined(q.unsupported, id => recordLink(db, 'standardRequirement', id))) : '0'],
+    ['Project requirements verified', `${q.verified} of ${q.projectRequirements}`],
+    ['Traceability gaps', String(t.gaps.length)], ['Broken references', String(t.broken.length)]], 'facts facts-summary')));
+
+  view.append(registerSection(db, standards), projectRequirementsSection(db), traceabilitySection(db));
+
+  view.append(section('q-people', 'Contributions of people',
+    h('p', {class: 'small'}, 'Roles use the CRediT vocabulary. Until a contributor confirms them they are proposals, and they are marked as such.'),
+    db.people.length ? h('ul', {class: 'cards'}, db.people.map(p => personItem(db, p))) : none('No contributor is recorded yet.')));
+
+  view.append(h('section', {class: 'block block-ai', 'aria-labelledby': 'q-ai'}, h('h3', {id: 'q-ai'}, 'AI assistance (recorded separately from people)'),
+    h('p', null, 'An AI tool is not an author and not a contributor. These records disclose what an assistant did, from which inputs, with which outputs, and what a person decided about it. They are not credit.'),
+    db.aiAssistance.length ? h('ul', {class: 'cards'}, db.aiAssistance.map(aiItem)) : none('No AI assistance is recorded.')));
+
+  const byLink = ids => joined(ids || [], id => recordLink(db, db.aiAssistance.some(a => a.id === id) ? 'ai' : 'person', id));
+  view.append(section('q-class', 'Classification of the work',
+    h('p', {class: 'small'}, 'Each part of the work is sorted into human conception, AI proposal, implementation or empirical validation, with how far it was checked.'),
+    db.classification.length ? tableWrap('Classification of the work', h('table', {class: 'data'},
+      h('thead', null, h('tr', null, ['Part', 'Kind', 'By', 'How far it was checked'].map(x => h('th', {scope: 'col'}, x)))),
+      h('tbody', null, db.classification.map(c => h('tr', null, h('th', {scope: 'row'}, c.part, demoMark(c)), h('td', null, c.kind), h('td', null, byLink(c.by)), h('td', null, c.validated || noneText('not recorded'))))))) : none('No classification is recorded.')));
+
+  const reviews = [...db.reviews.values()];
+  view.append(section('q-reviews', 'Reviews',
+    h('p', {class: 'small'}, 'A review is independent only if a named person who did not do the work made it. A second AI assistant is a second check, not an independent review.'),
+    reviews.length ? h('ul', {class: 'cards'}, reviews.map(reviewItem)) : none('No review is recorded yet.')));
+  return view;
+}
+
 // ---- view: presentation ------------------------------------------------------------------------------------------
 
 async function loadLimits(db) {
@@ -475,6 +692,16 @@ async function loadLimits(db) {
   } catch { return {path, items: [], failed: true}; }
 }
 
+/** One line about the quality track: what the register supports and what no independent person has reviewed. */
+function qualityLine(db, o, roadmap) {
+  if (!db.standards.length) return null;
+  const reviewed = standardsView(db).reduce((n, s) => n + s.requirements.filter(r => r.effective === 'independently-reviewed').length, 0);
+  const track = roadmap.milestones.filter(m => db.milestones.find(x => x.id === m.id)?.track === 'quality');
+  return h('p', {id: 'p-quality', class: 'quality-line'}, h('strong', null, 'Quality: '),
+    `${o.quality.met} of ${o.quality.requirementsOfStandards} requirements of reference standards are shown as met by evidence that resolves, ${reviewed} of them reviewed by an independent person. This is orientation, not conformity with a standard and not an independent validation. `,
+    h('a', {href: '#quality'}, 'Quality and standards'), track.length ? [' - milestones: ', joined(track, m => [hashLink('ms', m.id, m.id), ` (${milestoneState(m).word})`])] : null, '.');
+}
+
 function renderPresent(ctx, limits) {
   const {db, evaluated} = ctx, o = overview(db), roadmap = o.roadmap;
   const rq = [...db.questions.values()].find(q => q.kind === 'research-question');
@@ -485,7 +712,8 @@ function renderPresent(ctx, limits) {
 
   view.append(section('p-state', 'Current state',
     h('ul', {class: 'plain milestone-summary'}, roadmap.milestones.map(m => h('li', {'data-reached': String(m.reached)}, hashLink('ms', m.id, m.id), ' ', m.title, ': ', chip(milestoneState(m).word, milestoneState(m).tone), ' ', criteriaSentence(m), '.'))),
-    h('p', {class: 'small'}, 'Computed from evidence. A reached milestone says an investigation was done, not that a hypothesis holds.')));
+    h('p', {class: 'small'}, 'Computed from evidence. A reached milestone says an investigation was done, not that a hypothesis holds.'),
+    qualityLine(db, o, roadmap)));
 
   const counted = db.findings.filter(f => ['run', 'human-judgement'].includes(f.evidenceKind));
   const supported = counted.filter(f => (f.hypotheses || []).some(x => x.verdict === 'supports')), against = counted.filter(f => (f.hypotheses || []).some(x => x.verdict === 'refutes'));
@@ -550,7 +778,7 @@ async function start() {
     const limits = await loadLimits(ctx.db);
     document.getElementById('site-title').textContent = ctx.db.project.workingTitle || ctx.db.project.name || 'Research cockpit';
     resetters.length = 0;
-    main.replaceChildren(renderOverview(ctx), renderMethods(ctx), renderExperiments(ctx), renderChronicle(ctx), renderPresent(ctx, limits));
+    main.replaceChildren(renderOverview(ctx), renderMethods(ctx), renderExperiments(ctx), renderChronicle(ctx), renderQuality(ctx), renderPresent(ctx, limits));
     main.dataset.ready = 'true';
     window.addEventListener('hashchange', () => route());
     route({initial: true});

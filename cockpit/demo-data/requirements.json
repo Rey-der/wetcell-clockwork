@@ -2,6 +2,40 @@
   "schema": "cw/requirements@1",
   "demo": true,
   "note": "Demo data. Not project results.",
-  "qualities": [],
-  "items": []
+  "qualities": [
+    "functional suitability",
+    "reliability"
+  ],
+  "items": [
+    {
+      "id": "DREQ-1",
+      "text": "Demo: the invented widget has a start-up note.",
+      "source": "Demo: an invented brief",
+      "rationale": "Demo: a reader must know how to start it.",
+      "quality": "functional suitability",
+      "relates": [
+        "DH1"
+      ],
+      "verification": [
+        {
+          "ref": "file:README.md"
+        }
+      ],
+      "how": "Demo: the file exists",
+      "demo": true
+    },
+    {
+      "id": "DREQ-2",
+      "text": "Demo: the invented widget answers within an invented time.",
+      "source": "Demo: an invented brief",
+      "rationale": "Demo: a slow answer is felt.",
+      "quality": "reliability",
+      "relates": [
+        "DH2"
+      ],
+      "verification": [],
+      "open": "Demo: the invented widget is not built yet",
+      "demo": true
+    }
+  ]
 }

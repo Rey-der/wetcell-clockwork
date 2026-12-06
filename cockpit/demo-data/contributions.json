@@ -1,9 +1,83 @@
 {
   "schema": "cw/contributions@1",
   "demo": true,
-  "note": "Demo data. Not project results.",
-  "creditRoles": [],
-  "people": [],
-  "aiAssistance": [],
-  "classification": []
+  "note": "Demo data. Not project results. The person and the AI tool are invented.",
+  "creditRoles": [
+    "Conceptualization",
+    "Software"
+  ],
+  "people": [
+    {
+      "id": "DP-1",
+      "handle": "example-person-1",
+      "name": null,
+      "orcid": "https://orcid.org/0000-0002-1825-0097",
+      "affiliation": null,
+      "confirmedByContributor": false,
+      "note": "Demo: an invented person. The ORCID iD is the documented example iD of ORCID, not a real person's.",
+      "roles": [
+        {
+          "role": "Conceptualization",
+          "what": "Demo: the idea of the invented widget.",
+          "basis": "Demo: an invented brief",
+          "evidence": [
+            {
+              "ref": "file:README.md"
+            }
+          ]
+        },
+        {
+          "role": "Project administration",
+          "what": "Demo: priorities of the invented project.",
+          "basis": "Demo: invented instructions",
+          "evidence": []
+        }
+      ],
+      "notRecorded": "Demo: Validation was not recorded; nobody has checked the invented results.",
+      "demo": true
+    }
+  ],
+  "aiAssistance": [
+    {
+      "id": "DAI-1",
+      "date": "2026-02-04",
+      "tool": "Example AI tool 1",
+      "model": "Example model 1",
+      "modelId": null,
+      "versionNote": "Demo: the version was not logged",
+      "mode": "Demo: assistant working in an invented session",
+      "tasks": [
+        "Demo: drafted the invented README",
+        "Demo: wrote an invented test"
+      ],
+      "inputs": [
+        "Demo: an invented brief"
+      ],
+      "outputs": [
+        "README.md"
+      ],
+      "humanDecision": "Demo: none yet: not reviewed by a person",
+      "demo": true
+    }
+  ],
+  "classification": [
+    {
+      "part": "Demo: the idea of the widget",
+      "kind": "human conception",
+      "by": [
+        "DP-1"
+      ],
+      "validated": "Demo: set by the invented person",
+      "demo": true
+    },
+    {
+      "part": "Demo: README and test",
+      "kind": "implementation with AI assistance",
+      "by": [
+        "DAI-1"
+      ],
+      "validated": "Demo: automated tests only; not reviewed by a person",
+      "demo": true
+    }
+  ]
 }

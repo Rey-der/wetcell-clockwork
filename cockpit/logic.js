@@ -117,7 +117,7 @@ export function evaluateRoadmap(db) {
     const waitingFor = (m.dependsOn || []).filter(d => !reached.get(d));
     const isReached = allMet && waitingFor.length === 0;
     reached.set(m.id, isReached);
-    out.push({id: m.id, title: m.title, criteriaVersion: m.criteriaVersion, dependsOn: m.dependsOn || [], criteria, met, total: criteria.length, allMet, waitingFor, reached: isReached, needsRecheck: criteria.some(c => c.needsRecheck)});
+    out.push({id: m.id, title: m.title, track: m.track || 'research', criteriaVersion: m.criteriaVersion, dependsOn: m.dependsOn || [], criteria, met, total: criteria.length, allMet, waitingFor, reached: isReached, needsRecheck: criteria.some(c => c.needsRecheck)});
   }
   return {milestones: out, current: out.find(m => !m.reached)?.id || null};
 }
