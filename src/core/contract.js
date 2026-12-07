@@ -8,6 +8,10 @@
 //                                          consonant splits (harmony.js), optionally restricted by `splits`
 // An arrangement may carry a cost in 0..1: 0 for the forms the author designed, more for forms the engine
 // may fall back on. The cost only enters the score, never the hard rules.
+// An arrangement or a variant option may be marked reserve: true. That is a form the author accepts only where no
+// other form keeps the rules, for example a very reduced one for a tiny box. A candidate that uses a reserve
+// form is considered only if no candidate without one is feasible; so adding a reserve form to a contract
+// changes nothing wherever the contract could already be met.
 //
 // Reading order is checked twice. Here, once per contract: the depth-first order of a tree must not contradict
 // the declared reading order, so the DOM order never has to change. That is necessary, not sufficient: a short
@@ -19,7 +23,9 @@
 // An arrangement and a candidate then have to follow one of the permitted orders as a whole; a mixture of two
 // is not accepted. The DOM order still never changes: under an alternative the parts are shown in another order
 // than the document has them, and the order of focus and of assistive technology stays the document's. An
-// author who permits an alternative says that the section still reads meaningfully that way.
+// author who permits an alternative says that the section still reads meaningfully that way. The engine does not
+// prefer the declared order by itself: whether a form in an alternative order is taken is decided by the cost or
+// the reserve standing its arrangement carries.
 //
 // A contract that passes validateContract is one the solver can handle: ids are plain, every number is finite
 // and inside LIMITS, and the number of candidates is bounded.
@@ -80,7 +86,7 @@ export function allowedSplits(row, profile = {}) {
  * A state says which attribute values the section and the components carry, how wide the gaps are and
  * what the combination costs (0 = the full form, 1 = the most reduced one).
  * @returns {{key: string, options: Record<string, string>, section: string, form: Record<string, string>,
- *            gap: {row: number, column: number}, scale: number, cost: number}[]}
+ *            gap: {row: number, column: number}, scale: number, cost: number, reserve: boolean}[]}
  */
 export function statesOf(contract, arrangement) {
   const dims = contract.variants ?? [], spacing = {row: 16, column: 24, ...contract.spacing};
@@ -104,6 +110,7 @@ export function statesOf(contract, arrangement) {
       options, section: section.join(';') || '-', form,
       gap: {row: spacing.row * scale, column: spacing.column * scale}, scale,
       cost: Math.min(1, cost),
+      reserve: combo.some(([, option]) => option.reserve === true),
     };
   });
 }
@@ -135,6 +142,7 @@ export function validateContract(contract) {
     for (const field of ['gapBefore', 'minInline']) if (c[field] != null && !num(c[field], 0, LIMITS.length)) err(`components: ${c.id} ${field} must be a number from 0 to ${LIMITS.length}`);
   }
   const order = Array.isArray(contract.readingOrder) ? contract.readingOrder : [];
+  if (contract.readingOrder != null && !Array.isArray(contract.readingOrder)) err('readingOrder: must be a list of component ids');
   if (new Set(order).size !== order.length) err('readingOrder: an id is listed twice');
   for (const id of order) if (!ids.has(id)) err(`readingOrder: ${id} is not a component`);
   for (const c of components) if (c?.id && !c.orderFree && !order.includes(c.id)) err(`readingOrder: ${c.id} is missing and not declared orderFree`);
@@ -144,7 +152,8 @@ export function validateContract(contract) {
     const alternatives = contract.alternativeOrders ?? [];
     if (alternatives.length > LIMITS.orders) err(`alternativeOrders: at most ${LIMITS.orders} orders`);
     for (const [i, alt] of alternatives.slice(0, LIMITS.orders).entries()) {
-      const same = Array.isArray(alt) && alt.length === order.length && new Set(alt).size === alt.length && alt.every(id => order.includes(id));
+      // spread first: every() skips the holes of a sparse list, and a hole would leave a component out of the order
+      const same = Array.isArray(alt) && alt.length === order.length && new Set(alt).size === alt.length && [...alt].every(id => order.includes(id));
       if (!same) err(`alternativeOrders: order ${i + 1} must list the components of readingOrder, each once`);
       else if (orders.some(o => o.every((id, k) => id === alt[k]))) err(`alternativeOrders: order ${i + 1} is the reading order or is listed twice`);
       else orders.push(alt);
@@ -167,7 +176,9 @@ export function validateContract(contract) {
       if (o.cost != null && !num(o.cost, 0, 1)) err(`variants: ${dim.id}.${o.id} cost must lie in 0..1`);
       if (o.scale != null && !num(o.scale, LIMITS.scale, 1)) err(`variants: ${dim.id}.${o.id} scale must lie in ${LIMITS.scale}..1`);
       if (o.minInline != null && !num(o.minInline, 0, LIMITS.length)) err(`variants: ${dim.id}.${o.id} minInline must be a number from 0 to ${LIMITS.length}`);
+      if (o.reserve != null && typeof o.reserve !== 'boolean') err(`variants: ${dim.id}.${o.id} reserve must be true or false`);
     }
+    if (options.length && options.every(o => o?.reserve === true)) err(`variants: ${dim.id} has only reserve options; at least one option is not a reserve`);
   }
   const variantsOk = errors.length === beforeVariants;
   for (const field of ['row', 'column']) if (contract.spacing?.[field] != null && !num(contract.spacing[field], 0, LIMITS.length)) err(`spacing: ${field} must be a number from 0 to ${LIMITS.length}`);
@@ -181,6 +192,7 @@ export function validateContract(contract) {
     if (!a || !isId(a.id) || arrangementIds.has(a.id)) { err(`arrangements: every arrangement needs its own id of letters, digits, "_", "." and "-" (${a?.id})`); continue; }
     arrangementIds.add(a.id);
     if (a.cost != null && !num(a.cost, 0, 1)) err(`arrangements: ${a.id} cost must lie in 0..1`);
+    if (a.reserve != null && typeof a.reserve !== 'boolean') err(`arrangements: ${a.id} reserve must be true or false`);
     const before = errors.length;
     nodes = 0;
     checkTree(a.tree, a.id, 1);
@@ -206,6 +218,7 @@ export function validateContract(contract) {
       total += proportions * states;
     }
   }
+  if (arrangements.length && arrangements.every(a => a?.reserve === true)) err('arrangements: every arrangement is a reserve; at least one is not');
   if (total > LIMITS.candidates) err(`arrangements: the contract has ${total} candidates (arrangements x proportions x variant states); at most ${LIMITS.candidates}. Restrict splits or variants`);
   const relaxationIds = new Set();
   if (contract.relaxations != null && !Array.isArray(contract.relaxations)) err('relaxations: must be a list');

@@ -32,7 +32,8 @@ test.describe('engine at the edges', () => {
       expect(twins, `${where}: no measuring copy stays in the page`).toBe(0);
       expect(order, `${where}: the DOM order is the document's`).toEqual(['claim', 'action', 'visual', 'figures', 'support', 'details']);
       expect(picture.overlaps, `${where}: no two parts overlap`).toEqual([]);
-      expect(picture.inversions, `${where}: the parts are read in the declared order`).toEqual([]);
+      expect(picture.orderIndex, `${where}: the parts are read in the declared order`).toBe(0);
+      expect(result.geometry.orderIndex, `${where}: and that is the order the solver predicted`).toBe(0);
       expect(result.candidate, `${where}: something is shown, if only the fallback`).not.toBeNull();
       for (const [id, item] of Object.entries(result.geometry.items)) {
         const real = picture.parts[id].rect;

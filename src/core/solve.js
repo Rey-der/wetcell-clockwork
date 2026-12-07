@@ -4,14 +4,17 @@
 //   1. lays every candidate out from the measured needs of its components,
 //   2. removes every candidate that breaks a hard rule (feasibility is never traded for score),
 //   3. scores the rest with the profile and takes the best; ties go to the earlier candidate.
-// If nothing is feasible, the relaxations the contract permits are tried in order. If still nothing is
-// feasible, the result is "unsatisfiable": the declared fallback is returned with its violations named.
+// Candidates that use a form the contract marks as reserve are considered only if no other candidate is feasible.
+// If nothing is feasible, the relaxations the contract permits are tried in order. In every step the reserve
+// comes after the other forms and before the next relaxation: a kept rule counts for more than a preferred
+// form. If still nothing is feasible, the result is "unsatisfiable": the declared fallback is returned with its
+// violations named.
 //
 // The hard rules, each with the tolerance EPS of geometry.js:
 //   inline      every cell is at least one pixel wide and as wide as its component's minimum; nothing overflows its cell
 //   visible     what must be shown of a mandatory component lies inside the visible box, on all four sides
 //   order       the parts, read from the geometry (bands, then columns), come in the declared reading order or,
-//               as a whole, in one of the alternative orders the contract permits (geometry.order says which)
+//               as a whole, in one of the alternative orders the contract permits (geometry.orderIndex says which)
 //   unmeasured  a need the layout depends on is missing or not a number
 // A relaxation can release "visible" for the components it names, and nothing else.
 //
@@ -22,6 +25,7 @@
 // feasible and breaks nothing the best one keeps; then the score does not decide. That is for changes the reader
 // did not ask for (see the adapter). A result that was asked to hold says in "held" whether what it returns is
 // that candidate.
+// A held candidate that uses a reserve form stays on the same terms, also where another form has become feasible.
 //
 // Coordinates are CSS pixels from the start and top edge of the section's border box.
 import {splits as allSplits} from './harmony.js';
@@ -40,7 +44,7 @@ export const needKey = (state, component, width) => `${partKey(state, component)
 
 /**
  * All candidates in a fixed order: arrangements as listed, states as listed, splits by spread.
- * @returns {{index: number, key: string, arrangement: string, tree: any, state: any, splits: string[]}[]}
+ * @returns {{index: number, key: string, arrangement: string, tree: any, state: any, splits: string[], reserve: boolean}[]}
  */
 export function candidates(contract, profile) {
   const out = [];
@@ -50,7 +54,7 @@ export function candidates(contract, profile) {
     for (const choice of choices) combos = combos.flatMap(c => choice.map(s => [...c, s]));
     for (const state of statesOf(contract, arrangement)) {
       for (const chosen of combos) {
-        out.push({index: out.length, key: `${arrangement.id}|${state.key}|${chosen.join(' ') || '-'}`, arrangement: arrangement.id, tree: arrangement.tree, cost: arrangement.cost ?? 0, state, splits: chosen});
+        out.push({index: out.length, key: `${arrangement.id}|${state.key}|${chosen.join(' ') || '-'}`, arrangement: arrangement.id, tree: arrangement.tree, cost: arrangement.cost ?? 0, reserve: arrangement.reserve === true || state.reserve, state, splits: chosen});
       }
     }
   }
@@ -147,7 +151,9 @@ export function solve(contract, profile, environment, needs, previous = null, op
   for (const [i, step] of steps.entries()) {
     const feasible = considered.filter(e => allows(e, step));
     if (!feasible.length) continue;
-    const ranked = feasible.map(e => ({e, score: e.score + stay(e.candidate)})).sort((a, b) => (Math.abs(b.score - a.score) > 1e-9 ? b.score - a.score : a.e.candidate.index - b.e.candidate.index));
+    // Forms kept in reserve come into play only where no other form keeps the rules of this step.
+    const designed = feasible.filter(e => !e.candidate.reserve), pool = designed.length ? designed : feasible;
+    const ranked = pool.map(e => ({e, score: e.score + stay(e.candidate)})).sort((a, b) => (Math.abs(b.score - a.score) > 1e-9 ? b.score - a.score : a.e.candidate.index - b.e.candidate.index));
     // Steps add up: under a later relaxation one candidate may hide more of the released parts than another.
     const best = ranked[0].e, broken = e => e.violations.map(v => `${v.rule}|${v.component}`);
     const held = options.hold ? feasible.find(e => e.candidate.key === options.hold && broken(e).every(b => broken(best).includes(b))) ?? null : null;
@@ -182,7 +188,7 @@ export function solve(contract, profile, environment, needs, previous = null, op
 
   function result(status, e, relaxedIds, feasible) {
     const c = e.candidate;
-    return {status, candidate: {key: c.key, arrangement: c.arrangement, state: c.state.key, options: {...c.state.options}, splits: [...c.splits]},
+    return {status, candidate: {key: c.key, arrangement: c.arrangement, state: c.state.key, options: {...c.state.options}, splits: [...c.splits], reserve: c.reserve},
       score: r5(e.score), goals: e.goals, geometry: e.geometry, violations: e.violations, relaxed: relaxedIds,
       counts: {...counts, feasible}};
   }
@@ -242,7 +248,8 @@ export function solve(contract, profile, environment, needs, previous = null, op
     const items = {};
     for (const item of root.items) items[item.id] = {cell: round(item.cell), box: round(item.box), must: round(item.must)};
     const geometry = {width: r2(box.w), height: r2(height), visible: {w: r2(box.w), h: r2(box.h)}, frame: {...frame}, items, grid: gridOf(root.items, frame, contentW, root.h),
-      order: read.index};   // 0: read in the declared order; n: in the n-th alternative order
+      // 0: read in the declared order; n: in the n-th alternative order; null: in none (a forced fallback: see the violations)
+      orderIndex: read.inversions.length ? null : read.index};
     return {candidate, geometry, violations, score, goals};
 
     function lay(node, w) {

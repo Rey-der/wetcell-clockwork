@@ -322,6 +322,9 @@ test('a contract may permit further reading orders: each lists the same componen
     [c => { c.alternativeOrders = [['title', 'action', 'lead', 'lead']]; }, /order 1 must list the components/],
     [c => { c.alternativeOrders = [['title', 'action', 'lead', 'extra']]; }, /order 1 must list the components/],
     [c => { c.alternativeOrders = ['title']; }, /order 1 must list the components/],
+    [c => { c.alternativeOrders = [[, 'action', 'lead', 'facts']]; }, /order 1 must list the components/],   // a hole in the list
+    [c => { c.alternativeOrders = [['title', 'action', 'lead', null]]; }, /order 1 must list the components/],
+    [c => { c.readingOrder = 'title lead action facts'; }, /readingOrder: must be a list/],
     [c => { c.alternativeOrders = [ACTION_FIRST, [...CONTRACT.readingOrder]]; }, /order 2 is the reading order or is listed twice/],
     [c => { c.alternativeOrders = [ACTION_FIRST, ACTION_FIRST]; }, /order 2 is the reading order or is listed twice/],
     [c => { c.alternativeOrders = [ACTION_FIRST, ...Array(8).fill(['facts', 'action', 'lead', 'title'])]; }, /at most 8 orders/],
@@ -342,16 +345,14 @@ test('an arrangement in an alternative order is taken where the declared order c
   const small = run(380, 300, {contract});
   assert.equal(small.status, 'satisfiable');
   assert.equal(small.candidate.arrangement, 'action-first');
-  assert.equal(small.geometry.order, 1, 'read in the first alternative order');
+  assert.equal(small.geometry.orderIndex, 1, 'read in the first alternative order');
   const rects = Object.fromEntries(Object.entries(small.geometry.items).map(([id, item]) => [id, item.box]));
   assert.deepEqual(readingOrder(rects), ACTION_FIRST);
   assert.deepEqual(small.violations, []);
   // with room, the designed forms win: the alternative costs something and is not needed
   const roomy = run(380, 1400, {contract});
   assert.equal(roomy.candidate.arrangement, 'column');
-  assert.equal(roomy.geometry.order, 0, 'read in the declared order');
-  // a contract without alternatives reads every result in the declared order
-  assert.equal(run(1280, 420).geometry.order, 0);
+  assert.equal(roomy.geometry.orderIndex, 0, 'read in the declared order');
 });
 
 test('a permitted order counts as a whole: a geometry that follows none is still refused, one that follows an alternative is accepted', () => {
@@ -370,7 +371,116 @@ test('a permitted order counts as a whole: a geometry that follows none is still
   assert.equal(validateContract(make([['c', 'a', 'b']])).ok, true);
   assert.equal(other.status, 'unsatisfiable', 'the alternative permits c first, not c between a and b');
   assert.equal(other.violations.filter(v => v.rule === 'order').length, 1);
+  // shown as a fallback all the same, the result does not claim an order it does not follow
+  const forced = solveIt({...make([['c', 'a', 'b']]), fallback: {arrangement: 'x'}});
+  assert.equal(forced.status, 'unsatisfiable');
+  assert.equal(forced.geometry.orderIndex, null);
+  assert.equal(strict.geometry, null, 'without a fallback nothing is shown');
   const permitted = solveIt(make([['c', 'a', 'b'], ['a', 'c', 'b']]));
   assert.equal(permitted.status, 'satisfiable');
-  assert.equal(permitted.geometry.order, 2, 'the second alternative is the one the geometry follows');
+  assert.equal(permitted.geometry.orderIndex, 2, 'the second alternative is the one the geometry follows');
+});
+
+// ---- reserve forms -------------------------------------------------------------------------------------------
+
+// A reserve that would win on score if it were an ordinary form: it costs nothing and shows more.
+const withReserve = (change = () => {}) => {
+  const c = clone(CONTRACT);
+  c.alternativeOrders = [ACTION_FIRST];
+  c.variants[0].options.push({id: 'tiny', cost: 0, scale: 0.25, reserve: true});
+  c.arrangements.push({id: 'action-first', cost: 0, reserve: true, tree: {stack: ACTION_FIRST}});
+  change(c);
+  return c;
+};
+const RESERVE_FRAMES = {...FRAMES, 'density=tiny': {top: 6, right: 10, bottom: 6, left: 10}};
+function runReserve(w, h, contract, {previous = null, options} = {}) {
+  const mins = {}, ch = {};
+  for (const section of Object.keys(RESERVE_FRAMES)) for (const c of contract.components) { const key = partKey({section, form: {}}, c.id); mins[key] = TEXT[c.id].min; ch[key] = TEXT[c.id].ch; }
+  const env = {box: {w, h}, frames: RESERVE_FRAMES, mins, ch}, needs = {};
+  for (const r of requests(contract, DEFAULT_PROFILE, env)) {
+    const t = TEXT[r.component], scale = {'density=tight': 0.8, 'density=tiny': 0.5}[r.section] ?? 1;
+    needs[r.key] = {w: r.width, h: Math.ceil(t.chars * t.ch / r.width) * t.line * scale};
+  }
+  return solve(contract, DEFAULT_PROFILE, env, needs, previous, options);
+}
+
+test('a reserve is marked on the forms that use it, and a contract needs a form that is not a reserve', () => {
+  const contract = withReserve();
+  assert.deepEqual(validateContract(contract), {ok: true, errors: []});
+  const list = candidates(contract, DEFAULT_PROFILE);
+  assert.ok(list.filter(c => c.arrangement === 'action-first' || c.state.options.density === 'tiny').every(c => c.reserve === true));
+  assert.ok(list.filter(c => c.arrangement !== 'action-first' && c.state.options.density !== 'tiny').every(c => c.reserve === false));
+  assert.ok(candidates(CONTRACT, DEFAULT_PROFILE).every(c => c.reserve === false));
+  const cases = [
+    [c => { c.arrangements.at(-1).reserve = 'yes'; }, /action-first reserve must be true or false/],
+    [c => { c.variants[0].options.at(-1).reserve = 1; }, /density.tiny reserve must be true or false/],
+    [c => { for (const a of c.arrangements) a.reserve = true; }, /every arrangement is a reserve/],
+    [c => { for (const o of c.variants[0].options) o.reserve = true; }, /density has only reserve options/],
+  ];
+  for (const [damage, expected] of cases) {
+    const r = validateContract(withReserve(damage));
+    assert.equal(r.ok, false, String(expected));
+    assert.ok(r.errors.some(e => expected.test(e)), `${expected}: ${r.errors.join(' | ')}`);
+  }
+});
+
+test('a reserve changes nothing where the contract can be met without it, and is taken where nothing else keeps the rules', () => {
+  const plain = clone(CONTRACT), contract = withReserve();
+  let same = 0, rescued = 0, wouldWin = 0;
+  for (const w of [300, 380, 520, 700, 900, 1280, 1600]) for (const h of [120, 180, 250, 300, 420, 600, 900, 1400]) {
+    const before = runReserve(w, h, plain), after = runReserve(w, h, contract), where = `${w}x${h}`;
+    if (before.status === 'satisfiable') {
+      same++;
+      assert.equal(after.status, 'satisfiable', where);
+      assert.equal(after.candidate.key, before.candidate.key, `${where}: the same form as without the reserve`);
+      assert.equal(after.candidate.reserve, false, where);
+      assert.equal(after.score, before.score, where);
+      assert.deepEqual(after.geometry, before.geometry, where);
+      // the reserve is feasible here too and would score higher: only its standing keeps it out
+      const free = clone(contract); free.variants[0].options.at(-1).reserve = false; free.arrangements.at(-1).reserve = false;
+      if (runReserve(w, h, free).candidate.key !== before.candidate.key) wouldWin++;
+    } else if (after.status === 'satisfiable') {
+      rescued++;
+      assert.equal(after.candidate.reserve, true, `${where}: only a reserve keeps the rules here`);
+      assert.deepEqual(after.violations, [], where);
+      assert.deepEqual(after.relaxed, [], where);
+    }
+  }
+  assert.ok(same >= 10, `boxes the plain contract can meet: ${same}`);
+  assert.ok(rescued >= 5, `boxes only the reserve can meet: ${rescued}`);
+  assert.ok(wouldWin >= 5, `boxes where the reserve would have won on score: ${wouldWin}`);
+});
+
+test('the reserve comes before a relaxation: a kept rule counts for more than a preferred form', () => {
+  const contract = withReserve(c => { c.relaxations = [{id: 'action-may-wait', release: ['action']}]; });
+  const plain = clone(contract); plain.arrangements.pop(); plain.variants[0].options.pop(); delete plain.alternativeOrders;
+  // a box where the designed forms hide the action
+  const relaxed = runReserve(380, 300, plain);
+  assert.equal(relaxed.status, 'satisfiable-under-alternative-contract');
+  assert.deepEqual(relaxed.relaxed, ['action-may-wait']);
+  const kept = runReserve(380, 300, contract);
+  assert.equal(kept.status, 'satisfiable', 'the reserve shows the action: nothing is released');
+  assert.deepEqual(kept.relaxed, []);
+  assert.equal(kept.candidate.reserve, true);
+  // where only the reserve shows the title and nothing shows the action, the relaxation is used with the reserve
+  const low = runReserve(380, 80, contract);
+  assert.equal(low.status, 'satisfiable-under-alternative-contract');
+  assert.deepEqual(low.relaxed, ['action-may-wait']);
+  assert.equal(low.candidate.reserve, true);
+  // inside a relaxed step the designed forms come first too: here both a designed form and the reserve show the title
+  const noShortcut = clone(contract); noShortcut.arrangements.pop(); delete noShortcut.alternativeOrders;
+  const both = runReserve(380, 150, noShortcut);
+  assert.equal(both.status, 'satisfiable-under-alternative-contract');
+  assert.equal(both.candidate.reserve, false);
+  assert.equal(both.candidate.options.density, 'tight');
+});
+
+test('a held reserve stays while it is feasible, and gives way to the other forms when the choice is free again', () => {
+  const contract = withReserve(), small = runReserve(380, 300, contract);
+  assert.equal(small.candidate.reserve, true);
+  const held = runReserve(380, 1400, contract, {previous: small.candidate, options: {hold: small.candidate.key}});
+  assert.equal(held.held, true, 'nobody asked: what is shown stays, it breaks no rule');
+  assert.equal(held.candidate.key, small.candidate.key);
+  const free = runReserve(380, 1400, contract, {previous: small.candidate});
+  assert.equal(free.candidate.reserve, false, 'asked again, the designed forms come first, whatever was shown before');
 });

@@ -209,7 +209,8 @@ test.describe('alternative reading orders on the page', () => {
     const small = await start(page, contract);
     expect(small.status).toBe('satisfiable');
     expect(small.candidate.arrangement, 'in the declared order c lies below the visible box').toBe('c-first');
-    expect(small.geometry.order).toBe(1);
+    expect(small.geometry.orderIndex).toBe(1);
+    expect(small.check.orderIndex, 'the page follows the order the solver predicted').toBe(1);
     expect(small.check.ok).toBe(true);
     expect(small.check.order).toEqual(['a', 'c', 'b']);
     expect(small.check.inversions).toEqual([]);
@@ -222,7 +223,8 @@ test.describe('alternative reading orders on the page', () => {
     await settle(page);
     const roomy = await page.evaluate(() => window.engine.result);
     expect(roomy.candidate.arrangement).toBe('column');
-    expect(roomy.geometry.order).toBe(0);
+    expect(roomy.geometry.orderIndex).toBe(0);
+    expect(roomy.check.orderIndex).toBe(0);
     expect(roomy.check.order).toEqual(['a', 'b', 'c']);
     // off: nothing of the alternative stays
     await page.evaluate(() => window.engine.off());
@@ -239,9 +241,11 @@ test.describe('alternative reading orders on the page', () => {
     expect(strict.order).toEqual(['c', 'a', 'b']);
     expect(strict.inversions.length).toBeGreaterThan(0);
     expect(strict.ok).toBe(false);
+    expect(strict.orderIndex, 'no permitted order is followed').toBeNull();
     const permitted = await read({...base, alternativeOrders: [['c', 'a', 'b']], arrangements: column});
     expect(permitted.inversions).toEqual([]);
     expect(permitted.ok).toBe(true);
+    expect(permitted.orderIndex).toBe(1);
     const other = await read({...base, alternativeOrders: [['a', 'c', 'b']], arrangements: column});
     expect(other.inversions, 'another alternative does not excuse this order').toEqual([['a', 'c']]);
     expect(other.ok).toBe(false);

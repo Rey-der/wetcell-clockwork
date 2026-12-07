@@ -299,7 +299,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
   function inspect(released = new Set()) {
     const env = environment(), origin = section.getBoundingClientRect();
     const relative = r => ({x: round(r.left - origin.left), y: round(r.top - origin.top), w: round(r.width), h: round(r.height)});
-    const out = {viewport: env.viewport, insets: env.insets, box: env.box, height: round(origin.height), parts: {}, overlaps: [], order: [], inversions: [], ok: true};
+    const out = {viewport: env.viewport, insets: env.insets, box: env.box, height: round(origin.height), parts: {}, overlaps: [], order: [], orderIndex: 0, inversions: [], ok: true};
     for (const [id, el] of parts) {
       const c = byId.get(id), rect = relative(el.getBoundingClientRect());
       const must = relative(((c.mustShow && el.querySelector(c.mustShow)) || el).getBoundingClientRect());
@@ -315,7 +315,9 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     }
     const shown = Object.fromEntries(ids.filter(id => out.parts[id].rect.w > 0 && out.parts[id].rect.h > 0).map(id => [id, out.parts[id].rect]));
     out.order = readingOrder(shown, {rtl: view.getComputedStyle(section).direction === 'rtl'});
-    out.inversions = nearestOrder(ordersOf(contract), out.order).inversions;   // against the permitted order it follows best
+    // Against the permitted orders, not against the one the solver predicted: every one of them is an order the author accepts.
+    const read = nearestOrder(ordersOf(contract), out.order);
+    out.inversions = read.inversions; out.orderIndex = read.inversions.length ? null : read.index;
     if (out.inversions.length) out.ok = false;
     return out;
   }
