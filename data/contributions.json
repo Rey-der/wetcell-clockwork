@@ -205,6 +205,53 @@
        "a report with three defects, two weaknesses, gaps in the tests and two notes; summarised in research/sources/2026-12-07-quiet-start-second-check.md"
      ],
      "humanDecision": "none: the report was read and acted on by AI-014, not by a person"
+   },
+   {
+     "id": "AI-016",
+     "date": "2026-12-07",
+     "tool": "Claude Code",
+     "model": "Claude Fable 5.2",
+     "modelId": "claude-fable-5-2",
+     "versionNote": "as named by the tool",
+     "mode": "coding assistant working in the repository at the owner's request (the system should also work at extremely small and at very wide windows)",
+     "tasks": [
+       "measure the engine at very small and very wide windows on its demo page and on the local website trial",
+       "design and implement reserve forms and alternative reading orders",
+       "write their tests and run mutants against them",
+       "repair the findings of the second check (RV-004)"
+     ],
+     "inputs": [
+       "the repository",
+       "the local website trial outside the repository (its measurements, not its content)",
+       "the two reports of AI-017"
+     ],
+     "outputs": [
+       "src/core/contract.js, src/core/solve.js, src/core/geometry.js, src/dom/adapter.js",
+       "tests/unit/engine-core.test.js, tests/unit/harmony-geometry.test.js, tests/browser/engine-adapter.spec.js, tests/browser/engine-edges.spec.js",
+       "research/sources/2026-12-07-edges-second-check.md",
+       "the records of this change in data/"
+     ],
+     "humanDecision": "the owner asked for very small and very wide windows; the two additions to the contract and their rules are the assistant's design and have not been reviewed by a person"
+   },
+   {
+     "id": "AI-017",
+     "date": "2026-12-07",
+     "tool": "Claude Code sub-agent",
+     "model": "Claude Opus (alias 'opus')",
+     "modelId": null,
+     "versionNote": "the exact version behind the alias was not logged",
+     "mode": "sub-agent briefed by the coordinating assistant in two rounds; could read and run the code, not change the repository, and ran no browser tests",
+     "tasks": [
+       "attack commit c9aede5 (alternative reading orders) along seven questions",
+       "attack commit b514076 (the repairs and the reserve forms) along five questions"
+     ],
+     "inputs": [
+       "the two commits, the claims to attack in a few sentences"
+     ],
+     "outputs": [
+       "two reports with findings and reproductions; summarised in research/sources/2026-12-07-edges-second-check.md"
+     ],
+     "humanDecision": "none: the reports were read and acted on by AI-016, not by a person"
    }
   ],
   "classification": [
@@ -215,6 +262,7 @@
     {"part": "State of the art, novelty analysis, bibliography, source records", "kind": "AI-assisted literature work at abstract level", "by": ["AI-002", "AI-003", "AI-004", "AI-007"], "validated": "20 of 163 entries re-checked by a second assistant; not yet reviewed by a person"},
     {"part": "Engine: contract and profile formats, solver, browser adapter, demo architecture A3", "kind": "implementation with AI assistance", "by": ["AI-010", "AI-011"], "validated": "automated unit and browser tests; one second check by another AI assistant, whose findings were repaired (RV-002); weights set by hand by the assistant; not yet reviewed by a person"},
     {"part": "Feasibility analysis of UX principles as formal terms, with its source record and bibliography entries", "kind": "AI proposal within the owner's frame", "by": ["AI-012", "AI-013"], "validated": "references checked at primary records by two sub-agents, bibliographic records fetched a second time; contents read at the level the source record states; not yet reviewed by a person"},
-    {"part": "Quiet start of the engine (mount option quiet, solver option hold, the helper renderHeld)", "kind": "AI proposal within the owner's frame", "by": ["AI-014", "AI-015"], "validated": "automated tests and mutants; a second AI check with three defects found and repaired; measured on one private page in one browser; not yet reviewed by a person"}
+    {"part": "Quiet start of the engine (mount option quiet, solver option hold, the helper renderHeld)", "kind": "AI proposal within the owner's frame", "by": ["AI-014", "AI-015"], "validated": "automated tests and mutants; a second AI check with three defects found and repaired; measured on one private page in one browser; not yet reviewed by a person"},
+    {"part": "Reserve forms and alternative reading orders of a contract", "kind": "AI proposal within the owner's frame", "by": ["AI-016", "AI-017"], "validated": "automated tests and mutants; a second AI check in two rounds, its findings repaired; tried on one private page in one browser; not yet reviewed by a person"}
   ]
 }
