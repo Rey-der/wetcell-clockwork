@@ -17,6 +17,9 @@
 // Statuses: satisfiable, satisfiable-under-alternative-contract, unsatisfiable, and exhausted (candidates
 // satisfy the rules, but all of them are in options.exclude). A result with a candidate always has a geometry.
 //
+// options.hold names the candidate that is on the page. It stays if it is feasible where the best candidates are
+// feasible; then the score does not decide. That is for changes the reader did not ask for (see the adapter).
+//
 // Coordinates are CSS pixels from the start and top edge of the section's border box.
 import {splits as allSplits} from './harmony.js';
 import {EPS, measureWidth, outside, overlapArea, readingOrder, inversions} from './geometry.js';
@@ -116,7 +119,11 @@ export function requests(contract, profile, environment) {
  * @param {Record<string, {w: number, h: number, overflow?: boolean, must?: {x: number, y: number, w: number, h: number}, lines?: number, lastLine?: number}>} needs by needKey;
  *        lines and lastLine (length of the last line relative to the longest) are given for parts whose line breaks matter
  * @param {{key: string, arrangement: string, state: string}|null} [previous] the candidate that is shown now
- * @param {{exclude?: Set<string>}} [options] candidate keys that failed verification on the rendered result
+ * @param {{exclude?: Set<string>, hold?: string|null}} [options]
+ *        exclude: candidate keys that failed verification on the rendered result;
+ *        hold: the key of the candidate that is on the page and should stay there. It is returned, whatever its
+ *        score, if it is among the feasible candidates of the first step that has any. It never beats a candidate
+ *        that keeps more rules: a held candidate that needs a relaxation others do not need is not held.
  */
 export function solve(contract, profile, environment, needs, previous = null, options = {}) {
   const ctx = context(contract, profile, environment), all = candidates(contract, profile), exclude = options.exclude ?? new Set();
@@ -137,8 +144,10 @@ export function solve(contract, profile, environment, needs, previous = null, op
     const feasible = considered.filter(e => allows(e, step));
     if (!feasible.length) continue;
     const ranked = feasible.map(e => ({e, score: e.score + stay(e.candidate)})).sort((a, b) => (Math.abs(b.score - a.score) > 1e-9 ? b.score - a.score : a.e.candidate.index - b.e.candidate.index));
-    const out = result(i === 0 ? 'satisfiable' : 'satisfiable-under-alternative-contract', ranked[0].e, step.relaxed, feasible.length);
+    const held = options.hold ? feasible.find(e => e.candidate.key === options.hold) ?? null : null;
+    const out = result(i === 0 ? 'satisfiable' : 'satisfiable-under-alternative-contract', held ?? ranked[0].e, step.relaxed, feasible.length);
     out.ranking = ranked.slice(0, 5).map(r => ({key: r.e.candidate.key, score: r5(r.score), goals: r.e.goals}));
+    if (options.hold) out.held = Boolean(held);   // asked to hold: whether what was shown could stay
     return out;
   }
   // Candidates satisfy the rules, but every one of them is excluded: that is not "unsatisfiable".

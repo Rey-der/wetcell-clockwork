@@ -14,7 +14,22 @@
 // If anything fails, the page's own CSS is restored and the result says so (status "error").
 //
 // Statuses beyond those of the solver: "unverified" (no candidate passed the check of the rendered page: the
-// page's own CSS is shown), "not-rendered" (the section has no width), "error".
+// page's own CSS is shown), "not-rendered" (the section has no width), "error", and "kept" (quiet start only:
+// the page's own layout keeps the rules and was left as the reader saw it).
+//
+// Quiet start (option quiet, off by default). An engine that writes after the reader has seen the page moves
+// what they are reading. With quiet set, a run nobody asked for changes as little as the rules allow once a
+// paint is on record:
+//   - nothing of the engine is shown and the page's own layout keeps the hard rules: it stays (status "kept",
+//     nothing is measured or solved);
+//   - nothing of the engine is shown and the page's own layout breaks a rule: the engine chooses as usual. That
+//     move is a repair;
+//   - an arrangement of the engine is shown: it stays while it is feasible (options.hold of the solver), so that
+//     fonts that arrive late or a scrollbar do not exchange it.
+// A run is asked for when the reader resizes the window or the page calls refresh(); then, and before the first
+// paint, the engine chooses freely. The price: what is shown at a given size now depends on whether the engine
+// ran before the first paint. Runs that are compared with each other (a study, a visual test) leave quiet off.
+// The paint record does not say that this section was on the screen, only that the page was.
 //
 // Limits of the measurement. A twin is a copy of the section next to it, holding copies of the components at
 // the widths asked for. Author CSS that sizes a component by where it stands among its siblings (:first-child,
@@ -37,10 +52,12 @@ import {validateContract, validateProfile, DEFAULT_PROFILE, RENDER_TOLERANCE, st
 const round = v => Math.round(v * 100) / 100;
 
 /**
- * @param {{contract: object, profile?: object, root?: Document, onResult?: (result: object) => void}} setup
+ * @param {{contract: object, profile?: object, root?: Document, onResult?: (result: object) => void, quiet?: boolean|(() => boolean)}} setup
+ *        quiet: true for the quiet start described above; a function is asked instead of the paint record
+ *        whether the reader has seen the page (a page that hides the section until the engine ran knows better)
  * @returns {{on(): void, off(): void, refresh(): void, inspect(): object, destroy(): void, readonly active: boolean, readonly result: object|null}}
  */
-export function mount({contract, profile = DEFAULT_PROFILE, root = document, onResult = () => {}}) {
+export function mount({contract, profile = DEFAULT_PROFILE, root = document, onResult = () => {}, quiet = false}) {
   const checked = validateContract(contract), checkedProfile = validateProfile(profile);
   if (!checked.ok) throw new Error(`contract ${contract?.id ?? ''} is not valid: ${checked.errors.join('; ')}`);
   if (!checkedProfile.ok) throw new Error(`profile is not valid: ${checkedProfile.errors.join('; ')}`);
@@ -65,7 +82,11 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
   const states = new Map();   // every state the contract allows, by key
   for (const a of contract.arrangements) for (const s of statesOf(contract, a)) states.set(s.key, s);
 
-  let active = false, sequence = 0, last = null, lastRunKey = '', frameRequest = 0, ownRuns = 0, fontsEpoch = 0, forget = false;
+  let active = false, sequence = 0, last = null, lastRunKey = '', frameRequest = 0, ownRuns = 0, fontsEpoch = 0, forget = false, asked = false;
+  // Whether the reader has seen the page. Where the browser keeps no record of paints the answer is yes: a quiet
+  // start does not move a page on a guess.
+  const paintsRecorded = Boolean(view.PerformanceObserver?.supportedEntryTypes?.includes('paint'));
+  const seen = typeof quiet === 'function' ? () => Boolean(quiet()) : () => !paintsRecorded || view.performance.getEntriesByType('paint').length > 0;
   let cache = {key: '', base: null, needs: {}};
   const rejected = new Set(), savedStyle = new Map(), savedAttributes = new Map(), hadStyle = new Map();
 
@@ -284,15 +305,24 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     return out;
   }
 
+  /** The page's own layout as it is rendered: the check of inspect, and no part wider than its box. */
+  function ownLayout() {
+    const check = inspect();
+    const spills = [...parts].filter(([, el]) => el.scrollWidth - el.clientWidth > 1).map(([id]) => id);
+    const missing = [...parts.keys()].filter(id => byId.get(id).mandatory && !(check.parts[id].rect.w > 0 && check.parts[id].rect.h > 0));
+    return {check, ok: check.ok && !spills.length && !missing.length};
+  }
+
   // ---- the loop ----------------------------------------------------------------------------------------------
 
-  function run(force = false) {
+  /** @param {boolean} force run although the surroundings are the same  @param {boolean} free somebody asked for this run */
+  function run(force = false, free = false) {
     if (!active) return;
     const env = environment();
     if (!force && env.runKey === lastRunKey) return;
     const started = view.performance.now();
     let outcome;
-    try { outcome = attempt(env); }
+    try { outcome = attempt(env, free); }
     catch (error) {
       // whatever went wrong, the page gets its own CSS back and the result says what happened
       try { baseline('error'); } catch { /* the section is gone: nothing left to restore */ }
@@ -306,10 +336,17 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     onResult(last);
   }
 
-  function attempt(first) {
+  function attempt(first, free = false) {
     let env = first, forCore = null, measureMs = 0, measuredNow = 0, result, check = null, tries = 0, settled = false, chased = false;
     if (env.runKey !== lastRunKey) rejected.clear();
     if (!(env.box.w > 0)) { baseline('not-rendered'); return {result: {status: 'not-rendered', candidate: null, geometry: null, violations: [], relaxed: []}, check, env, measureMs, measuredNow}; }
+    // Quiet start: nobody asked for this run and the reader has seen the page.
+    const gentle = Boolean(quiet) && !free && seen();
+    if (gentle && !last?.candidate) {
+      const own = ownLayout();   // nothing of the engine is on the page: this reads the page's own layout
+      if (own.ok) { baseline('kept'); return {result: {status: 'kept', candidate: null, geometry: null, violations: [], relaxed: []}, check: own.check, env, measureMs, measuredNow}; }
+    }
+    const hold = gentle && last?.candidate ? last.candidate.key : null;
     const prepare = () => {
       const started = view.performance.now();
       if (env.cacheKey !== cache.key) cache = {key: env.cacheKey, base: null, needs: {}};
@@ -325,9 +362,9 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     // first choice was made on other measurements, so it gets no advantage: the result at load does not depend on timing.
     const previous = last?.candidate && !forget ? {key: last.candidate.key, arrangement: last.candidate.arrangement, state: last.candidate.state} : null;
     forget = false;
-    const seen = new Set([env.runKey]);
+    const met = new Set([env.runKey]);
     for (;;) {
-      result = solve(contract, profile, forCore, cache.needs, previous, {exclude: rejected});
+      result = solve(contract, profile, forCore, cache.needs, previous, {exclude: rejected, hold});
       if (!result.candidate) {
         // nothing to show: either the contract cannot be met here and no fallback can be laid out, or the page contradicted every candidate
         if (result.status === 'exhausted') result = {...result, status: 'unverified'};
@@ -338,8 +375,8 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
       if (!settled) {
         const now = environment();
         if (now.runKey !== env.runKey) {   // the write changed the surroundings: a scrollbar came or went
-          const chase = seen.has(now.runKey) || seen.size >= 3;
-          seen.add(now.runKey);
+          const chase = met.has(now.runKey) || met.size >= 3;
+          met.add(now.runKey);
           if (chase) { settled = true; chased = true; }
           if (!chase || now.box.w < env.box.w) { env = now; rejected.clear(); tries = 0; prepare(); continue; }
         }
@@ -350,14 +387,14 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
       rejected.add(result.candidate.key);   // the page disagreed with the prediction: this candidate is out here
       if (++tries >= 4) { baseline('unverified'); result = {...result, status: 'unverified', candidate: null, geometry: null}; break; }   // check stays: it says what the page contradicted
     }
-    return {result, check, env, measureMs, measuredNow, own: {shifts: seen.size - 1, chase: chased}};
+    return {result, check, env, measureMs, measuredNow, own: {shifts: met.size - 1, chase: chased}};
   }
 
   function schedule() {
     if (frameRequest || !active) return;
-    frameRequest = view.requestAnimationFrame(() => { frameRequest = 0; run(); });
+    frameRequest = view.requestAnimationFrame(() => { frameRequest = 0; const free = asked; asked = false; run(false, free); });
   }
-  const onResize = () => { ownRuns = 0; schedule(); };
+  const onResize = () => { ownRuns = 0; asked = true; schedule(); };   // the reader changed the window: a new choice is expected
   // A change of the surroundings that is not a window resize (a scrollbar that appears, a cover that changes):
   // followed a few times, then left alone until the next real resize, so that two states cannot chase each other.
   const observer = new view.ResizeObserver(() => { if (ownRuns++ < 3) schedule(); });
@@ -371,7 +408,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
   return {
     on() { if (active) return; active = true; lastRunKey = ''; run(true); },
     off() { if (!active) return; active = false; clear(); last = null; lastRunKey = ''; },
-    refresh() { cache = {key: '', base: null, needs: {}}; run(true); },
+    refresh() { cache = {key: '', base: null, needs: {}}; run(true, true); },   // the page asks for a new choice
     inspect: () => inspect(),
     destroy() {
       this.off(); observer.disconnect(); view.removeEventListener('resize', onResize); view.removeEventListener('load', onFonts);

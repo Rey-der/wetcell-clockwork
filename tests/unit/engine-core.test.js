@@ -195,6 +195,40 @@ test('the arrangement that is shown keeps a small advantage, and a candidate tha
   assert.equal(without.status, 'satisfiable');
 });
 
+test('a held candidate stays while it is feasible, whatever its score, and the result says so', () => {
+  const free = run(1280, 420);
+  assert.ok(!('held' in free), 'nobody asked to hold: the result is as before');
+  const second = free.ranking[1].key;
+  const kept = run(1280, 420, {options: {hold: second}});
+  assert.equal(kept.candidate.key, second);
+  assert.equal(kept.held, true);
+  assert.equal(kept.status, 'satisfiable');
+  assert.ok(kept.score <= free.score, 'the held candidate is not better than the best one');
+  assert.deepEqual(kept.ranking, free.ranking, 'the ranking still says what the best would have been');
+  assert.deepEqual(run(1280, 420, {options: {hold: free.candidate.key}}).candidate, free.candidate);
+  const failed = run(1280, 420, {options: {hold: second, exclude: new Set([second])}});
+  assert.deepEqual([failed.candidate.key, failed.held], [free.candidate.key, false], 'a candidate the page contradicted is not held');
+  const unknown = run(1280, 420, {options: {hold: 'no such key'}});
+  assert.deepEqual([unknown.candidate.key, unknown.held], [free.candidate.key, false]);
+});
+
+test('a held candidate that breaks a rule gives way, also when a relaxation would let it pass and others need none', () => {
+  const profile = {...DEFAULT_PROFILE, weights: {visible: 0, fit: 0, measure: 0, wrap: 0, balance: 0, fill: 0, comfort: 10}};
+  const roomy = run(700, 2000, {profile}), flat = run(700, 250, {profile});
+  assert.equal(roomy.candidate.options.density, 'full');
+  const held = run(700, 250, {profile, options: {hold: roomy.candidate.key}});
+  assert.deepEqual([held.candidate.key, held.held], [flat.candidate.key, false], 'the full form hides the action here: it does not stay');
+  const contract = {...clone(CONTRACT), relaxations: [{id: 'action-may-scroll', release: ['action']}]};
+  const lenient = run(700, 250, {profile, contract, options: {hold: roomy.candidate.key}});
+  assert.deepEqual([lenient.status, lenient.candidate.key, lenient.held], ['satisfiable', flat.candidate.key, false], 'others keep every rule: the relaxation is not used to hold');
+  // where every candidate needs the relaxation, the held one may stay
+  const relaxed = run(360, 250, {contract});
+  assert.equal(relaxed.status, 'satisfiable-under-alternative-contract');
+  assert.ok(relaxed.ranking.length > 1, 'the case needs a second candidate under the relaxation');
+  const stays = run(360, 250, {contract, options: {hold: relaxed.ranking[1].key}});
+  assert.deepEqual([stays.status, stays.candidate.key, stays.held], ['satisfiable-under-alternative-contract', relaxed.ranking[1].key, true]);
+});
+
 test('the grid of a result reproduces its cells: tracks add up, and every part spans exactly its cell', () => {
   for (const [w, h] of [[1280, 420], [700, 330], [380, 1400], [1920, 600]]) {
     const r = run(w, h), g = r.geometry.grid, frame = r.geometry.frame;
