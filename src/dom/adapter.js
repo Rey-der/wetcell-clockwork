@@ -34,11 +34,11 @@
 // paints arrives a few frames after the paint, and an engine that trusted it moved pages in exactly those frames
 // (measured, 7 Dec 2026). So a quiet start does not guess. The page counts as seen unless it is known not to be:
 //   - the document is hidden (a background tab, a prerendered page), or
-//   - the page carries the frame mark (mark.js) and no frame has been produced yet, or
 //   - quiet is a function and says so (it is asked at every such run; an answer that fails counts as seen).
-// Without the mark a quiet engine therefore only repairs at the start and shows its own choice after a resize.
-// With the mark and a script that is loaded before the first frame it chooses freely first and is quiet afterwards.
-// What stays unknown: a frame says that the page was shown, not that this section was on the screen.
+// With quiet: true an engine therefore only repairs at the start and shows its own choice after a resize. A page
+// that loads the engine so that the browser holds the first frame back for it knows that nothing was shown yet and
+// says so through the function (seen.js has the pattern): then the engine chooses freely first and is quiet afterwards.
+// What stays unknown: that the page was shown does not say that this section was on the screen.
 // A change of the section's width that is not a window resize (a sidebar the reader opens) counts as not asked
 // for: the arrangement stays while it is feasible. A page that wants a new choice there calls refresh().
 //
@@ -59,7 +59,6 @@
 //   lines: true or a selector (the line breaks of the component, or of that descendant, matter: the number of
 //   lines and the length of the last one are measured).
 import {validateContract, validateProfile, DEFAULT_PROFILE, RENDER_TOLERANCE, statesOf, requests, solve, partKey, overlapArea, outside, readingOrder, inversions} from '../core/index.js';
-import {FRAME_ATTRIBUTE} from './mark.js';
 
 const round = v => Math.round(v * 100) / 100;
 
@@ -98,7 +97,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
   // Whether the reader has seen the page: yes, unless it is known not to be (see the header). A quiet start does
   // not move a page on a guess, so an answer of the page that fails counts as yes too.
   const seen = typeof quiet === 'function' ? () => { try { return Boolean(quiet()); } catch { return true; } }
-    : () => root.visibilityState !== 'hidden' && root.documentElement.getAttribute(FRAME_ATTRIBUTE) !== '0';
+    : () => root.visibilityState !== 'hidden';
   let cache = {key: '', base: null, needs: {}};
   const rejected = new Set(), savedStyle = new Map(), savedAttributes = new Map(), hadStyle = new Map();
 

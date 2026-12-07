@@ -78,28 +78,48 @@ test.describe('quiet start', () => {
     expect(status).toBe('kept');
   });
 
-  test('the frame mark tells the engine that nothing was shown yet: free before the first frame, quiet after it', async ({page}) => {
-    await open(page, {html: FITS + BAR(20)});
+  test('a document that is hidden counts as unseen: the engine chooses, nobody is looking', async ({page}) => {
+    await open(page, {html: FITS});
     await settle(page);
-    const contract = contractOf(['a'], {selectors: {covers: ['#bar']}, arrangements: COSTLY_ROW});
-    // the mark as a page carries it in its head, and the engine started in the same task: no frame in between
-    const first = await page.evaluate(({contract, weights}) => {
-      new Function(window.cw.FRAME_MARK)();
-      window.markAtStart = document.documentElement.getAttribute(window.cw.FRAME_ATTRIBUTE);
-      window.engine = window.cw.mount({contract, profile: {...window.cw.DEFAULT_PROFILE, weights}, quiet: true});
-      window.engine.on();
-      return window.engine.result;
-    }, {contract, weights: PREFER_STACK});
-    expect(await page.evaluate(() => window.markAtStart)).toBe('0');
-    expect([first.status, first.candidate.arrangement], 'unseen: the engine chooses').toEqual(['satisfiable', 'column']);
-    await settle(page);
-    expect(await page.evaluate(() => document.documentElement.getAttribute(window.cw.FRAME_ATTRIBUTE)), 'the mark fires with the next frame').toBe('1');
-    // after the frame, a change nobody asked for does not exchange what is shown
-    await page.evaluate(() => { document.getElementById('bar').style.height = '400px'; });
-    await settle(page);
-    const second = await last(page);
-    expect([second.environment.box.h, second.candidate.key, second.held]).toEqual([200, first.candidate.key, true]);
-    expect(second.ranking[0].key.startsWith('row'), 'the free choice would have been the row').toBe(true);
+    const status = await page.evaluate(contract => {
+      Object.defineProperty(document, 'visibilityState', {value: 'hidden', configurable: true});   // a background tab or a prerendered page
+      const engine = window.cw.mount({contract, quiet: true});
+      engine.on();
+      return engine.result.status;
+    }, contractOf(['a', 'b']));
+    expect(status).toBe('satisfiable');
+  });
+
+  test('a script that holds the first frame back knows that nothing was shown: free first, quiet afterwards', async ({page}) => {
+    // The pattern of src/dom/seen.js. held.html loads the engine with blocking="render", held-plain.html without it.
+    await page.setViewportSize({width: 1000, height: 600});
+    await page.goto('/tests/browser/fixtures/held.html');
+    await page.waitForFunction(() => window.first);
+    test.skip(!(await page.evaluate(() => 'blocking' in HTMLScriptElement.prototype)), 'this browser does not know blocking="render"');
+    const held = await page.evaluate(() => ({held: window.held, frames: window.framesAtFirstRun, status: window.first.status, key: window.first.candidate?.key}));
+    expect([held.held, held.frames], 'the browser ran no animation frame before the script had run').toEqual([true, 0]);
+    expect(held.status, 'unseen: the engine chooses').toBe('satisfiable');
+    await notice(page);   // the reader has seen the page by now: what is shown stays
+    const later = await last(page);
+    expect(await page.evaluate(() => window.results.length)).toBeGreaterThanOrEqual(2);
+    expect([later.candidate.key, later.held]).toEqual([held.key, true]);
+
+    await page.goto('/tests/browser/fixtures/held-plain.html');
+    await page.waitForFunction(() => window.first);
+    const plain = await page.evaluate(() => ({held: window.held, status: window.first.status}));
+    expect([plain.held, plain.status], 'loaded like any other module: nothing is known, the page is left alone').toEqual([false, 'kept']);
+  });
+
+  test('renderHeld finds the script by its own address and only with blocking="render"', async ({page}) => {
+    await open(page, {html: FITS});
+    test.skip(!(await page.evaluate(() => 'blocking' in HTMLScriptElement.prototype)), 'this browser does not know blocking="render"');
+    const answers = await page.evaluate(() => {
+      const add = (src, blocking) => { const s = document.createElement('script'); s.type = 'module'; s.setAttribute('src', src); if (blocking != null) s.setAttribute('blocking', blocking); document.head.append(s); };
+      add('/tests/browser/fixtures/none-a.js', 'render'); add('/tests/browser/fixtures/none-b.js', null); add('/tests/browser/fixtures/none-c.js', 'something-else');
+      const at = name => new URL(`/tests/browser/fixtures/${name}`, location.href).href;
+      return [window.cw.renderHeld(at('none-a.js')), window.cw.renderHeld('/tests/browser/fixtures/none-a.js'), window.cw.renderHeld(at('none-b.js')), window.cw.renderHeld(at('none-c.js')), window.cw.renderHeld(at('missing.js')), window.cw.renderHeld('::not a url::')];
+    });
+    expect(answers).toEqual([true, true, false, false, false, false]);
   });
 
   test('without quiet, and while the page is unseen, the engine arranges as before', async ({page}) => {

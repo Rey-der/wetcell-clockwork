@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiet start fixture: the engine in a module script, loaded like any other</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; }
+  body { font: 16px/1.5 Arial, sans-serif; }
+  [data-cw] { box-sizing: border-box; background: #dde; height: 150px; }
+</style>
+<!-- counts the animation frames the browser runs, from the head on -->
+<script>window.frames = 0; requestAnimationFrame(function tick() { window.frames++; if (window.frames < 600) requestAnimationFrame(tick); });</script>
+<script type="module" src="held.js"></script>
+</head>
+<body>
+<main><section data-cw-section><div data-cw="a"></div><div data-cw="b"></div></section></main>
+</body>
+</html>
