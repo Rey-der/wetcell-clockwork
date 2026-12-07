@@ -62,13 +62,75 @@
       "tasks": ["cockpit view 'Quality and standards', its demo data and its browser tests"],
       "inputs": ["cockpit/logic.js, the data files and the generated QUALITY.md"],
       "outputs": ["cockpit/app.js", "cockpit/cockpit.css", "cockpit/index.html", "cockpit/demo-data/", "tests/browser/cockpit.spec.js"],
-      "humanDecision": "none yet: not reviewed by a person; the coordinating assistant reran the tests and looked at the view at two widths"}
+      "humanDecision": "none yet: not reviewed by a person; the coordinating assistant reran the tests and looked at the view at two widths"},
+   {
+     "id": "AI-010",
+     "date": "2026-12-07",
+     "tool": "Claude Code",
+     "model": "Claude Fable 5.2",
+     "modelId": "claude-fable-5-2",
+     "versionNote": "model identifier as reported by the tool",
+     "mode": "coordinating assistant working in the owner's session",
+     "tasks": [
+       "first engine: contract and profile formats, solver, browser adapter, the demo page as architecture A3, their unit and browser tests",
+       "a local trial on one section of the owner's website, outside the repository",
+       "repair of the findings of the second check (RV-002) and their tests"
+     ],
+     "inputs": [
+       "the layout brief, ARCHITECTURE.md and the plan",
+       "a private audit note and the owner's page, read in the website's own workspace; nothing of them entered the repository"
+     ],
+     "outputs": [
+       "src/core/",
+       "src/dom/",
+       "src/index.js",
+       "demo/a3.css",
+       "demo/engine.js",
+       "demo/data/engine-contract.json",
+       "demo/data/profile.json",
+       "tests/unit/engine-core.test.js",
+       "tests/browser/engine-demo.spec.js",
+       "tests/unit/engine-review.test.js",
+       "tests/browser/engine-adapter.spec.js",
+       "tests/browser/fixtures/adapter.html",
+       "research/sources/2026-12-07-solver-second-check.md"
+     ],
+     "humanDecision": "none yet: not reviewed by a person"
+   },
+   {
+     "id": "AI-011",
+     "date": "2026-12-07",
+     "tool": "Claude Code sub-agent",
+     "model": "Claude Opus (alias 'opus')",
+     "modelId": null,
+     "versionNote": "the exact version behind the alias was not logged",
+     "mode": "sub-agent briefed by the coordinating assistant, read-only on the repository",
+     "tasks": [
+       "attempt to refute nine claims about the first solver and its adapter (review RV-002)"
+     ],
+     "inputs": [
+       "src/core/, src/dom/, the engine's unit tests and the nine claims"
+     ],
+     "outputs": [
+       "a report with reproductions; its scripts are not part of the repository"
+     ],
+     "humanDecision": "none yet: not reviewed by a person; the coordinating assistant reran the reproductions before and after the repair"
+   }
   ],
   "classification": [
     {"part": "Research question, goal, rules of conduct, choice of reference standards", "kind": "human conception", "by": ["P-001"], "validated": "set by the owner"},
     {"part": "Hypotheses H1 to H6 with thresholds, experiments E1 to E9, protocol P-VIS-1", "kind": "AI proposal within the owner's frame", "by": ["AI-001"], "validated": "not yet reviewed by a person"},
     {"part": "Cockpit, measuring chain, demo section, baselines", "kind": "implementation with AI assistance", "by": ["AI-001", "AI-005", "AI-006"], "validated": "automated tests only; not yet reviewed by a person"},
     {"part": "Runs R-0001 to R-0007 and findings F-001 to F-004", "kind": "empirical validation by measurement, executed with AI assistance", "by": ["AI-001"], "validated": "reproducible from raw data by an automated test; counter-measured by a second method; not yet reviewed by a person"},
-    {"part": "State of the art, novelty analysis, bibliography, source records", "kind": "AI-assisted literature work at abstract level", "by": ["AI-002", "AI-003", "AI-004", "AI-007"], "validated": "20 of 163 entries re-checked by a second assistant; not yet reviewed by a person"}
+    {"part": "State of the art, novelty analysis, bibliography, source records", "kind": "AI-assisted literature work at abstract level", "by": ["AI-002", "AI-003", "AI-004", "AI-007"], "validated": "20 of 163 entries re-checked by a second assistant; not yet reviewed by a person"},
+                                                                                                                                                                                        {
+                                                                                                                                                                                          "part": "Engine: contract and profile formats, solver, browser adapter, demo architecture A3",
+                                                                                                                                                                                          "kind": "implementation with AI assistance",
+                                                                                                                                                                                          "by": [
+                                                                                                                                                                                            "AI-010",
+                                                                                                                                                                                            "AI-011"
+                                                                                                                                                                                          ],
+                                                                                                                                                                                          "validated": "automated unit and browser tests; one second check by another AI assistant, whose findings were repaired (RV-002); weights set by hand by the assistant; not yet reviewed by a person"
+                                                                                                                                                                                        }
   ]
 }

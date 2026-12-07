@@ -15,6 +15,7 @@ Requires Node 22 or newer. No install is needed to run the engine or the unit te
 ```sh
 npm test            # unit tests (node:test): engine core, status logic, data, reproducibility
 npm run demo        # serves the repository: demo at http://127.0.0.1:4173/demo/, research cockpit at /cockpit/
+                    # the engine on the demo page: /demo/?arch=a3 (a first version; the baselines are ?arch=a1 and ?arch=a2)
 npm run status      # the current state in a few lines, computed from data/
 npm install         # only for the browser tests (Playwright)
 npm run test:browser
