@@ -48,6 +48,7 @@ The first prototype is not generalised in advance for these.
 - [RESULTS.md](RESULTS.md), [NEGATIVE_RESULTS.md](NEGATIVE_RESULTS.md), [LIMITATIONS.md](LIMITATIONS.md).
 - [STATE_OF_THE_ART.md](STATE_OF_THE_ART.md), [BIBLIOGRAPHY.bib](BIBLIOGRAPHY.bib), [NOVELTY_ANALYSIS.md](NOVELTY_ANALYSIS.md).
 - [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+- [UX_PRINCIPLES_FEASIBILITY.md](UX_PRINCIPLES_FEASIBILITY.md): an analysis of whether twenty named UX principles can enter the engine as mathematics. A proposal, outside H1 to H6.
 - [PAPER_DRAFT.md](PAPER_DRAFT.md), [FUNDING_APPLICATION.md](FUNDING_APPLICATION.md).
 
 A file in this list that does not exist yet has no content yet; see [../TASKS.md](../TASKS.md).
