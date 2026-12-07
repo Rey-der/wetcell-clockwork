@@ -2,10 +2,25 @@
 //
 // What it reads:  the viewport, the declared covers (fixed or sticky bars), the section's box, and the content
 //                 needs of the components, measured in hidden twins that never get painted.
-// What it writes: grid properties and data-cw-* attributes on the section and its components. Nothing it
-//                 writes changes what it observes (viewport, covers, the inline size of the section).
+// What it writes: grid properties and data-cw-* attributes on the section and its components.
 // The DOM order is never changed and no element is added to or removed from the page that stays there.
 // off() takes every written property and attribute back, so the page's own CSS is in charge again.
+//
+// Its own writes can change what it reads: a section that becomes taller or shorter can make the page's
+// scrollbar come or go, and with it the width of the section. A run therefore reads the surroundings again
+// after writing and solves again for what is there now. If two widths chase each other, it keeps the answer
+// for the narrower one. Whatever is finally on the page is checked as rendered (inspect), with the same
+// measures the solver uses; a candidate the page contradicts is excluded and the next one is tried.
+// If anything fails, the page's own CSS is restored and the result says so (status "error").
+//
+// Statuses beyond those of the solver: "unverified" (no candidate passed the check of the rendered page: the
+// page's own CSS is shown), "not-rendered" (the section has no width), "error".
+//
+// Limits of the measurement. A twin is a copy of the section next to it, holding copies of the components at
+// the widths asked for. Author CSS that sizes a component by where it stands among its siblings (:first-child,
+// :nth-child, + and ~), by data-cw-arrangement, or by a percentage of the section's width as padding is not seen
+// there; the check of the rendered page then rejects the wrong prediction. Copies are made with cloneNode:
+// custom elements run their constructors, and embedded frames or media in a component are copied too.
 //
 // Selectors of a contract (selectors.*):
 //   section     the section element; default [data-cw-section]
@@ -17,9 +32,8 @@
 //   measureOf (the descendant whose font defines the characters per line),
 //   lines: true or a selector (the line breaks of the component, or of that descendant, matter: the number of
 //   lines and the length of the last one are measured).
-import {validateContract, validateProfile, DEFAULT_PROFILE, statesOf, requests, solve, partKey, overlapArea} from '../core/index.js';
+import {validateContract, validateProfile, DEFAULT_PROFILE, RENDER_TOLERANCE, statesOf, requests, solve, partKey, overlapArea, outside, readingOrder, inversions} from '../core/index.js';
 
-const SECTION_ATTRIBUTES = ['data-cw-on', 'data-cw-arrangement', 'data-cw-status'];
 const round = v => Math.round(v * 100) / 100;
 
 /**
@@ -53,7 +67,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
 
   let active = false, sequence = 0, last = null, lastRunKey = '', frameRequest = 0, ownRuns = 0, fontsEpoch = 0, forget = false;
   let cache = {key: '', base: null, needs: {}};
-  const rejected = new Set(), savedStyle = new Map(), savedAttributes = new Map();
+  const rejected = new Set(), savedStyle = new Map(), savedAttributes = new Map(), hadStyle = new Map();
 
   // ---- reading the environment ----------------------------------------------------------------------------
 
@@ -83,7 +97,11 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
 
   function twin(options) {
     const t = section.cloneNode(false);
-    for (const name of ['id', 'style', 'data-cw-arrangement', 'data-cw-status']) t.removeAttribute(name);
+    // the twin keeps the section's id and the author's inline style, so the same rules apply; what the engine wrote is taken back
+    for (const name of ['data-cw-arrangement', 'data-cw-status']) t.removeAttribute(name);
+    for (const [property, [value, priority]] of savedStyle.get(section) ?? []) {
+      if (value) t.style.setProperty(property, value, priority); else t.style.removeProperty(property);
+    }
     t.setAttribute('aria-hidden', 'true'); t.setAttribute('inert', ''); t.setAttribute('data-cw-twin', ''); t.setAttribute('data-cw-on', '');
     for (const dim of dims) if (dim.target === 'section') t.setAttribute(dim.attribute, options[dim.id]);
     Object.assign(t.style, {visibility: 'hidden', pointerEvents: 'none', display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gridTemplateRows: 'none',
@@ -93,7 +111,11 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
 
   function copy(id, options, width) {
     const c = parts.get(id).cloneNode(true);
-    c.removeAttribute('id'); for (const el of c.querySelectorAll('[id]')) el.removeAttribute('id');
+    // a copied radio button would take the checked state from the original of the same group; nothing in a copy takes the focus
+    for (const el of [c, ...c.querySelectorAll('input[name], [autofocus]')]) {
+      if (el.matches?.('input[type="radio"][name]')) el.removeAttribute('name');
+      el.removeAttribute('autofocus');
+    }
     for (const dim of dims) if (dim.target === id) c.setAttribute(dim.attribute, options[dim.id]);
     Object.assign(c.style, {gridColumn: '1', gridRow: 'auto', margin: '0px', alignSelf: 'start', justifySelf: 'start', minWidth: '0px', boxSizing: 'border-box',
       width: width === 'min' ? 'min-content' : `${width}px`});
@@ -181,7 +203,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
   // ---- writing ----------------------------------------------------------------------------------------------
 
   function setStyle(el, property, value) {
-    if (!savedStyle.has(el)) savedStyle.set(el, new Map());
+    if (!savedStyle.has(el)) { savedStyle.set(el, new Map()); hadStyle.set(el, el.hasAttribute('style')); }
     const saved = savedStyle.get(el);
     if (!saved.has(property)) saved.set(property, [el.style.getPropertyValue(property), el.style.getPropertyPriority(property)]);
     el.style.setProperty(property, value);
@@ -193,13 +215,24 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     el.setAttribute(name, value);
   }
   function clear() {
-    for (const [el, saved] of savedStyle) for (const [property, [value, priority]] of saved) {
-      if (value) el.style.setProperty(property, value, priority); else el.style.removeProperty(property);
+    for (const [el, saved] of savedStyle) {
+      for (const [property, [value, priority]] of saved) {
+        if (value) el.style.setProperty(property, value, priority); else el.style.removeProperty(property);
+      }
+      // No empty attribute is left where there was none. Reading it first matters: Chromium writes the attribute
+      // lazily, and removing it before it was written leaves style="" behind.
+      if (!hadStyle.get(el) && !el.style.length && el.getAttribute('style') !== null) el.removeAttribute('style');
     }
     for (const [el, saved] of savedAttributes) for (const [name, value] of saved) {
       if (value === null) el.removeAttribute(name); else el.setAttribute(name, value);
     }
-    savedStyle.clear(); savedAttributes.clear();
+    savedStyle.clear(); savedAttributes.clear(); hadStyle.clear();
+  }
+
+  /** The page's own CSS again, with the status of the run on the section. */
+  function baseline(status) {
+    clear();
+    setAttribute(section, 'data-cw-status', status);
   }
 
   function apply(result) {
@@ -215,33 +248,39 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     for (const [id, el] of parts) {
       const place = grid.place[id];
       for (const [property, value] of [['grid-column', `${place.column[0]} / ${place.column[1]}`], ['grid-row', `${place.row[0]} / ${place.row[1]}`],
-        ['margin', '0px'], ['align-self', 'start'], ['justify-self', 'stretch'], ['min-width', '0px']]) setStyle(el, property, value);
+        ['margin', '0px'], ['align-self', place.align ?? 'start'], ['justify-self', 'stretch'], ['min-width', '0px']]) setStyle(el, property, value);
     }
   }
 
   // ---- checking what is on the page --------------------------------------------------------------------------
 
   /**
-   * The rendered section as it is now, engine on or off: where every part is, how much of what has to be
-   * visible is hidden below or beside the visible box, and whether parts overlap.
+   * The rendered section as it is now, engine on or off: where every part is, how far what has to be visible
+   * sticks out of the visible box (the same measure the solver uses; hidden and clipped say on which side),
+   * whether parts overlap, and in which order the parts are read from their places.
    * @param {Set<string>} [released] mandatory components a relaxation has released
    */
   function inspect(released = new Set()) {
     const env = environment(), origin = section.getBoundingClientRect();
     const relative = r => ({x: round(r.left - origin.left), y: round(r.top - origin.top), w: round(r.width), h: round(r.height)});
-    const out = {viewport: env.viewport, insets: env.insets, box: env.box, height: round(origin.height), parts: {}, overlaps: [], ok: true};
+    const out = {viewport: env.viewport, insets: env.insets, box: env.box, height: round(origin.height), parts: {}, overlaps: [], order: [], inversions: [], ok: true};
     for (const [id, el] of parts) {
       const c = byId.get(id), rect = relative(el.getBoundingClientRect());
       const must = relative(((c.mustShow && el.querySelector(c.mustShow)) || el).getBoundingClientRect());
       const hidden = round(Math.min(must.h, Math.max(0, must.y + must.h - env.box.h)));
       const clipped = round(Math.max(0, must.x + must.w - env.box.w, -must.x));
-      out.parts[id] = {rect, must, hidden, clipped, mandatory: c.mandatory};
-      if (c.mandatory && !released.has(id) && (hidden > 1 || clipped > 1)) out.ok = false;
+      const out_ = round(outside(must, env.box));
+      out.parts[id] = {rect, must, hidden, clipped, outside: out_, mandatory: c.mandatory};
+      if (c.mandatory && !released.has(id) && out_ > RENDER_TOLERANCE) out.ok = false;
     }
     const ids = [...parts.keys()];
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
       if (overlapArea(out.parts[ids[i]].rect, out.parts[ids[j]].rect) > 1) { out.overlaps.push([ids[i], ids[j]]); out.ok = false; }
     }
+    const shown = Object.fromEntries(ids.filter(id => out.parts[id].rect.w > 0 && out.parts[id].rect.h > 0).map(id => [id, out.parts[id].rect]));
+    out.order = readingOrder(shown, {rtl: view.getComputedStyle(section).direction === 'rtl'});
+    out.inversions = inversions(contract.readingOrder ?? [], out.order);
+    if (out.inversions.length) out.ok = false;
     return out;
   }
 
@@ -251,36 +290,67 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     if (!active) return;
     const env = environment();
     if (!force && env.runKey === lastRunKey) return;
-    if (env.runKey !== lastRunKey) rejected.clear();
-    lastRunKey = env.runKey;
     const started = view.performance.now();
-    if (env.cacheKey !== cache.key) cache = {key: env.cacheKey, base: null, needs: {}};
-    if (!cache.base) cache.base = measureBase();
-    const forCore = {box: env.box, ...cache.base};
-    const wanted = requests(contract, profile, forCore).filter(r => !(r.key in cache.needs));
-    if (wanted.length) Object.assign(cache.needs, measureNeeds(wanted));
-    const measured = view.performance.now();
+    let outcome;
+    try { outcome = attempt(env); }
+    catch (error) {
+      // whatever went wrong, the page gets its own CSS back and the result says what happened
+      try { baseline('error'); } catch { /* the section is gone: nothing left to restore */ }
+      outcome = {result: {status: 'error', candidate: null, geometry: null, violations: [], relaxed: [], error: String(error?.message ?? error)}, check: null, env, measureMs: 0, measuredNow: 0};
+    }
+    lastRunKey = environment().runKey;   // what is there after writing: a notice about our own change starts no new run
+    last = {...outcome.result, sequence: ++sequence, verified: outcome.check ? outcome.check.ok : null, rejected: [...rejected], check: outcome.check,
+      own: outcome.own ?? {shifts: 0, chase: false},   // how often the write changed the surroundings, and whether two widths chased each other
+      environment: {viewport: outcome.env.viewport, insets: outcome.env.insets, box: outcome.env.box},
+      timing: {measureMs: round(outcome.measureMs), totalMs: round(view.performance.now() - started), measuredNow: outcome.measuredNow, measuredKept: Object.keys(cache.needs).length}};
+    onResult(last);
+  }
+
+  function attempt(first) {
+    let env = first, forCore = null, measureMs = 0, measuredNow = 0, result, check = null, tries = 0, settled = false, chased = false;
+    if (env.runKey !== lastRunKey) rejected.clear();
+    if (!(env.box.w > 0)) { baseline('not-rendered'); return {result: {status: 'not-rendered', candidate: null, geometry: null, violations: [], relaxed: []}, check, env, measureMs, measuredNow}; }
+    const prepare = () => {
+      const started = view.performance.now();
+      if (env.cacheKey !== cache.key) cache = {key: env.cacheKey, base: null, needs: {}};
+      if (!cache.base) cache.base = measureBase();
+      forCore = {box: env.box, ...cache.base};
+      const wanted = requests(contract, profile, forCore).filter(r => !(r.key in cache.needs));
+      if (wanted.length) Object.assign(cache.needs, measureNeeds(wanted));
+      measuredNow += wanted.length; measureMs += view.performance.now() - started;
+    };
+    prepare();
 
     // The advantage of what is shown is for continuity while a window is resized. After a change of fonts the
     // first choice was made on other measurements, so it gets no advantage: the result at load does not depend on timing.
     const previous = last?.candidate && !forget ? {key: last.candidate.key, arrangement: last.candidate.arrangement, state: last.candidate.state} : null;
     forget = false;
-    let result, check = null, tries = 0;
+    const seen = new Set([env.runKey]);
     for (;;) {
       result = solve(contract, profile, forCore, cache.needs, previous, {exclude: rejected});
-      if (!result.candidate) { clear(); break; }
+      if (!result.candidate) {
+        // nothing to show: either the contract cannot be met here and no fallback can be laid out, or the page contradicted every candidate
+        if (result.status === 'exhausted') result = {...result, status: 'unverified'};
+        baseline(result.status);
+        break;
+      }
       apply(result);
+      if (!settled) {
+        const now = environment();
+        if (now.runKey !== env.runKey) {   // the write changed the surroundings: a scrollbar came or went
+          const chase = seen.has(now.runKey) || seen.size >= 3;
+          seen.add(now.runKey);
+          if (chase) { settled = true; chased = true; }
+          if (!chase || now.box.w < env.box.w) { env = now; rejected.clear(); tries = 0; prepare(); continue; }
+        }
+      }
       const released = new Set((contract.relaxations ?? []).filter(r => result.relaxed.includes(r.id)).flatMap(r => r.release));
       check = inspect(released);
       if (check.ok || result.status === 'unsatisfiable') break;
       rejected.add(result.candidate.key);   // the page disagreed with the prediction: this candidate is out here
-      if (++tries >= 4) { clear(); result = {...result, status: 'unverified', candidate: null}; break; }
+      if (++tries >= 4) { baseline('unverified'); result = {...result, status: 'unverified', candidate: null, geometry: null}; break; }   // check stays: it says what the page contradicted
     }
-    if (!result.candidate) section.setAttribute('data-cw-status', result.status);
-    last = {...result, sequence: ++sequence, verified: check ? check.ok : null, rejected: [...rejected], check,
-      environment: {viewport: env.viewport, insets: env.insets, box: env.box},
-      timing: {measureMs: round(measured - started), totalMs: round(view.performance.now() - started), measuredNow: wanted.length, measuredKept: Object.keys(cache.needs).length}};
-    onResult(last);
+    return {result, check, env, measureMs, measuredNow, own: {shifts: seen.size - 1, chase: chased}};
   }
 
   function schedule() {
@@ -300,7 +370,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
 
   return {
     on() { if (active) return; active = true; lastRunKey = ''; run(true); },
-    off() { if (!active) return; active = false; clear(); section.removeAttribute('data-cw-status'); last = null; lastRunKey = ''; },
+    off() { if (!active) return; active = false; clear(); last = null; lastRunKey = ''; },
     refresh() { cache = {key: '', base: null, needs: {}}; run(true); },
     inspect: () => inspect(),
     destroy() {

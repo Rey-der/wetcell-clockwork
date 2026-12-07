@@ -2,7 +2,30 @@
 
 /** @typedef {{x: number, y: number, w: number, h: number}} Rect */
 
-export const EPS = 0.5;   // CSS pixels: differences below this are rounding
+// The two tolerances of the rules, in CSS pixels. They are part of what a rule means: a cell may be up to EPS
+// narrower than its minimum, and a part that must be visible may stick out of the visible box by up to EPS in a
+// computed layout and by up to RENDER_TOLERANCE on the rendered page (browsers place boxes on fractions of a pixel).
+export const EPS = 0.5;
+export const RENDER_TOLERANCE = 1;
+
+/**
+ * How far a rectangle sticks out of a box that starts at 0,0: the largest overhang over any of the four edges,
+ * 0 if it lies inside. The solver and the check of the rendered page both use this one measure.
+ * @param {Rect} rect @param {{w: number, h: number}} box @returns {number}
+ */
+export function outside(rect, box) {
+  return Math.max(0, -rect.x, -rect.y, rect.x + rect.w - box.w, rect.y + rect.h - box.h);
+}
+
+/**
+ * The width at which the need of a cell is measured: the cell width rounded down to a multiple of step, so a
+ * need never understates the height. A cell narrower than one step is measured at whole pixels instead; the
+ * result is 0 for a cell narrower than one pixel, which cannot hold anything.
+ */
+export function measureWidth(value, step) {
+  const v = value + 1e-6;   // a width that is a whole number up to float noise counts as that number
+  return v >= step ? Math.floor(v / step) * step : Math.floor(v);
+}
 
 /** @param {Rect} a @param {Rect} b @returns {number} area of the intersection */
 export function overlapArea(a, b) {

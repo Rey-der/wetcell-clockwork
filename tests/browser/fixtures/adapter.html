@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adapter fixture</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; }
+  body { font: 16px/1.5 Arial, sans-serif; }
+  [data-cw] { box-sizing: border-box; background: #dde; }
+</style>
+<style id="extra"></style>
+</head>
+<body>
+<!-- A stage for the adapter tests: each test writes its own section and stylesheet, then mounts the engine. -->
+<main id="stage"></main>
+<script type="module">
+  import * as core from '/src/core/index.js';
+  import {mount} from '/src/dom/index.js';
+  window.cw = {...core, mount};
+</script>
+</body>
+</html>

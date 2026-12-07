@@ -8,18 +8,39 @@
 //                                          consonant splits (harmony.js), optionally restricted by `splits`
 // An arrangement may carry a cost in 0..1: 0 for the forms the author designed, more for forms the engine
 // may fall back on. The cost only enters the score, never the hard rules.
-// The reading order of a slicing tree is its depth-first order, so the order rule is decided here, once,
-// when the contract is checked: an arrangement that contradicts the declared reading order is not a
-// candidate at all, and the DOM order never has to change.
+//
+// Reading order is checked twice. Here, once per contract: the depth-first order of a tree must not contradict
+// the declared reading order, so the DOM order never has to change. That is necessary, not sufficient: a short
+// part beside a stack can sit level with the stack's first part and be read before its second. So the solver
+// checks the order again on the geometry of every candidate (rule "order").
+//
+// A contract that passes validateContract is one the solver can handle: ids are plain, every number is finite
+// and inside LIMITS, and the number of candidates is bounded.
 import {splits as allSplits} from './harmony.js';
 import {inversions} from './geometry.js';
 
 export const CONTRACT_SCHEMA = 'cw/contract@1';
-export const MAX_PROPORTIONS = 256;   // per arrangement: the product of the split choices of its rows
+export const LIMITS = Object.freeze({
+  components: 32,       // per contract
+  arrangements: 64,     // per contract
+  depth: 64,            // nesting of a slicing tree
+  nodes: 4096,          // leaves, stacks and rows of one slicing tree
+  proportions: 256,     // per arrangement: the product of the split choices of its rows
+  candidates: 2048,     // per contract: arrangements x proportions x variant states
+  length: 100000,       // CSS pixels: the largest gap or minimum width
+  characters: 10000,    // the largest number of characters per line in a measure
+  priority: Object.freeze([0.001, 1000]),
+  scale: 0.01,          // the smallest scale of a variant option
+});
+export const MAX_PROPORTIONS = LIMITS.proportions;
 const SPLIT_IDS = new Set(allSplits().map(s => s.id));
 const ALIGN = ['start', 'center', 'end'];
+// Ids are joined into keys with | ; = and spaces, so none of those may occur in an id.
+const ID = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
 
 const isLeaf = node => typeof node === 'string';
+const isId = v => typeof v === 'string' && ID.test(v);
+const num = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
 
 /** Component ids of a tree in reading order. @param {any} tree @returns {string[]} */
 export function leaves(tree) {
@@ -84,50 +105,60 @@ export function validateContract(contract) {
   if (contract.schema !== CONTRACT_SCHEMA) err(`schema must be ${CONTRACT_SCHEMA}`);
   const components = Array.isArray(contract.components) ? contract.components : [];
   if (!components.length) err('components: at least one component is required');
+  if (components.length > LIMITS.components) err(`components: at most ${LIMITS.components} components`);
   const ids = new Set();
   for (const c of components) {
-    if (!c || typeof c.id !== 'string' || !c.id) { err('components: every component needs an id'); continue; }
+    if (!c || !isId(c.id)) { err('components: every component needs an id of letters, digits, "_", "." and "-"'); continue; }
     if (ids.has(c.id)) err(`components: id ${c.id} is used twice`);
     ids.add(c.id);
-    if (!(c.priority > 0)) err(`components: ${c.id} needs a priority above 0`);
+    if (!num(c.priority, ...LIMITS.priority)) err(`components: ${c.id} needs a priority from ${LIMITS.priority[0]} to ${LIMITS.priority[1]}`);
     if (typeof c.mandatory !== 'boolean') err(`components: ${c.id} must say whether it is mandatory`);
-    if (c.measure && !(c.measure.min <= c.measure.ideal?.[0] && c.measure.ideal[0] <= c.measure.ideal[1] && c.measure.ideal[1] <= c.measure.max)) {
-      err(`components: ${c.id} measure needs min <= ideal[0] <= ideal[1] <= max`);
+    if (c.measure != null) {
+      const m = c.measure, values = [m?.min, m?.ideal?.[0], m?.ideal?.[1], m?.max];
+      if (!(Array.isArray(m?.ideal) && m.ideal.length === 2 && values.every(v => num(v, 0, LIMITS.characters)) && values.every((v, i) => !i || values[i - 1] <= v) && m.max > 0)) {
+        err(`components: ${c.id} measure needs numbers with min <= ideal[0] <= ideal[1] <= max`);
+      }
     }
-    for (const field of ['gapBefore', 'minInline']) if (c[field] != null && !(c[field] >= 0)) err(`components: ${c.id} ${field} must be a number of at least 0`);
+    for (const field of ['gapBefore', 'minInline']) if (c[field] != null && !num(c[field], 0, LIMITS.length)) err(`components: ${c.id} ${field} must be a number from 0 to ${LIMITS.length}`);
   }
   const order = Array.isArray(contract.readingOrder) ? contract.readingOrder : [];
   if (new Set(order).size !== order.length) err('readingOrder: an id is listed twice');
   for (const id of order) if (!ids.has(id)) err(`readingOrder: ${id} is not a component`);
   for (const c of components) if (c?.id && !c.orderFree && !order.includes(c.id)) err(`readingOrder: ${c.id} is missing and not declared orderFree`);
 
-  const dims = contract.variants ?? [], dimIds = new Set();
-  if (!Array.isArray(dims)) err('variants: must be a list');
-  else for (const dim of dims) {
-    if (!dim?.id || dimIds.has(dim.id)) { err(`variants: every dimension needs its own id (${dim?.id})`); continue; }
+  const dims = Array.isArray(contract.variants ?? []) ? contract.variants ?? [] : [], dimIds = new Set();
+  const beforeVariants = errors.length;
+  if (!Array.isArray(contract.variants ?? [])) err('variants: must be a list');
+  for (const dim of dims) {
+    if (!dim || !isId(dim.id) || dimIds.has(dim.id)) { err(`variants: every dimension needs its own id of letters, digits, "_", "." and "-" (${dim?.id})`); continue; }
     dimIds.add(dim.id);
     if (dim.target !== 'section' && !ids.has(dim.target)) err(`variants: ${dim.id} targets ${dim.target}, which is neither "section" nor a component`);
-    if (typeof dim.attribute !== 'string' || !dim.attribute.startsWith('data-cw-')) err(`variants: ${dim.id} needs an attribute that starts with data-cw-`);
+    if (typeof dim.attribute !== 'string' || !/^data-cw-[a-z0-9-]+$/.test(dim.attribute)) err(`variants: ${dim.id} needs an attribute that starts with data-cw-`);
     const options = Array.isArray(dim.options) ? dim.options : [];
     if (!options.length) err(`variants: ${dim.id} has no options`);
     if (new Set(options.map(o => o?.id)).size !== options.length) err(`variants: ${dim.id} lists an option twice`);
     for (const o of options) {
-      if (!o?.id) { err(`variants: ${dim.id} has an option without id`); continue; }
-      if (o.cost != null && !(o.cost >= 0 && o.cost <= 1)) err(`variants: ${dim.id}.${o.id} cost must lie in 0..1`);
-      if (o.scale != null && !(o.scale > 0 && o.scale <= 1)) err(`variants: ${dim.id}.${o.id} scale must lie in 0..1 and be above 0`);
+      if (!o || !isId(o.id)) { err(`variants: ${dim.id} has an option without an id of letters, digits, "_", "." and "-"`); continue; }
+      if (o.cost != null && !num(o.cost, 0, 1)) err(`variants: ${dim.id}.${o.id} cost must lie in 0..1`);
+      if (o.scale != null && !num(o.scale, LIMITS.scale, 1)) err(`variants: ${dim.id}.${o.id} scale must lie in ${LIMITS.scale}..1`);
+      if (o.minInline != null && !num(o.minInline, 0, LIMITS.length)) err(`variants: ${dim.id}.${o.id} minInline must be a number from 0 to ${LIMITS.length}`);
     }
   }
-  for (const field of ['row', 'column']) if (contract.spacing?.[field] != null && !(contract.spacing[field] >= 0)) err(`spacing: ${field} must be a number of at least 0`);
+  const variantsOk = errors.length === beforeVariants;
+  for (const field of ['row', 'column']) if (contract.spacing?.[field] != null && !num(contract.spacing[field], 0, LIMITS.length)) err(`spacing: ${field} must be a number from 0 to ${LIMITS.length}`);
 
   const arrangements = Array.isArray(contract.arrangements) ? contract.arrangements : [];
   if (!arrangements.length) err('arrangements: at least one arrangement is required');
+  if (arrangements.length > LIMITS.arrangements) err(`arrangements: at most ${LIMITS.arrangements} arrangements`);
   const arrangementIds = new Set();
+  let total = 0, nodes = 0;
   for (const a of arrangements) {
-    if (!a?.id || arrangementIds.has(a.id)) { err(`arrangements: every arrangement needs its own id (${a?.id})`); continue; }
+    if (!a || !isId(a.id) || arrangementIds.has(a.id)) { err(`arrangements: every arrangement needs its own id of letters, digits, "_", "." and "-" (${a?.id})`); continue; }
     arrangementIds.add(a.id);
-    if (a.cost != null && !(a.cost >= 0 && a.cost <= 1)) err(`arrangements: ${a.id} cost must lie in 0..1`);
+    if (a.cost != null && !num(a.cost, 0, 1)) err(`arrangements: ${a.id} cost must lie in 0..1`);
     const before = errors.length;
-    checkTree(a.tree, a.id);
+    nodes = 0;
+    checkTree(a.tree, a.id, 1);
     if (errors.length > before) continue;
     const found = leaves(a.tree);
     for (const id of ids) {
@@ -137,33 +168,57 @@ export function validateContract(contract) {
     for (const id of found) if (!ids.has(id)) err(`arrangements: ${a.id} places ${id}, which is not a component`);
     for (const [first, second] of inversions(order, found)) err(`arrangements: ${a.id} shows ${second} before ${first}, against the reading order`);
     const proportions = rowNodes(a.tree).reduce((n, row) => n * allowedSplits(row).length, 1);
-    if (proportions > MAX_PROPORTIONS) err(`arrangements: ${a.id} has ${proportions} proportions; restrict the splits of its rows to at most ${MAX_PROPORTIONS}`);
+    if (proportions > LIMITS.proportions) err(`arrangements: ${a.id} has ${proportions} proportions; restrict the splits of its rows to at most ${LIMITS.proportions}`);
+    let states = 1;
+    if (a.with != null && (typeof a.with !== 'object' || Array.isArray(a.with))) { err(`arrangements: ${a.id} with must be an object of variant: [options]`); continue; }
     for (const [dimId, allowed] of Object.entries(a.with ?? {})) {
-      const dim = Array.isArray(dims) ? dims.find(d => d.id === dimId) : null;
+      const dim = dims.find(d => d?.id === dimId);
       if (!dim) { err(`arrangements: ${a.id} restricts ${dimId}, which is not a variant`); continue; }
-      if (!Array.isArray(allowed) || !allowed.length || allowed.some(o => !dim.options.some(x => x.id === o))) err(`arrangements: ${a.id} restricts ${dimId} to options it does not have`);
+      if (!Array.isArray(allowed) || !allowed.length || new Set(allowed).size !== allowed.length || allowed.some(o => !(dim.options ?? []).some(x => x?.id === o))) err(`arrangements: ${a.id} restricts ${dimId} to options it does not have`);
+    }
+    if (variantsOk && errors.length === before) {
+      for (const dim of dims) states *= a.with?.[dim.id]?.length ?? dim.options.length;
+      total += proportions * states;
     }
   }
-  for (const r of contract.relaxations ?? []) {
-    if (!r?.id || !Array.isArray(r.release) || !r.release.length) { err('relaxations: every relaxation needs an id and a list to release'); continue; }
-    for (const id of r.release) if (!components.some(c => c.id === id && c.mandatory)) err(`relaxations: ${r.id} releases ${id}, which is not a mandatory component`);
+  if (total > LIMITS.candidates) err(`arrangements: the contract has ${total} candidates (arrangements x proportions x variant states); at most ${LIMITS.candidates}. Restrict splits or variants`);
+  const relaxationIds = new Set();
+  if (contract.relaxations != null && !Array.isArray(contract.relaxations)) err('relaxations: must be a list');
+  else for (const r of contract.relaxations ?? []) {
+    if (!r || !isId(r.id) || relaxationIds.has(r.id) || !Array.isArray(r.release) || !r.release.length) { err('relaxations: every relaxation needs its own id and a list to release'); continue; }
+    relaxationIds.add(r.id);
+    for (const id of r.release) if (!components.some(c => c?.id === id && c.mandatory)) err(`relaxations: ${r.id} releases ${id}, which is not a mandatory component`);
   }
-  if (contract.fallback) {
-    if (!arrangementIds.has(contract.fallback.arrangement)) err(`fallback: ${contract.fallback.arrangement} is not an arrangement`);
+  if (contract.fallback != null) {
+    const f = contract.fallback, a = arrangements.find(x => x?.id === f?.arrangement);
+    if (!a) err(`fallback: ${f?.arrangement} is not an arrangement`);
+    if (f?.options != null && (typeof f.options !== 'object' || Array.isArray(f.options))) err('fallback: options must be an object of variant: option');
+    else for (const [dimId, optionId] of Object.entries(f?.options ?? {})) {
+      const dim = dims.find(d => d?.id === dimId);
+      if (!dim) { err(`fallback: ${dimId} is not a variant`); continue; }
+      if (!(dim.options ?? []).some(o => o?.id === optionId)) err(`fallback: ${dimId} has no option ${optionId}`);
+      else if (a?.with?.[dimId] && !a.with[dimId].includes(optionId)) err(`fallback: arrangement ${a.id} does not allow ${dimId}=${optionId}`);
+    }
   }
   return {ok: errors.length === 0, errors};
 
-  function checkTree(node, where) {
+  function checkTree(node, where, depth) {
+    if (++nodes > LIMITS.nodes) { if (nodes === LIMITS.nodes + 1) err(`arrangements: ${where} has more than ${LIMITS.nodes} nodes`); return; }
     if (isLeaf(node)) return;
     if (!node || typeof node !== 'object') { err(`arrangements: ${where} has a node that is neither a component nor a stack or row`); return; }
+    if (depth > LIMITS.depth) { err(`arrangements: ${where} is nested deeper than ${LIMITS.depth} levels`); return; }
     const kinds = ['stack', 'row'].filter(k => Array.isArray(node[k]));
     if (kinds.length !== 1) { err(`arrangements: ${where} has a node that is not exactly one of stack and row`); return; }
     if (node.stack && node.stack.length < 1) err(`arrangements: ${where} has an empty stack`);
     if (node.row) {
       if (node.row.length !== 2) err(`arrangements: ${where} has a row of ${node.row.length}; a row has exactly two parts (nest rows for more columns)`);
-      if (node.splits && (!node.splits.length || node.splits.some(s => !SPLIT_IDS.has(s)))) err(`arrangements: ${where} names a split that is not a consonant ratio`);
+      if (node.splits != null && (!Array.isArray(node.splits) || !node.splits.length || node.splits.some(s => !SPLIT_IDS.has(s)))) err(`arrangements: ${where} names a split that is not a consonant ratio`);
+      else if (node.splits && new Set(node.splits).size !== node.splits.length) err(`arrangements: ${where} names a split twice`);
       if (node.align && !ALIGN.includes(node.align)) err(`arrangements: ${where} align must be one of ${ALIGN.join(', ')}`);
     }
-    for (const child of node.stack ?? node.row) checkTree(child, where);
+    for (const child of node.stack ?? node.row) {
+      if (nodes > LIMITS.nodes || errors.length > 200) return;   // a broken tree does not have to be listed in full
+      checkTree(child, where, depth + 1);
+    }
   }
 }

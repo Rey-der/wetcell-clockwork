@@ -7,15 +7,26 @@
 // If nothing is feasible, the relaxations the contract permits are tried in order. If still nothing is
 // feasible, the result is "unsatisfiable": the declared fallback is returned with its violations named.
 //
+// The hard rules, each with the tolerance EPS of geometry.js:
+//   inline      every cell is at least one pixel wide and as wide as its component's minimum; nothing overflows its cell
+//   visible     what must be shown of a mandatory component lies inside the visible box, on all four sides
+//   order       the parts, read from the geometry (bands, then columns), come in the declared reading order
+//   unmeasured  a need the layout depends on is missing or not a number
+// A relaxation can release "visible" for the components it names, and nothing else.
+//
+// Statuses: satisfiable, satisfiable-under-alternative-contract, unsatisfiable, and exhausted (candidates
+// satisfy the rules, but all of them are in options.exclude). A result with a candidate always has a geometry.
+//
 // Coordinates are CSS pixels from the start and top edge of the section's border box.
 import {splits as allSplits} from './harmony.js';
-import {EPS, quantiseDown, overlapArea} from './geometry.js';
+import {EPS, measureWidth, outside, overlapArea, readingOrder, inversions} from './geometry.js';
 import {leaves, rowNodes, allowedSplits, statesOf} from './contract.js';
 import {GOALS} from './profile.js';
 
 const SPLIT = new Map(allSplits().map(s => [s.id, s]));
 const r2 = v => Math.round(v * 100) / 100;
 const r5 = v => Math.round(v * 1e5) / 1e5;
+const size = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
 /** Key of a component in a state, and of its need at a width. The adapter stores measurements under these. */
 export const partKey = (state, component) => `${state.section}|${state.form[component] ?? '-'}|${component}`;
@@ -43,7 +54,7 @@ export function candidates(contract, profile) {
 /** Inline size of every component's cell for a candidate at a content width. @returns {Map<string, number>} */
 export function cellWidths(candidate, contentWidth) {
   const out = new Map(); let row = 0;
-  walk(candidate.tree, contentWidth);
+  walk(candidate.tree, Math.max(0, contentWidth));
   return out;
   function walk(node, w) {
     if (typeof node === 'string') { out.set(node, w); return; }
@@ -58,6 +69,7 @@ function context(contract, profile, environment) {
   const byId = new Map(contract.components.map(c => [c.id, c]));
   const optionMin = (state, id) => (contract.variants ?? []).reduce((m, dim) =>
     dim.target === id ? Math.max(m, dim.options.find(o => o.id === state.options[dim.id])?.minInline ?? 0) : m, 0);
+  const measured = value => size(value) ? value : 0;
   return {
     byId,
     frame(state) {
@@ -65,7 +77,9 @@ function context(contract, profile, environment) {
       if (!frame) throw new Error(`no frame measured for the state ${state.section}`);
       return frame;
     },
-    min: (state, id) => Math.max(environment.mins?.[partKey(state, id)] ?? 0, byId.get(id).minInline ?? 0, optionMin(state, id)),
+    /** The narrowest a cell of this component may be: never less than one pixel. */
+    min: (state, id) => Math.max(1, measured(environment.mins?.[partKey(state, id)]), byId.get(id).minInline ?? 0, optionMin(state, id)),
+    /** The candidate the contract names as fallback; dimensions and splits it does not name take their first listed value. */
     fallback(all) {
       const f = contract.fallback;
       return f ? all.find(c => c.arrangement === f.arrangement && Object.entries(f.options ?? {}).every(([dim, option]) => c.state.options[dim] === option)) ?? null : null;
@@ -76,16 +90,17 @@ function context(contract, profile, environment) {
 
 /**
  * The measurements the solver will ask for: every component of every candidate whose cells are wide enough,
- * at its cell width rounded down to the profile's quantum. The fallback is always included.
+ * at its cell width rounded down to the profile's quantum (a cell narrower than the quantum: to whole pixels).
+ * The fallback is included wherever its cells are at least one pixel wide.
  * @returns {{key: string, section: string, form: string, options: Record<string, string>, component: string, width: number}[]}
  */
 export function requests(contract, profile, environment) {
   const ctx = context(contract, profile, environment), all = candidates(contract, profile), fallback = ctx.fallback(all), out = new Map();
   for (const candidate of all) {
     const frame = ctx.frame(candidate.state), widths = cellWidths(candidate, environment.box.w - frame.left - frame.right);
-    if (candidate !== fallback && [...widths].some(([id, w]) => w + EPS < ctx.min(candidate.state, id))) continue;
+    if ([...widths].some(([id, w]) => w < 1 || (candidate !== fallback && w + EPS < ctx.min(candidate.state, id)))) continue;
     for (const [id, w] of widths) {
-      const width = quantiseDown(w, ctx.quantum), key = needKey(candidate.state, id, width);
+      const width = measureWidth(w, ctx.quantum), key = needKey(candidate.state, id, width);
       if (width > 0 && !out.has(key)) out.set(key, {key, section: candidate.state.section, form: candidate.state.form[id] ?? '-', options: candidate.state.options, component: id, width});
     }
   }
@@ -106,6 +121,7 @@ export function requests(contract, profile, environment) {
 export function solve(contract, profile, environment, needs, previous = null, options = {}) {
   const ctx = context(contract, profile, environment), all = candidates(contract, profile), exclude = options.exclude ?? new Set();
   const box = environment.box, weights = profile.weights, weightSum = GOALS.reduce((s, g) => s + weights[g], 0);
+  const order = contract.readingOrder ?? [];
   const evaluated = all.map(c => evaluate(c, false));
 
   let released = new Set(), relaxed = [];
@@ -114,20 +130,26 @@ export function solve(contract, profile, environment, needs, previous = null, op
     released = new Set([...released, ...r.release]); relaxed = [...relaxed, r.id];
     steps.push({released, relaxed});
   }
-  const considered = evaluated.filter(e => e.geometry && !exclude.has(e.candidate.key));
+  const laidOut = evaluated.filter(e => e.geometry), considered = laidOut.filter(e => !exclude.has(e.candidate.key));
+  const counts = {candidates: all.length, laidOut: laidOut.length, excluded: laidOut.length - considered.length, feasible: 0};
+  const allows = (e, step) => e.violations.every(v => v.rule === 'visible' && step.released.has(v.component));
   for (const [i, step] of steps.entries()) {
-    const feasible = considered.filter(e => e.violations.every(v => v.rule === 'visible' && step.released.has(v.component)));
+    const feasible = considered.filter(e => allows(e, step));
     if (!feasible.length) continue;
     const ranked = feasible.map(e => ({e, score: e.score + stay(e.candidate)})).sort((a, b) => (Math.abs(b.score - a.score) > 1e-9 ? b.score - a.score : a.e.candidate.index - b.e.candidate.index));
     const out = result(i === 0 ? 'satisfiable' : 'satisfiable-under-alternative-contract', ranked[0].e, step.relaxed, feasible.length);
     out.ranking = ranked.slice(0, 5).map(r => ({key: r.e.candidate.key, score: r5(r.score), goals: r.e.goals}));
     return out;
   }
+  // Candidates satisfy the rules, but every one of them is excluded: that is not "unsatisfiable".
+  if (laidOut.some(e => steps.some(step => allows(e, step)))) return none('exhausted', []);
   const fallback = ctx.fallback(all);
-  if (fallback) return result('unsatisfiable', evaluate(fallback, true), [], 0);
+  if (fallback) {
+    const forced = evaluate(fallback, true);
+    return forced.geometry ? result('unsatisfiable', forced, [], 0) : none('unsatisfiable', forced.violations);   // a fallback that cannot be laid out is not shown
+  }
   const nearest = [...evaluated].sort((a, b) => total(a) - total(b) || a.candidate.index - b.candidate.index)[0];
-  return {status: 'unsatisfiable', candidate: null, score: 0, goals: null, geometry: null, violations: nearest?.violations ?? [], relaxed: [],
-    counts: {candidates: all.length, laidOut: considered.length, feasible: 0}};
+  return none('unsatisfiable', nearest.violations);
 
   function total(e) { return e.violations.reduce((s, v) => s + (v.by ?? 0), 0); }
 
@@ -137,21 +159,27 @@ export function solve(contract, profile, environment, needs, previous = null, op
     return previous.arrangement === candidate.arrangement && previous.state === candidate.state.key ? profile.switchPenalty / 2 : 0;
   }
 
+  function none(status, violations) {
+    return {status, candidate: null, score: 0, goals: null, geometry: null, violations, relaxed: [], counts};
+  }
+
   function result(status, e, relaxedIds, feasible) {
     const c = e.candidate;
     return {status, candidate: {key: c.key, arrangement: c.arrangement, state: c.state.key, options: {...c.state.options}, splits: [...c.splits]},
       score: r5(e.score), goals: e.goals, geometry: e.geometry, violations: e.violations, relaxed: relaxedIds,
-      counts: {candidates: all.length, laidOut: considered.length, feasible}};
+      counts: {...counts, feasible}};
   }
 
-  /** Lay a candidate out, check the hard rules, compute the goals. force: lay out even if a cell is too narrow. */
+  /** Lay a candidate out, check the hard rules, compute the goals. force: lay out even if a cell is narrower than its minimum. */
   function evaluate(candidate, force) {
-    const state = candidate.state, frame = ctx.frame(state), contentW = box.w - frame.left - frame.right, violations = [];
+    const state = candidate.state, frame = ctx.frame(state), contentW = Math.max(0, box.w - frame.left - frame.right), violations = [];
+    let empty = false;
     for (const [id, w] of cellWidths(candidate, contentW)) {
       const min = ctx.min(state, id);
-      if (w + EPS < min) violations.push({rule: 'inline', component: id, by: r2(min - w)});
+      if (w + EPS < min || w < 1) violations.push({rule: 'inline', component: id, by: r2(Math.max(min - w, 0.01))});
+      if (w < 1) empty = true;   // a cell without width holds nothing: there is no layout to show
     }
-    if (violations.length && !force) return {candidate, geometry: null, violations, score: 0, goals: null};
+    if (empty || (violations.length && !force)) return {candidate, geometry: null, violations, score: 0, goals: null};
 
     let row = 0, missing = false; const balances = [];
     const root = lay(candidate.tree, contentW);
@@ -163,9 +191,13 @@ export function solve(contract, profile, environment, needs, previous = null, op
 
     for (const item of root.items) {
       if (!ctx.byId.get(item.id).mandatory) continue;
-      const hidden = Math.max(0, item.must.y + item.must.h - box.h, item.must.x + item.must.w - box.w);
+      const hidden = outside(item.must, box);
       if (hidden > EPS) violations.push({rule: 'visible', component: item.id, by: r2(hidden)});
     }
+    // Read the parts back from the geometry, as a reader would, and compare with the declared order. A part
+    // without area has no place in the order.
+    const shown = Object.fromEntries(root.items.filter(i => i.box.w > 0 && i.box.h > 0).map(i => [i.id, i.box]));
+    for (const [first, second] of inversions(order, readingOrder(shown))) violations.push({rule: 'order', component: second, before: first, by: 1});
 
     // soft goals, each 0..1
     let seen = 0, seenWeight = 0, area = 0; const measures = [], wraps = [];
@@ -174,7 +206,7 @@ export function solve(contract, profile, environment, needs, previous = null, op
       seen += weight * (own > 0 ? overlapArea(item.box, visible) / own : 1); seenWeight += weight; area += own;
       const ch = environment.ch?.[partKey(state, item.id)];
       if (component.measure && ch > 0) measures.push(measureScore(item.box.w / ch, component.measure));
-      if (item.lastLine != null) wraps.push(item.lines <= 1 ? 1 : Math.min(1, item.lastLine / profile.lastLine));
+      if (size(item.lastLine)) wraps.push(item.lines <= 1 ? 1 : Math.min(1, item.lastLine / profile.lastLine));
     }
     const mean = list => list.length ? list.reduce((s, v) => s + v, 0) / list.length : 1;
     const goals = {
@@ -196,11 +228,12 @@ export function solve(contract, profile, environment, needs, previous = null, op
 
     function lay(node, w) {
       if (typeof node === 'string') {
-        const width = quantiseDown(w, ctx.quantum), need = needs[needKey(state, node, width)];
-        if (!need) { missing = true; return {h: 0, items: []}; }
-        if (need.overflow) violations.push({rule: 'inline', component: node, by: r2(need.overflowBy ?? 1)});
+        const width = measureWidth(w, ctx.quantum), need = needs[needKey(state, node, width)];
+        if (!need || !size(need.w) || !size(need.h)) { missing = true; return {h: 0, items: []}; }
+        if (need.overflow) violations.push({rule: 'inline', component: node, by: r2(size(need.overflowBy) ? need.overflowBy : 1)});
+        else if (need.w > w + EPS) violations.push({rule: 'inline', component: node, by: r2(need.w - w)});   // a need wider than its cell does not fit
         const used = need.w < width - EPS ? need.w : w;   // held narrower by its own maximum, or filling the cell
-        const must = need.must ? {...need.must} : {x: 0, y: 0, w: used, h: need.h};
+        const m = need.must, must = m && [m.x, m.y].every(Number.isFinite) && size(m.w) && size(m.h) ? {x: m.x, y: m.y, w: m.w, h: m.h} : {x: 0, y: 0, w: used, h: need.h};
         return {h: need.h, items: [{id: node, cell: {x: 0, y: 0, w, h: need.h}, box: {x: 0, y: 0, w: used, h: need.h}, must, lines: need.lines, lastLine: need.lastLine}]};
       }
       if (node.stack) {
@@ -239,23 +272,28 @@ function measureScore(chars, m) {
 
 /**
  * The slicing layout as one CSS grid: every cell edge becomes a grid line, so stacks beside each other keep
- * their own heights. Tracks are sizes in CSS pixels; places are 1-based grid lines [start, end].
+ * their own heights. Edges are taken at a hundredth of a pixel and never merged, so the tracks a cell spans add
+ * up to the cell. Tracks are sizes in CSS pixels; places are 1-based grid lines [start, end] with end > start.
+ * A cell without height sits at its line and spans the one track after it; at the last line it spans the track
+ * before it and is aligned to that track's end (align: "end").
  */
 function gridOf(items, frame, contentW, contentH) {
-  const xs = lines([0, contentW, ...items.flatMap(i => [i.cell.x - frame.left, i.cell.x - frame.left + i.cell.w])]);
-  const ys = lines([0, contentH, ...items.flatMap(i => [i.cell.y - frame.top, i.cell.y - frame.top + i.cell.h])]);
-  const at = (list, v) => { let best = 0; for (let i = 1; i < list.length; i++) if (Math.abs(list[i] - v) < Math.abs(list[best] - v)) best = i; return best + 1; };
-  const tracks = list => list.slice(1).map((v, i) => r2(v - list[i]));
+  const axis = (extent, start, length) => {
+    const edges = i => [r2(start(i)), r2(start(i) + length(i))];
+    const values = [...new Set([0, r2(extent), ...items.flatMap(edges)])].sort((a, b) => a - b);
+    const line = new Map(values.map((v, i) => [v, i + 1]));
+    const tracks = values.length > 1 ? values.slice(1).map((v, i) => r2(v - values[i])) : [0];
+    const place = i => {
+      const [a, b] = edges(i).map(v => line.get(v));
+      return b > a ? {lines: [a, b]} : a <= tracks.length ? {lines: [a, a + 1]} : {lines: [a - 1, a], atEnd: true};
+    };
+    return {tracks, place};
+  };
+  const columns = axis(contentW, i => i.cell.x - frame.left, i => i.cell.w), rows = axis(contentH, i => i.cell.y - frame.top, i => i.cell.h);
   const place = {};
   for (const i of items) {
-    const x = i.cell.x - frame.left, y = i.cell.y - frame.top;
-    place[i.id] = {column: [at(xs, x), at(xs, x + i.cell.w)], row: [at(ys, y), at(ys, y + i.cell.h)]};
+    const row = rows.place(i);
+    place[i.id] = {column: columns.place(i).lines, row: row.lines, ...(row.atEnd ? {align: 'end'} : {})};
   }
-  return {columns: tracks(xs), rows: tracks(ys), place};
-}
-
-function lines(values) {
-  const out = [];
-  for (const v of [...values].sort((a, b) => a - b)) if (!out.length || v - out[out.length - 1] > 0.25) out.push(v);
-  return out;
+  return {columns: columns.tracks, rows: rows.tracks, place};
 }
