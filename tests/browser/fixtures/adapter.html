@@ -16,8 +16,8 @@
 <main id="stage"></main>
 <script type="module">
   import * as core from '/src/core/index.js';
-  import {mount} from '/src/dom/index.js';
-  window.cw = {...core, mount};
+  import * as dom from '/src/dom/index.js';
+  window.cw = {...core, ...dom};
 </script>
 </body>
 </html>

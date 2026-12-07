@@ -198,12 +198,14 @@ test('the arrangement that is shown keeps a small advantage, and a candidate tha
 test('a held candidate stays while it is feasible, whatever its score, and the result says so', () => {
   const free = run(1280, 420);
   assert.ok(!('held' in free), 'nobody asked to hold: the result is as before');
-  const second = free.ranking[1].key;
+  const lower = free.ranking.find(r => r.score < free.ranking[0].score);
+  assert.ok(lower, 'the case needs a feasible candidate that scores lower than the best');
+  const second = lower.key;
   const kept = run(1280, 420, {options: {hold: second}});
   assert.equal(kept.candidate.key, second);
   assert.equal(kept.held, true);
   assert.equal(kept.status, 'satisfiable');
-  assert.ok(kept.score <= free.score, 'the held candidate is not better than the best one');
+  assert.ok(kept.score < free.score, 'the held candidate scores lower than the best one and stays');
   assert.deepEqual(kept.ranking, free.ranking, 'the ranking still says what the best would have been');
   assert.deepEqual(run(1280, 420, {options: {hold: free.candidate.key}}).candidate, free.candidate);
   const failed = run(1280, 420, {options: {hold: second, exclude: new Set([second])}});
@@ -225,8 +227,46 @@ test('a held candidate that breaks a rule gives way, also when a relaxation woul
   const relaxed = run(360, 250, {contract});
   assert.equal(relaxed.status, 'satisfiable-under-alternative-contract');
   assert.ok(relaxed.ranking.length > 1, 'the case needs a second candidate under the relaxation');
-  const stays = run(360, 250, {contract, options: {hold: relaxed.ranking[1].key}});
-  assert.deepEqual([stays.status, stays.candidate.key, stays.held], ['satisfiable-under-alternative-contract', relaxed.ranking[1].key, true]);
+  const hides = r => r.violations.map(v => `${v.rule}|${v.component}`).sort();
+  const peer = relaxed.ranking.slice(1).map(r => r.key).find(key => { const r = run(360, 250, {contract, options: {hold: key}}); return r.held; });
+  assert.ok(peer, 'the case needs a second candidate that breaks no more than the best');
+  const stays = run(360, 250, {contract, options: {hold: peer}});
+  assert.deepEqual([stays.status, stays.candidate.key, stays.held], ['satisfiable-under-alternative-contract', peer, true]);
+  assert.ok(hides(stays).every(v => hides(relaxed).includes(v)), 'what stays hides nothing that the best one shows');
+});
+
+// Second check of the first version (7 Dec 2026): relaxations add up, so in a later step one candidate can hide
+// more of the released parts than another. A held candidate must not stay at that price.
+test('a held candidate does not stay when it hides a released part that the best candidate shows', () => {
+  const contract = {...clone(CONTRACT), relaxations: [{id: 'title-may-scroll', release: ['title']}, {id: 'action-may-scroll', release: ['action']}]};
+  assert.ok(validateContract(contract).ok);
+  const hides = r => r.violations.map(v => `${v.rule}|${v.component}`).sort();
+  let found = 0;
+  for (const h of [180, 190, 200]) {
+    const env = environment(520, h, contract), needs = measure(contract, DEFAULT_PROFILE, env);
+    const best = solve(contract, DEFAULT_PROFILE, env, needs);
+    assert.equal(best.status, 'satisfiable-under-alternative-contract');
+    for (const candidate of candidates(contract, DEFAULT_PROFILE)) {
+      const r = solve(contract, DEFAULT_PROFILE, env, needs, null, {hold: candidate.key});
+      assert.equal(r.held, r.candidate.key === candidate.key, 'held says whether the candidate that was to stay is returned');
+      if (r.held) assert.ok(hides(r).every(v => hides(best).includes(v)), `${candidate.key} at ${h}: stays although it hides ${hides(r)} and the best hides ${hides(best)}`);
+      else { assert.equal(r.candidate.key, best.candidate.key); found++; }
+    }
+  }
+  assert.ok(found > 0, 'the case needs candidates that had to give way');
+  const worse = solve(contract, DEFAULT_PROFILE, environment(520, 190, contract), measure(contract, DEFAULT_PROFILE, environment(520, 190, contract)), null, {hold: 'beside|density=full|1:1'});
+  assert.equal(worse.held, false, 'the case of the second check: beside hides title and action, the best one only the action');
+});
+
+test('every result that was asked to hold says whether it did, also without a feasible candidate', () => {
+  const fallback = run(360, 250);
+  assert.equal(fallback.status, 'unsatisfiable');
+  assert.deepEqual([run(360, 250, {options: {hold: fallback.candidate.key}}).held, run(360, 250, {options: {hold: 'another key'}}).held], [true, false]);
+  const bare = clone(CONTRACT); delete bare.fallback;
+  assert.deepEqual([run(360, 250, {contract: bare, options: {hold: fallback.candidate.key}}).candidate, run(360, 250, {contract: bare, options: {hold: fallback.candidate.key}}).held], [null, false]);
+  const all = new Set(candidates(CONTRACT, DEFAULT_PROFILE).map(c => c.key)), free = run(1280, 420);
+  const exhausted = run(1280, 420, {options: {exclude: all, hold: free.candidate.key}});
+  assert.deepEqual([exhausted.status, exhausted.held], ['exhausted', false]);
 });
 
 test('the grid of a result reproduces its cells: tracks add up, and every part spans exactly its cell', () => {

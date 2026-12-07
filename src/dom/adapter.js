@@ -18,18 +18,29 @@
 // the page's own layout keeps the rules and was left as the reader saw it).
 //
 // Quiet start (option quiet, off by default). An engine that writes after the reader has seen the page moves
-// what they are reading. With quiet set, a run nobody asked for changes as little as the rules allow once a
-// paint is on record:
-//   - nothing of the engine is shown and the page's own layout keeps the hard rules: it stays (status "kept",
-//     nothing is measured or solved);
+// what they are reading. With quiet set, a run nobody asked for changes as little as the rules allow once the
+// reader has seen the page:
+//   - nothing of the engine is shown and the page's own layout keeps the hard rules: it stays (status "kept";
+//     nothing is solved, and only the narrowest width of each part as the page shows it is measured);
 //   - nothing of the engine is shown and the page's own layout breaks a rule: the engine chooses as usual. That
 //     move is a repair;
 //   - an arrangement of the engine is shown: it stays while it is feasible (options.hold of the solver), so that
 //     fonts that arrive late or a scrollbar do not exchange it.
-// A run is asked for when the reader resizes the window or the page calls refresh(); then, and before the first
-// paint, the engine chooses freely. The price: what is shown at a given size now depends on whether the engine
-// ran before the first paint. Runs that are compared with each other (a study, a visual test) leave quiet off.
-// The paint record does not say that this section was on the screen, only that the page was.
+// A run is asked for when the reader resizes the window or the page calls refresh(); then, and while the page
+// is unseen, the engine chooses freely. The price: what is shown at a given size now depends on whether the
+// engine ran before the first frame. Runs that are compared with each other (a study, a visual test) leave quiet off.
+//
+// Has the reader seen the page? The engine cannot find that out in time by itself: the browser's record of
+// paints arrives a few frames after the paint, and an engine that trusted it moved pages in exactly those frames
+// (measured, 7 Dec 2026). So a quiet start does not guess. The page counts as seen unless it is known not to be:
+//   - the document is hidden (a background tab, a prerendered page), or
+//   - the page carries the frame mark (mark.js) and no frame has been produced yet, or
+//   - quiet is a function and says so (it is asked at every such run; an answer that fails counts as seen).
+// Without the mark a quiet engine therefore only repairs at the start and shows its own choice after a resize.
+// With the mark and a script that is loaded before the first frame it chooses freely first and is quiet afterwards.
+// What stays unknown: a frame says that the page was shown, not that this section was on the screen.
+// A change of the section's width that is not a window resize (a sidebar the reader opens) counts as not asked
+// for: the arrangement stays while it is feasible. A page that wants a new choice there calls refresh().
 //
 // Limits of the measurement. A twin is a copy of the section next to it, holding copies of the components at
 // the widths asked for. Author CSS that sizes a component by where it stands among its siblings (:first-child,
@@ -48,13 +59,14 @@
 //   lines: true or a selector (the line breaks of the component, or of that descendant, matter: the number of
 //   lines and the length of the last one are measured).
 import {validateContract, validateProfile, DEFAULT_PROFILE, RENDER_TOLERANCE, statesOf, requests, solve, partKey, overlapArea, outside, readingOrder, inversions} from '../core/index.js';
+import {FRAME_ATTRIBUTE} from './mark.js';
 
 const round = v => Math.round(v * 100) / 100;
 
 /**
  * @param {{contract: object, profile?: object, root?: Document, onResult?: (result: object) => void, quiet?: boolean|(() => boolean)}} setup
- *        quiet: true for the quiet start described above; a function is asked instead of the paint record
- *        whether the reader has seen the page (a page that hides the section until the engine ran knows better)
+ *        quiet: true for the quiet start described above; a function is asked instead whether the reader has
+ *        seen the page (a page that hides the section until the engine ran knows better)
  * @returns {{on(): void, off(): void, refresh(): void, inspect(): object, destroy(): void, readonly active: boolean, readonly result: object|null}}
  */
 export function mount({contract, profile = DEFAULT_PROFILE, root = document, onResult = () => {}, quiet = false}) {
@@ -83,10 +95,10 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
   for (const a of contract.arrangements) for (const s of statesOf(contract, a)) states.set(s.key, s);
 
   let active = false, sequence = 0, last = null, lastRunKey = '', frameRequest = 0, ownRuns = 0, fontsEpoch = 0, forget = false, asked = false;
-  // Whether the reader has seen the page. Where the browser keeps no record of paints the answer is yes: a quiet
-  // start does not move a page on a guess.
-  const paintsRecorded = Boolean(view.PerformanceObserver?.supportedEntryTypes?.includes('paint'));
-  const seen = typeof quiet === 'function' ? () => Boolean(quiet()) : () => !paintsRecorded || view.performance.getEntriesByType('paint').length > 0;
+  // Whether the reader has seen the page: yes, unless it is known not to be (see the header). A quiet start does
+  // not move a page on a guess, so an answer of the page that fails counts as yes too.
+  const seen = typeof quiet === 'function' ? () => { try { return Boolean(quiet()); } catch { return true; } }
+    : () => root.visibilityState !== 'hidden' && root.documentElement.getAttribute(FRAME_ATTRIBUTE) !== '0';
   let cache = {key: '', base: null, needs: {}};
   const rejected = new Set(), savedStyle = new Map(), savedAttributes = new Map(), hadStyle = new Map();
 
@@ -123,8 +135,11 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     for (const [property, [value, priority]] of savedStyle.get(section) ?? []) {
       if (value) t.style.setProperty(property, value, priority); else t.style.removeProperty(property);
     }
-    t.setAttribute('aria-hidden', 'true'); t.setAttribute('inert', ''); t.setAttribute('data-cw-twin', ''); t.setAttribute('data-cw-on', '');
-    for (const dim of dims) if (dim.target === 'section') t.setAttribute(dim.attribute, options[dim.id]);
+    t.setAttribute('aria-hidden', 'true'); t.setAttribute('inert', ''); t.setAttribute('data-cw-twin', '');
+    if (options) {   // without options: the section in the page's own form, as it is shown while the engine is off
+      t.setAttribute('data-cw-on', '');
+      for (const dim of dims) if (dim.target === 'section') t.setAttribute(dim.attribute, options[dim.id]);
+    }
     Object.assign(t.style, {visibility: 'hidden', pointerEvents: 'none', display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gridTemplateRows: 'none',
       gridTemplateAreas: 'none', gridAutoRows: 'auto', gap: '0px', alignItems: 'start', justifyItems: 'start', alignContent: 'start', minHeight: '0px', height: 'auto'});
     return t;
@@ -137,7 +152,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
       if (el.matches?.('input[type="radio"][name]')) el.removeAttribute('name');
       el.removeAttribute('autofocus');
     }
-    for (const dim of dims) if (dim.target === id) c.setAttribute(dim.attribute, options[dim.id]);
+    if (options) for (const dim of dims) if (dim.target === id) c.setAttribute(dim.attribute, options[dim.id]);
     Object.assign(c.style, {gridColumn: '1', gridRow: 'auto', margin: '0px', alignSelf: 'start', justifySelf: 'start', minWidth: '0px', boxSizing: 'border-box',
       width: width === 'min' ? 'min-content' : `${width}px`});
     if (width === 'min') {
@@ -305,12 +320,21 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     return out;
   }
 
-  /** The page's own layout as it is rendered: the check of inspect, and no part wider than its box. */
+  /**
+   * The page's own layout as it is rendered, held to the rules of the solver as far as a rendered page shows them:
+   * the check of inspect, every mandatory part shown, no part wider than its box, and no part narrower than its
+   * minimum (the declared minInline, and its narrowest width in the page's own form, measured in a twin the way
+   * the minimums of the engine's forms are measured: noWrap counts).
+   */
   function ownLayout() {
-    const check = inspect();
+    const check = inspect(), started = view.performance.now();
     const spills = [...parts].filter(([, el]) => el.scrollWidth - el.clientWidth > 1).map(([id]) => id);
     const missing = [...parts.keys()].filter(id => byId.get(id).mandatory && !(check.parts[id].rect.w > 0 && check.parts[id].rect.h > 0));
-    return {check, ok: check.ok && !spills.length && !missing.length};
+    const t = twin(null), copies = [...parts.keys()].map(id => [id, copy(id, null, 'min')]);
+    t.append(...copies.map(([, c]) => c)); section.after(t);
+    const narrow = copies.filter(([id, c]) => check.parts[id].rect.w > 0 && check.parts[id].rect.w + 0.5 < Math.max(c.getBoundingClientRect().width, byId.get(id).minInline ?? 0)).map(([id]) => id);
+    t.remove();
+    return {check, ok: check.ok && !spills.length && !missing.length && !narrow.length, measureMs: view.performance.now() - started, measuredNow: copies.length};
   }
 
   // ---- the loop ----------------------------------------------------------------------------------------------
@@ -343,7 +367,9 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     // Quiet start: nobody asked for this run and the reader has seen the page.
     const gentle = Boolean(quiet) && !free && seen();
     if (gentle && !last?.candidate) {
-      const own = ownLayout();   // nothing of the engine is on the page: this reads the page's own layout
+      clear();   // nothing of the engine is on the page (and if a failed run left something, it goes now): what is read next is the page's own layout
+      const own = ownLayout();
+      measureMs += own.measureMs; measuredNow += own.measuredNow;
       if (own.ok) { baseline('kept'); return {result: {status: 'kept', candidate: null, geometry: null, violations: [], relaxed: []}, check: own.check, env, measureMs, measuredNow}; }
     }
     const hold = gentle && last?.candidate ? last.candidate.key : null;
@@ -394,7 +420,8 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     if (frameRequest || !active) return;
     frameRequest = view.requestAnimationFrame(() => { frameRequest = 0; const free = asked; asked = false; run(false, free); });
   }
-  const onResize = () => { ownRuns = 0; asked = true; schedule(); };   // the reader changed the window: a new choice is expected
+  // The reader changed the window: a new choice is expected. Only while the engine is on: a resize before on() asks for nothing.
+  const onResize = () => { ownRuns = 0; if (!active) return; asked = true; schedule(); };
   // A change of the surroundings that is not a window resize (a scrollbar that appears, a cover that changes):
   // followed a few times, then left alone until the next real resize, so that two states cannot chase each other.
   const observer = new view.ResizeObserver(() => { if (ownRuns++ < 3) schedule(); });
@@ -406,8 +433,8 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
   view.addEventListener('load', onFonts);
 
   return {
-    on() { if (active) return; active = true; lastRunKey = ''; run(true); },
-    off() { if (!active) return; active = false; clear(); last = null; lastRunKey = ''; },
+    on() { if (active) return; active = true; lastRunKey = ''; asked = false; run(true); },
+    off() { if (!active) return; active = false; asked = false; clear(); last = null; lastRunKey = ''; },
     refresh() { cache = {key: '', base: null, needs: {}}; run(true, true); },   // the page asks for a new choice
     inspect: () => inspect(),
     destroy() {

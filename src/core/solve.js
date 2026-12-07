@@ -17,8 +17,10 @@
 // Statuses: satisfiable, satisfiable-under-alternative-contract, unsatisfiable, and exhausted (candidates
 // satisfy the rules, but all of them are in options.exclude). A result with a candidate always has a geometry.
 //
-// options.hold names the candidate that is on the page. It stays if it is feasible where the best candidates are
-// feasible; then the score does not decide. That is for changes the reader did not ask for (see the adapter).
+// options.hold names the candidate that is on the page. It stays if it is feasible where the best candidate is
+// feasible and breaks nothing the best one keeps; then the score does not decide. That is for changes the reader
+// did not ask for (see the adapter). A result that was asked to hold says in "held" whether what it returns is
+// that candidate.
 //
 // Coordinates are CSS pixels from the start and top edge of the section's border box.
 import {splits as allSplits} from './harmony.js';
@@ -122,8 +124,9 @@ export function requests(contract, profile, environment) {
  * @param {{exclude?: Set<string>, hold?: string|null}} [options]
  *        exclude: candidate keys that failed verification on the rendered result;
  *        hold: the key of the candidate that is on the page and should stay there. It is returned, whatever its
- *        score, if it is among the feasible candidates of the first step that has any. It never beats a candidate
- *        that keeps more rules: a held candidate that needs a relaxation others do not need is not held.
+ *        score, if it is among the feasible candidates of the first step that has any and breaks no rule there
+ *        that the best candidate keeps. So it never stays at the price of a rule: neither by a relaxation the
+ *        others do not need, nor by hiding a released part that the best candidate shows.
  */
 export function solve(contract, profile, environment, needs, previous = null, options = {}) {
   const ctx = context(contract, profile, environment), all = candidates(contract, profile), exclude = options.exclude ?? new Set();
@@ -144,21 +147,25 @@ export function solve(contract, profile, environment, needs, previous = null, op
     const feasible = considered.filter(e => allows(e, step));
     if (!feasible.length) continue;
     const ranked = feasible.map(e => ({e, score: e.score + stay(e.candidate)})).sort((a, b) => (Math.abs(b.score - a.score) > 1e-9 ? b.score - a.score : a.e.candidate.index - b.e.candidate.index));
-    const held = options.hold ? feasible.find(e => e.candidate.key === options.hold) ?? null : null;
-    const out = result(i === 0 ? 'satisfiable' : 'satisfiable-under-alternative-contract', held ?? ranked[0].e, step.relaxed, feasible.length);
+    // Steps add up: under a later relaxation one candidate may hide more of the released parts than another.
+    const best = ranked[0].e, broken = e => e.violations.map(v => `${v.rule}|${v.component}`);
+    const held = options.hold ? feasible.find(e => e.candidate.key === options.hold && broken(e).every(b => broken(best).includes(b))) ?? null : null;
+    const out = result(i === 0 ? 'satisfiable' : 'satisfiable-under-alternative-contract', held ?? best, step.relaxed, feasible.length);
     out.ranking = ranked.slice(0, 5).map(r => ({key: r.e.candidate.key, score: r5(r.score), goals: r.e.goals}));
-    if (options.hold) out.held = Boolean(held);   // asked to hold: whether what was shown could stay
-    return out;
+    return done(out);
   }
   // Candidates satisfy the rules, but every one of them is excluded: that is not "unsatisfiable".
-  if (laidOut.some(e => steps.some(step => allows(e, step)))) return none('exhausted', []);
+  if (laidOut.some(e => steps.some(step => allows(e, step)))) return done(none('exhausted', []));
   const fallback = ctx.fallback(all);
   if (fallback) {
     const forced = evaluate(fallback, true);
-    return forced.geometry ? result('unsatisfiable', forced, [], 0) : none('unsatisfiable', forced.violations);   // a fallback that cannot be laid out is not shown
+    return done(forced.geometry ? result('unsatisfiable', forced, [], 0) : none('unsatisfiable', forced.violations));   // a fallback that cannot be laid out is not shown
   }
   const nearest = [...evaluated].sort((a, b) => total(a) - total(b) || a.candidate.index - b.candidate.index)[0];
-  return none('unsatisfiable', nearest.violations);
+  return done(none('unsatisfiable', nearest.violations));
+
+  /** Asked to hold: every result says whether the candidate it returns is the one that was to stay. */
+  function done(out) { if (options.hold) out.held = out.candidate?.key === options.hold; return out; }
 
   function total(e) { return e.violations.reduce((s, v) => s + (v.by ?? 0), 0); }
 
