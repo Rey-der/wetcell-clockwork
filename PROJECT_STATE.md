@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-07 20:34 UTC at code state `04af9fe` with uncommitted changes.
-Last local commit `04af9fe` (2026-12-07T21:32:12+01:00). Remote `feature/extremes` checked 2026-12-07 20:34 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
+Data evaluated 2026-12-07 20:43 UTC at code state `a3b76d5` with uncommitted changes.
+Last local commit `a3b76d5` (2026-12-07T21:35:17+01:00). Remote `develop` checked 2026-12-07 20:43 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 

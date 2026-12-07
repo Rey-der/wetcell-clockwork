@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Quality register
 
-Data evaluated 2026-12-07 20:34 UTC at code state `04af9fe` with uncommitted changes.
+Data evaluated 2026-12-07 20:43 UTC at code state `a3b76d5` with uncommitted changes.
 
 **No conformity with any standard, no certification and no independent validation is claimed.** The standards below are references the project orients itself by. A requirement is the project's own short statement of what a standard asks for. Its status is shown only as far as the records support it: above "implementation planned" it needs evidence that resolves, "met" also needs wording that was read and no open deviation, and "independently reviewed" needs a review by a person who did not do the work. Versions, sources and what was read: [research/sources/2026-12-06-standards-verification.md](research/sources/2026-12-06-standards-verification.md). The same register, with filters, is in the cockpit.
 

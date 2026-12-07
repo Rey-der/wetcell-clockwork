@@ -770,6 +770,34 @@
       "uncertainty": "The figures are from one page and one contract, each size loaded once. Whether a goal that does not saturate would serve as well as a separate standing was not tried.",
       "consequence": "Reserve is a standing beside the score, not a part of it. A study that compares forms at one size cannot use a reserve as a candidate; it is then a second condition (decision D-022).",
       "next": "When the comfort goal is revisited, ask whether it should saturate at all."
+    },
+    {
+      "id": "EV-0018",
+      "at": "2026-12-07T20:43:04.002Z",
+      "type": "decision",
+      "title": "The UX-principles analysis, the quiet start and the work on the edges released for publication",
+      "question": "May the work of 2026-12-07 that existed on local branches only be public?",
+      "change": "The owner released it. It covers the analysis of UX principles (task R.11), the quiet start (task P2.5) and the reserve forms with alternative reading orders (task P2.6). Everything unpublished was scanned for private material first. The branch develop is moved forward to it; no history is rewritten.",
+      "evidence": [
+        {
+          "ref": "task:R.11"
+        },
+        {
+          "ref": "task:P2.5"
+        },
+        {
+          "ref": "task:P2.6"
+        },
+        {
+          "ref": "decision:D-009"
+        },
+        {
+          "ref": "commit:a3b76d5"
+        }
+      ],
+      "uncertainty": "The scan looks for patterns; it is not a legal review. The released work has been checked by tests and by second AI checks, not reviewed by a person.",
+      "consequence": "The three pieces can be read, run and criticised by others. Their tasks stay in review.",
+      "next": "A person reviews the rules. The questions for the owner in the handover stay open."
     }
   ]
 }
