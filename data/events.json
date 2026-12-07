@@ -586,6 +586,50 @@
       "uncertainty": "The second check is not an independent review: same vendor's model family as the author, no person. The adapter was read by the reviewer, not run; its repairs are tested in one browser. The order rule is a geometric rule of thumb that has not been compared with how people read. Passing random tests does not show the absence of further defects.",
       "consequence": "No milestone and no hypothesis changes. The first engine was wrong in ways its author's tests did not show; statements about it rest on the repaired state from commit b7592b1 on. The local website trial has to be repeated with the repaired engine before its numbers are quoted.",
       "next": "A review by a person (P4.4); repeat the local trial with the repaired engine; fix a protocol version that includes A3."
+    },
+    {
+      "id": "EV-0011",
+      "at": "2026-12-07T00:51:35.744Z",
+      "type": "progress",
+      "title": "A feasibility analysis of twenty UX principles as formal terms of the engine",
+      "question": "Can twenty named UX laws be built into the engine as mathematics, and combined into one framework that scores, optimises and adapts interface quality by itself?",
+      "change": "The analysis is written (task R.11). Three of the twenty are regularities that can be computed from a layout (Fitts, Hick-Hyman, grouping by proximity); eight are findings without a formula that transfers to interfaces; six are practitioners' rules; three are maxims. Five lead to a quantity in the solver, four to static checks of a contract, two to a budget for the engine's own time and shift, two to rules for evaluation, seven stay out. It proposes a model in three layers (rules, effort of declared tasks, weighted goals), a weight table by declared context, and a staged integration whose first stage only measures. 85 sources are cited; 69 are new in the bibliography.",
+      "evidence": [
+        {
+          "ref": "file:research/UX_PRINCIPLES_FEASIBILITY.md"
+        },
+        {
+          "ref": "file:research/sources/2026-12-07-ux-principles-sources.md"
+        },
+        {
+          "ref": "task:R.11"
+        }
+      ],
+      "uncertainty": "Written by an AI assistant and not reviewed by a person. Of many sources only the record or the abstract was read; the source record says which. Three claims could not be confirmed at a source and are not used. The proposals are untested: no term has been measured on real content, and the one illustration uses made-up content heights.",
+      "consequence": "No decision follows by itself. A single UX score is not supported by the evidence and stays excluded as the protocol says. Self-optimisation is feasible only as the offline calibration of experiment E4; a loop on live behaviour contradicts REQ-001 and needs far more visitors than a section's layout has effect.",
+      "next": "The owner decides whether stage 0 (measure only) and stage 1 (target-size rule, static checks) become work packages."
+    },
+    {
+      "id": "EV-0012",
+      "at": "2026-12-07T00:51:35.806Z",
+      "type": "limit-found",
+      "title": "The checks of a contract and a profile accept field names they do not know",
+      "question": "Does a contract that passes the check carry every rule its author wrote into it?",
+      "change": "No. Tried with validateContract on 2026-12-07: a component with minInlin instead of minInline, gapbefore instead of gapBefore, a row with split instead of splits, a top-level relaxation or fallBack, and an arrangement with costs instead of cost are accepted, and the rule or cost is absent without notice. A profile with switchpenalty next to the valid field is accepted as well. This is the class of finding S7 of the second check, one level up: there a wrong type switched a rule off, here a wrong name does.",
+      "evidence": [
+        {
+          "ref": "file:research/UX_PRINCIPLES_FEASIBILITY.md"
+        },
+        {
+          "ref": "file:research/LIMITATIONS.md"
+        },
+        {
+          "ref": "task:P1.5"
+        }
+      ],
+      "uncertainty": "Six misspellings were tried, not all fields. The trial is described in the analysis and is not yet a test in the repository.",
+      "consequence": "A contract can look valid and lack a minimum width, a gap, a restriction of proportions, its relaxations or its fallback. Recorded as limitation 14 and task P1.5.",
+      "next": "Reject unknown names in both checks, with a list of the fields that are documentation only, and add the misspellings as tests."
     }
   ]
 }

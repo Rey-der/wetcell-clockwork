@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Handover
 
-Data evaluated 2026-12-07 00:14 UTC at code state `7f6ceae` with uncommitted changes.
+Data evaluated 2026-12-07 00:51 UTC at code state `6c61925`.
 
 ## Next step
 
@@ -17,6 +17,8 @@ Data evaluated 2026-12-07 00:14 UTC at code state `7f6ceae` with uncommitted cha
 - Reading order is a hard rule checked on the geometry (D-019). It is stricter than the tree check: an arrangement can be valid in the contract and refused at some sizes.
 - A local trial of the engine on one section of the owner's website exists outside this repository, in the website's own workspace (task W.1). Its files and measurements stay there.
 - A research framework by the same owner, of which this project is the first application, is kept in a private repository for now. Records that belong to it are not part of this repository.
+- An analysis of 2026-12-07 examines whether twenty named UX principles can enter the engine as mathematics (research/UX_PRINCIPLES_FEASIBILITY.md, task R.11). It is a proposal, not a decision. Its outcome: three of the twenty are regularities that can be computed from a layout, a single UX score is not supported by the evidence, and self-optimisation is feasible only as the offline calibration that experiment E4 already plans.
+- Known defect, found while writing that analysis: the checks of a contract and a profile accept field names they do not know, so a misspelt optional field leaves its rule or cost unset without notice (task P1.5).
 
 ## Commands
 

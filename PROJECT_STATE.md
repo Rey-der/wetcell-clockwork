@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-07 00:14 UTC at code state `7f6ceae` with uncommitted changes.
-Last local commit `7f6ceae` (2026-12-07T01:13:39+01:00). Remote `develop` checked 2026-12-07 00:14 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
+Data evaluated 2026-12-07 00:51 UTC at code state `6c61925`.
+Last local commit `6c61925` (2026-12-07T01:51:19+01:00). Remote `analysis/ux-principles` checked 2026-12-07 00:51 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
@@ -117,3 +117,5 @@ None.
 9. Should a continuous-integration job run on GitHub? It needs an access token with the workflow scope; the example is in open-science/.
 10. The website trial: do the arrangements the engine chooses look right to you, and may the reduced forms (smaller heading, less room above it) be used on your page at all?
 11. May the research framework this project is the first application of be named and linked in this repository?
+12. The analysis of UX principles: should its first two stages become work packages (stage 0 only measures; stage 1 adds a hard rule for the size of targets and static checks of a contract)?
+13. Should the behaviour of real visitors ever be used to adjust a profile? The analysis advises against it for now: it would start a data collection, and it needs far more visitors than a section's layout has effect.

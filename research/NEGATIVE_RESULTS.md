@@ -42,3 +42,11 @@ Failed hypotheses, approaches that did not work, limits and things that could no
 - Evidence: `review:RV-002`, `file:research/sources/2026-12-07-solver-second-check.md`, `check:CHK-engine-review`, `check:CHK-engine-browser`, `decision:D-019`, `decision:D-020`
 - Uncertainty: The second check is not an independent review: same vendor's model family as the author, no person. The adapter was read by the reviewer, not run; its repairs are tested in one browser. The order rule is a geometric rule of thumb that has not been compared with how people read. Passing random tests does not show the absence of further defects.
 - Consequence: No milestone and no hypothesis changes. The first engine was wrong in ways its author's tests did not show; statements about it rest on the repaired state from commit b7592b1 on. The local website trial has to be repeated with the repaired engine before its numbers are quoted.
+
+## The checks of a contract and a profile accept field names they do not know (2026-12-07, limit-found)
+
+- Question: Does a contract that passes the check carry every rule its author wrote into it?
+- What happened: No. Tried with validateContract on 2026-12-07: a component with minInlin instead of minInline, gapbefore instead of gapBefore, a row with split instead of splits, a top-level relaxation or fallBack, and an arrangement with costs instead of cost are accepted, and the rule or cost is absent without notice. A profile with switchpenalty next to the valid field is accepted as well. This is the class of finding S7 of the second check, one level up: there a wrong type switched a rule off, here a wrong name does.
+- Evidence: `file:research/UX_PRINCIPLES_FEASIBILITY.md`, `file:research/LIMITATIONS.md`, `task:P1.5`
+- Uncertainty: Six misspellings were tried, not all fields. The trial is described in the analysis and is not yet a test in the repository.
+- Consequence: A contract can look valid and lack a minimum width, a gap, a restriction of proportions, its relaxations or its fallback. Recorded as limitation 14 and task P1.5.
