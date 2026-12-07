@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-07 00:51 UTC at code state `6c61925`.
-Last local commit `6c61925` (2026-12-07T01:51:19+01:00). Remote `analysis/ux-principles` checked 2026-12-07 00:51 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
+Data evaluated 2026-12-07 18:13 UTC at code state `c36b2c0` with uncommitted changes.
+Last local commit `c36b2c0` (2026-12-07T19:12:22+01:00). Remote `feature/quiet-start` checked 2026-12-07 18:13 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
@@ -87,14 +87,15 @@ Runs: 7 (4 research runs, the rest control cases or pilots). Findings: 4.
 
 | Check | Result | Code state | When |
 | --- | --- | --- | --- |
-| CHK-unit Unit tests: engine core (ratios, geometry, contract, profile, solver, the findings of the second check), status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene | passed | `7f6ceae` | 2026-12-07 00:14 |
-| CHK-cockpit-browser Cockpit in the browser: real data in six views, roadmap with research and quality track agrees with the status logic, quality register shows the supported status, honest empty states, evidence links resolve | passed | `7f6ceae` | 2026-12-07 00:14 |
-| CHK-open-science Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene | passed | `7f6ceae` | 2026-12-07 00:14 |
-| CHK-traceability Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence | passed | `7f6ceae` | 2026-12-07 00:14 |
-| CHK-reproduce Reproducibility: every number of the findings recomputed from the raw data of the runs | passed | `7f6ceae` | 2026-12-07 00:14 |
-| CHK-engine-core Engine core: contract and profile are checked and mistakes named; candidates in a fixed order; the same input gives the same result; feasibility before score; relaxations in order; fallback with named violations; the grid reproduces the cells | passed | `7f6ceae` | 2026-12-07 00:13 |
-| CHK-engine-review Engine core against the findings of the second check: one test per finding; 3,000 random valid contracts, every result checked against the rules as restated in the test and its status compared with a layout written separately from the solver | passed | `7f6ceae` | 2026-12-07 00:13 |
-| CHK-engine-browser Engine in the browser (Edge). Demo page: what the engine calls satisfiable is so on the rendered page; prediction and page agree; same window, same arrangement; no observer cycle; late fonts; baseline on failure; off restores the stylesheet; the baselines A1 and A2 are untouched. Fixture page: the points of the second check, among them a section without width, a failed run, the page's own status attribute, reading order on the page, and a scrollbar that comes and goes with the arrangement | passed | `7f6ceae` | 2026-12-07 00:14 |
+| CHK-unit Unit tests: engine core (ratios, geometry, contract, profile, solver, the findings of the second check, holding a candidate), status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene | passed | `c36b2c0` | 2026-12-07 18:13 |
+| CHK-cockpit-browser Cockpit in the browser: real data in six views, roadmap with research and quality track agrees with the status logic, quality register shows the supported status, honest empty states, evidence links resolve | passed | `c36b2c0` | 2026-12-07 18:13 |
+| CHK-open-science Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene | passed | `c36b2c0` | 2026-12-07 18:13 |
+| CHK-traceability Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence | passed | `c36b2c0` | 2026-12-07 18:13 |
+| CHK-reproduce Reproducibility: every number of the findings recomputed from the raw data of the runs | passed | `c36b2c0` | 2026-12-07 18:13 |
+| CHK-engine-core Engine core: contract and profile are checked and mistakes named; candidates in a fixed order; the same input gives the same result; feasibility before score; relaxations in order; fallback with named violations; the grid reproduces the cells; a held candidate stays only while it is feasible and breaks nothing the best candidate keeps, and every result that was asked to hold says whether it did | passed | `c36b2c0` | 2026-12-07 18:12 |
+| CHK-engine-review Engine core against the findings of the second check: one test per finding; 3,000 random valid contracts, every result checked against the rules as restated in the test and its status compared with a layout written separately from the solver | passed | `c36b2c0` | 2026-12-07 18:12 |
+| CHK-engine-browser Engine in the browser (Edge). Demo page: what the engine calls satisfiable is so on the rendered page; prediction and page agree; same window, same arrangement; no observer cycle; late fonts; baseline on failure; off restores the stylesheet; the baselines A1 and A2 are untouched. Fixture page: the points of the second check, among them a section without width, a failed run, the page's own status attribute, reading order on the page, and a scrollbar that comes and goes with the arrangement | passed | `c36b2c0` | 2026-12-07 18:13 |
+| CHK-engine-quiet Quiet start in the browser (Edge), fixture page: a page whose own layout keeps the rules is left alone and reported as kept; one that breaks a rule (a spill, a missing mandatory part, a part below its minimum width) is repaired; a shown arrangement stays while it is feasible; a window resize and refresh choose freely; the engine does not guess (a visible page is seen, a hidden document is not, a failing answer counts as seen); a script that holds the first frame back is recognised by its address | passed | `c36b2c0` | 2026-12-07 18:12 |
 
 ## Quality
 
@@ -119,3 +120,4 @@ None.
 11. May the research framework this project is the first application of be named and linked in this repository?
 12. The analysis of UX principles: should its first two stages become work packages (stage 0 only measures; stage 1 adds a hard rule for the size of targets and static checks of a contract)?
 13. Should the behaviour of real visitors ever be used to adjust a profile? The analysis advises against it for now: it would start a data collection, and it needs far more visitors than a section's layout has effect.
+14. The quiet start: is it right that an engine which arrives after the first picture leaves a lawful page as it is, so that its own choice is only seen where the page breaks a rule or after a resize? The alternative is to hold the first picture back until the engine has run.

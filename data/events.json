@@ -630,6 +630,84 @@
       "uncertainty": "Six misspellings were tried, not all fields. The trial is described in the analysis and is not yet a test in the repository.",
       "consequence": "A contract can look valid and lack a minimum width, a gap, a restriction of proportions, its relaxations or its fallback. Recorded as limitation 14 and task P1.5.",
       "next": "Reject unknown names in both checks, with a list of the fields that are documentation only, and add the misspellings as tests."
+    },
+    {
+      "id": "EV-0013",
+      "at": "2026-12-07T18:14:00.713Z",
+      "type": "progress",
+      "title": "Quiet start: an engine that arrives after the first picture leaves a page alone that keeps the rules",
+      "question": "Can the engine be added to a page without the page jumping while it loads?",
+      "change": "Yes, in two ways, measured on one private page in Edge at 14 window sizes, each loaded locally and throttled. Loaded as before, the engine wrote after the first picture and the layout shift at the ten ordinary sizes had a median of 0.219 and a maximum of 0.301, above 0.1 at 7 of them. With the new mount option quiet the shift was 0 at all ten and the page was left alone (status kept); at four flat sizes where the page hides its main button the repair is still seen (median 0.246). With a script that holds the first frame back and the helper renderHeld the shift was 0 at all 14 sizes and the engine's choice was the first picture. A sweep over 286 window sizes gave the same status, arrangement and visibility in all three ways of starting.",
+      "evidence": [
+        {
+          "ref": "file:research/sources/2026-12-07-quiet-start-second-check.md"
+        },
+        {
+          "ref": "task:P2.5"
+        },
+        {
+          "ref": "decision:D-021"
+        },
+        {
+          "ref": "review:RV-003"
+        },
+        {
+          "ref": "check:CHK-engine-quiet"
+        },
+        {
+          "ref": "check:CHK-engine-core"
+        }
+      ],
+      "uncertainty": "One page, one browser, one machine, hand-picked sizes, one load per size: a probe, not a study result. The measurement files and the page are outside the repository. The second check was made by another AI model of the same vendor; no person has reviewed the rule or the code.",
+      "consequence": "The engine can be put on a page without the jump the first website trial showed. quiet is off by default, so runs under a protocol and the existing tests are unchanged. With quiet on, what is shown at load depends on whether the engine ran before the first frame (limitation 15).",
+      "next": "The owner decides which start a page should use. A person reviews the rule. Try a browser that does not know the attribute blocking=render."
+    },
+    {
+      "id": "EV-0014",
+      "at": "2026-12-07T18:14:00.767Z",
+      "type": "failure",
+      "title": "Two ways of learning whether the reader has seen the page failed: the record of paints is late, and an inline mark is blocked by a strict content security policy",
+      "question": "Can an engine that starts late find out whether a frame was shown before it ran?",
+      "change": "Not by itself. The first version asked the browser's record of paints. The record arrives one to three frames late (review RV-003, finding Q4), and in the first load measurement the engine still moved the page in nine of ten local loads. The repair, one inline line in the head of the page that marks the first frame, never ran on the page of the trial: its content security policy allows scripts from its own files only. The engine then took every load for seen and left a page alone that it had reached before the first picture. Both were removed. The engine now takes a visible page as seen unless the page says otherwise through a function, and a script that holds the first frame back can say so with certainty (renderHeld in src/dom/seen.js).",
+      "evidence": [
+        {
+          "ref": "file:research/sources/2026-12-07-quiet-start-second-check.md"
+        },
+        {
+          "ref": "review:RV-003"
+        },
+        {
+          "ref": "file:src/dom/seen.js"
+        },
+        {
+          "ref": "file:src/dom/adapter.js"
+        }
+      ],
+      "uncertainty": "The frame counts are the reviewer's, taken on the fixture page in Edge; other browsers were not tried. The figure of nine in ten comes from a page that was being changed during that day.",
+      "consequence": "The start no longer depends on a record that the browser writes late. A quiet engine that is loaded late shows its own choice only where the page breaks a rule or after a resize.",
+      "next": "Keep the test that a quiet engine does not guess. Describe the two ways of starting where a page author will find them."
+    },
+    {
+      "id": "EV-0015",
+      "at": "2026-12-07T18:14:00.811Z",
+      "type": "limit-found",
+      "title": "Holding the first frame back for the engine cost 0.7 to 0.85 s on a throttled connection in the trial",
+      "question": "What does it cost to let the engine choose before the first picture?",
+      "change": "Measured with the variants in turn, 15 loads per variant and scenario: the first picture came later than without the engine by a median of 32 ms locally and 848 ms throttled (692 to 884 ms); with compressed files 48 ms and 664 ms (576 to 1012 ms). The quiet start showed no difference beyond the spread. One throttled load taken apart: the style sheets were complete at 1288 ms, the engine's twelve files at 1817 ms, the page's own module scripts at 1932 ms; the first run began at about 2230 ms and took 114 ms; the first picture came at 2708 ms. In three further loads a second run of 80 to 94 ms fell before the first picture.",
+      "evidence": [
+        {
+          "ref": "file:research/sources/2026-12-07-quiet-start-second-check.md"
+        },
+        {
+          "ref": "task:P2.5"
+        },
+        {
+          "ref": "file:research/LIMITATIONS.md"
+        }
+      ],
+      "uncertainty": "One page, one machine, one throttling profile (150 ms latency, 1.6 Mbit/s, a quarter of the processor speed). The engine came as twelve separate files over HTTP/1.1. The time between the last file and the first run was not separated, and no remedy was tried.",
+      "consequence": "The early start is not free on a slow connection; the quiet start is. Which of the two a page uses is a trade between the first picture and the engine's choice in it, and it is the owner's decision.",
+      "next": "Try one file instead of twelve and fewer runs before the first picture, then measure again."
     }
   ]
 }

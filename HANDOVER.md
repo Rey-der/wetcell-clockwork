@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Handover
 
-Data evaluated 2026-12-07 00:51 UTC at code state `6c61925`.
+Data evaluated 2026-12-07 18:13 UTC at code state `c36b2c0` with uncommitted changes.
 
 ## Next step
 
@@ -19,6 +19,8 @@ Data evaluated 2026-12-07 00:51 UTC at code state `6c61925`.
 - A research framework by the same owner, of which this project is the first application, is kept in a private repository for now. Records that belong to it are not part of this repository.
 - An analysis of 2026-12-07 examines whether twenty named UX principles can enter the engine as mathematics (research/UX_PRINCIPLES_FEASIBILITY.md, task R.11). It is a proposal, not a decision. Its outcome: three of the twenty are regularities that can be computed from a layout, a single UX score is not supported by the evidence, and self-optimisation is feasible only as the offline calibration that experiment E4 already plans.
 - Known defect, found while writing that analysis: the checks of a contract and a profile accept field names they do not know, so a misspelt optional field leaves its rule or cost unset without notice (task P1.5).
+- The engine has a quiet start since 2026-12-07 (task P2.5, decision D-021, review RV-003): mount({quiet: true}) and, for a free choice before the first frame, a script loaded with blocking=render together with renderHeld (src/dom/seen.js). It is off by default. It was built on the local branch feature/quiet-start, which also holds the UX-principles analysis; nothing of it is pushed.
+- How to start the engine on a page is a trade the measurements of 2026-12-07 put numbers on (one private page, one browser, a probe): loaded so that it runs before the first frame, nothing jumps and the engine's choice is the first picture, at the price of a later first picture on a slow connection; loaded as before with quiet set, the first picture is as early as without the engine and nothing jumps unless the page's own layout breaks a rule, but the engine's choice is then only seen after a resize. Figures in research/sources/2026-12-07-quiet-start-second-check.md.
 
 ## Commands
 

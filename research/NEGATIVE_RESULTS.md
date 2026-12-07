@@ -50,3 +50,19 @@ Failed hypotheses, approaches that did not work, limits and things that could no
 - Evidence: `file:research/UX_PRINCIPLES_FEASIBILITY.md`, `file:research/LIMITATIONS.md`, `task:P1.5`
 - Uncertainty: Six misspellings were tried, not all fields. The trial is described in the analysis and is not yet a test in the repository.
 - Consequence: A contract can look valid and lack a minimum width, a gap, a restriction of proportions, its relaxations or its fallback. Recorded as limitation 14 and task P1.5.
+
+## Two ways of learning whether the reader has seen the page failed: the record of paints is late, and an inline mark is blocked by a strict content security policy (2026-12-07, failure)
+
+- Question: Can an engine that starts late find out whether a frame was shown before it ran?
+- What happened: Not by itself. The first version asked the browser's record of paints. The record arrives one to three frames late (review RV-003, finding Q4), and in the first load measurement the engine still moved the page in nine of ten local loads. The repair, one inline line in the head of the page that marks the first frame, never ran on the page of the trial: its content security policy allows scripts from its own files only. The engine then took every load for seen and left a page alone that it had reached before the first picture. Both were removed. The engine now takes a visible page as seen unless the page says otherwise through a function, and a script that holds the first frame back can say so with certainty (renderHeld in src/dom/seen.js).
+- Evidence: `file:research/sources/2026-12-07-quiet-start-second-check.md`, `review:RV-003`, `file:src/dom/seen.js`, `file:src/dom/adapter.js`
+- Uncertainty: The frame counts are the reviewer's, taken on the fixture page in Edge; other browsers were not tried. The figure of nine in ten comes from a page that was being changed during that day.
+- Consequence: The start no longer depends on a record that the browser writes late. A quiet engine that is loaded late shows its own choice only where the page breaks a rule or after a resize.
+
+## Holding the first frame back for the engine cost 0.7 to 0.85 s on a throttled connection in the trial (2026-12-07, limit-found)
+
+- Question: What does it cost to let the engine choose before the first picture?
+- What happened: Measured with the variants in turn, 15 loads per variant and scenario: the first picture came later than without the engine by a median of 32 ms locally and 848 ms throttled (692 to 884 ms); with compressed files 48 ms and 664 ms (576 to 1012 ms). The quiet start showed no difference beyond the spread. One throttled load taken apart: the style sheets were complete at 1288 ms, the engine's twelve files at 1817 ms, the page's own module scripts at 1932 ms; the first run began at about 2230 ms and took 114 ms; the first picture came at 2708 ms. In three further loads a second run of 80 to 94 ms fell before the first picture.
+- Evidence: `file:research/sources/2026-12-07-quiet-start-second-check.md`, `task:P2.5`, `file:research/LIMITATIONS.md`
+- Uncertainty: One page, one machine, one throttling profile (150 ms latency, 1.6 Mbit/s, a quarter of the processor speed). The engine came as twelve separate files over HTTP/1.1. The time between the last file and the first run was not separated, and no remedy was tried.
+- Consequence: The early start is not free on a slow connection; the quiet start is. Which of the two a page uses is a trade between the first picture and the engine's choice in it, and it is the owner's decision.
