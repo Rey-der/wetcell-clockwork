@@ -66,3 +66,11 @@ Failed hypotheses, approaches that did not work, limits and things that could no
 - Evidence: `file:research/sources/2026-12-07-quiet-start-second-check.md`, `task:P2.5`, `file:research/LIMITATIONS.md`
 - Uncertainty: One page, one machine, one throttling profile (150 ms latency, 1.6 Mbit/s, a quarter of the processor speed). The engine came as twelve separate files over HTTP/1.1. The time between the last file and the first run was not separated, and no remedy was tried.
 - Consequence: The early start is not free on a slow connection; the quiet start is. Which of the two a page uses is a trade between the first picture and the engine's choice in it, and it is the owner's decision.
+
+## The comfort goal saturates, so cost cannot mark a form of last resort (2026-12-07, limit-found)
+
+- Question: Can an author add a form for a tiny box by giving it a high cost?
+- What happened: No. Comfort is one minus the summed cost of a candidate, capped at zero, so the most reduced designed form and a still smaller one end at the same value, and the other goals then favour the smaller form wherever both fit. On the page of the trial, with the reserve marks taken off its final contract, the engine chose another form at 69 of the 71 ordinary window sizes where it shows a reduced density, and at 1 of 18 common sizes. The first version of the check that a contract is not made of reserves only could also be passed by restricting an arrangement to a reserve option (review RV-004, round 2); that is repaired.
+- Evidence: `file:research/sources/2026-12-07-edges-second-check.md`, `decision:D-022`, `review:RV-004`, `file:src/core/solve.js`, `check:CHK-engine-core`
+- Uncertainty: The figures are from one page and one contract, each size loaded once. Whether a goal that does not saturate would serve as well as a separate standing was not tried.
+- Consequence: Reserve is a standing beside the score, not a part of it. A study that compares forms at one size cannot use a reserve as a candidate; it is then a second condition (decision D-022).

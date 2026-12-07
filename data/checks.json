@@ -417,6 +417,159 @@
       "summary": "  ok 24 tests\\browser\\cockpit.spec.js:572:3 › quality view, demo data › an unsupported status is shown as not supported with its reason; the demo marking is visible (286ms)\n  ok 25 tests\\browser\\cockpit.spec.js:604:3 › quality view, demo data › demo requirements, traceability, people, AI assistance and reviews exercise the non-empty states (243ms)\n  ok 26 tests\\browser\\cockpit.spec.js:630:5 › layout › no view overflows the page sideways at 360 px (506ms)\n  ok 27 tests\\browser\\cockpit.spec.js:630:5 › layout › no view overflows the page sideways at 1280 px (520ms)\n\n  27 passed (14.0s)",
       "codePaths": [],
       "kind": "code-check"
+    },
+    {
+      "id": "CHK-engine-core",
+      "title": "Engine core: contract and profile are checked and mistakes named; candidates in a fixed order; the same input gives the same result; feasibility before score; relaxations in order; fallback with named violations; the grid reproduces the cells; a held candidate stays only while it is feasible and breaks nothing the best candidate keeps, and every result that was asked to hold says whether it did; a contract may keep forms in reserve (taken only where no other form is feasible and not excluded, before the next relaxation, and a contract needs a form without one) and may permit alternative reading orders, each followed as a whole and named in the result",
+      "at": "2026-12-07T20:32:31.337Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "node --test tests/unit/engine-core.test.js",
+      "exitCode": 0,
+      "seconds": 0.3,
+      "summary": "ℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 219.8931",
+      "codePaths": [
+        "src/core",
+        "tests/unit/engine-core.test.js"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-engine-review",
+      "title": "Engine core against the findings of the second check: one test per finding; 3,000 random valid contracts, every result checked against the rules as restated in the test and its status compared with a layout written separately from the solver",
+      "at": "2026-12-07T20:32:32.931Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "node --test tests/unit/engine-review.test.js",
+      "exitCode": 0,
+      "seconds": 1.5,
+      "summary": "ℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1452.113",
+      "codePaths": [
+        "src/core",
+        "tests/unit/engine-review.test.js"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-engine-edges",
+      "title": "The engine at the edges in the browser (Edge), demo page: at ten very small and five very wide windows it reports a status, names what it cannot keep, shows what it predicted and reads in the declared order; where the section no longer grows with the window the choice no longer depends on the width of the window. A test of the rules, not of how the layouts look",
+      "at": "2026-12-07T20:32:37.220Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "npx playwright test tests/browser/engine-edges.spec.js",
+      "exitCode": 0,
+      "seconds": 4.2,
+      "summary": "Running 2 tests using 1 worker\n\n  ok 1 tests\\browser\\engine-edges.spec.js:24:3 › engine at the edges › at very small and very wide windows the engine stays inside its rules (2.3s)\n  ok 2 tests\\browser\\engine-edges.spec.js:56:3 › engine at the edges › where the section no longer grows with the window, the choice no longer depends on the width of the window (381ms)\n\n  2 passed (3.4s)",
+      "codePaths": [
+        "src/core",
+        "src/dom",
+        "demo",
+        "tests/browser/engine-edges.spec.js"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-engine-browser",
+      "title": "Engine in the browser (Edge). Demo page: what the engine calls satisfiable is so on the rendered page; prediction and page agree; same window, same arrangement; no observer cycle; late fonts; baseline on failure; off restores the stylesheet; the baselines A1 and A2 are untouched. Fixture page: the points of the second check, among them a section without width, a failed run, the page's own status attribute, reading order on the page, and a scrollbar that comes and goes with the arrangement; a part shown before an earlier one under a permitted alternative order is reported with the order the page follows",
+      "at": "2026-12-07T20:32:50.296Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "npx playwright test tests/browser/engine-demo.spec.js tests/browser/engine-adapter.spec.js",
+      "exitCode": 0,
+      "seconds": 13,
+      "summary": "  ok 18 tests\\browser\\engine-demo.spec.js:101:3 › engine on the demo page › no observer cycle: after a resize the engine runs a bounded number of times and then rests (2.6s)\n  ok 19 tests\\browser\\engine-demo.spec.js:119:3 › engine on the demo page › fonts that arrive late lead to a new measurement, and the result does not depend on what was shown before (320ms)\n  ok 20 tests\\browser\\engine-demo.spec.js:129:3 › engine on the demo page › baseline on failure: without a usable contract the page keeps the native stylesheet and says so (292ms)\n  ok 21 tests\\browser\\engine-demo.spec.js:147:3 › engine",
+      "codePaths": [
+        "src/core",
+        "src/dom",
+        "demo",
+        "tests/browser/engine-demo.spec.js",
+        "tests/browser/engine-adapter.spec.js",
+        "tests/browser/fixtures"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-engine-quiet",
+      "title": "Quiet start in the browser (Edge), fixture page: a page whose own layout keeps the rules is left alone and reported as kept; one that breaks a rule (a spill, a missing mandatory part, a part below its minimum width) is repaired; a shown arrangement stays while it is feasible; a window resize and refresh choose freely; the engine does not guess (a visible page is seen, a hidden document is not, a failing answer counts as seen); a script that holds the first frame back is recognised by its address",
+      "at": "2026-12-07T20:32:58.481Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "npx playwright test tests/browser/engine-quiet.spec.js",
+      "exitCode": 0,
+      "seconds": 8.1,
+      "summary": "  ok 11 tests\\browser\\engine-quiet.spec.js:203:3 › quiet start › seen: an arrangement that no longer keeps the rules is exchanged although it is shown (328ms)\n  ok 12 tests\\browser\\engine-quiet.spec.js:217:3 › quiet start › seen: a part below its minimum width is not \"kept\": the declared minimum and the width without a forbidden line break count (661ms)\n  ok 13 tests\\browser\\engine-quiet.spec.js:237:3 › quiet start › a resize before on() asks for nothing: the first notice after a quiet start still leaves the page alone (662ms)\n  ok 14 tests\\browser\\engine-quiet.spec.js:259:3 › quiet start › a ",
+      "codePaths": [
+        "src/core",
+        "src/dom",
+        "tests/browser/engine-quiet.spec.js",
+        "tests/browser/fixtures"
+      ],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-traceability",
+      "title": "Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence",
+      "at": "2026-12-07T20:32:58.715Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "node --test tests/unit/traceability.test.js tests/unit/quality-logic.test.js",
+      "exitCode": 0,
+      "seconds": 0.2,
+      "summary": "ℹ pass 26\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 85.5223",
+      "codePaths": [],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-open-science",
+      "title": "Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene",
+      "at": "2026-12-07T20:32:58.996Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "node --test tests/unit/open-science.test.js tests/unit/hygiene.test.js",
+      "exitCode": 0,
+      "seconds": 0.2,
+      "summary": "ℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 141.4231",
+      "codePaths": [],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-reproduce",
+      "title": "Reproducibility: every number of the findings recomputed from the raw data of the runs",
+      "at": "2026-12-07T20:32:59.204Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "node --test tests/unit/reproduce.test.js",
+      "exitCode": 0,
+      "seconds": 0.2,
+      "summary": "ℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 81.3561",
+      "codePaths": [],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-unit",
+      "title": "Unit tests: engine core (ratios, geometry, contract, profile, solver, the findings of the second check, holding a candidate, reserve forms, alternative reading orders), status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene",
+      "at": "2026-12-07T20:33:01.077Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "npm test",
+      "exitCode": 0,
+      "seconds": 1.8,
+      "summary": "ℹ pass 143\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1503.6439",
+      "codePaths": [],
+      "kind": "code-check"
+    },
+    {
+      "id": "CHK-cockpit-browser",
+      "title": "Cockpit in the browser: real data in six views, roadmap with research and quality track agrees with the status logic, quality register shows the supported status, honest empty states, evidence links resolve",
+      "at": "2026-12-07T20:33:15.675Z",
+      "commit": "04af9fe",
+      "dirty": false,
+      "command": "npx playwright test tests/browser/cockpit.spec.js",
+      "exitCode": 0,
+      "seconds": 14.6,
+      "summary": "  ok 24 tests\\browser\\cockpit.spec.js:572:3 › quality view, demo data › an unsupported status is shown as not supported with its reason; the demo marking is visible (253ms)\n  ok 25 tests\\browser\\cockpit.spec.js:604:3 › quality view, demo data › demo requirements, traceability, people, AI assistance and reviews exercise the non-empty states (255ms)\n  ok 26 tests\\browser\\cockpit.spec.js:630:5 › layout › no view overflows the page sideways at 360 px (496ms)\n  ok 27 tests\\browser\\cockpit.spec.js:630:5 › layout › no view overflows the page sideways at 1280 px (475ms)\n\n  27 passed (13.7s)",
+      "codePaths": [],
+      "kind": "code-check"
     }
   ]
 }

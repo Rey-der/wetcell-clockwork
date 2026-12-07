@@ -708,6 +708,68 @@
       "uncertainty": "One page, one machine, one throttling profile (150 ms latency, 1.6 Mbit/s, a quarter of the processor speed). The engine came as twelve separate files over HTTP/1.1. The time between the last file and the first run was not separated, and no remedy was tried.",
       "consequence": "The early start is not free on a slow connection; the quiet start is. Which of the two a page uses is a trade between the first picture and the engine's choice in it, and it is the owner's decision.",
       "next": "Try one file instead of twelve and fewer runs before the first picture, then measure again."
+    },
+    {
+      "id": "EV-0016",
+      "at": "2026-12-07T20:34:48.043Z",
+      "type": "progress",
+      "title": "At the edges: a contract can keep forms in reserve and permit a second reading order",
+      "question": "Does the engine work in very small and in very wide windows?",
+      "change": "On its own demo page it already kept its rules at ten very small and five very wide windows; that is now a browser test. What was missing was a way to add forms for such boxes without changing the others. Two optional fields of the contract do that: reserve (a form that is considered only where no other form is feasible and not excluded) and alternativeOrders (further reading orders, each followed as a whole; the DOM order never changes). On the page of the trial, given two reserve forms, a mandatory part stayed hidden at 0 of 70 window sizes at the edges (37 before, 55 without the engine) and at 0 of 286 ordinary sizes (3 before, 82 without the engine); at the 283 ordinary sizes that were satisfiable before, the choice was the same at every one.",
+      "evidence": [
+        {
+          "ref": "file:research/sources/2026-12-07-edges-second-check.md"
+        },
+        {
+          "ref": "task:P2.6"
+        },
+        {
+          "ref": "decision:D-022"
+        },
+        {
+          "ref": "review:RV-004"
+        },
+        {
+          "ref": "check:CHK-engine-edges"
+        },
+        {
+          "ref": "check:CHK-engine-core"
+        },
+        {
+          "ref": "check:CHK-engine-browser"
+        }
+      ],
+      "uncertainty": "One private page, one browser, one machine, hand-picked sizes, one pass per grid: a probe, not a study result. The rules are checked, not how the layouts look; the reserve forms of the trial have not been judged by a person. The second check was made by another AI model of the same vendor, which ran no browser tests; no person has reviewed the two rules or the code.",
+      "consequence": "An author can cover tiny boxes with a form of last resort and can let a mandatory part come before a long optional one, at no change to ordinary sizes. Under an alternative order the eye follows another order than keyboard and screen reader (limitation 16).",
+      "next": "The owner decides whether another order for the eye than for the keyboard is acceptable. A person reviews the two rules."
+    },
+    {
+      "id": "EV-0017",
+      "at": "2026-12-07T20:34:48.090Z",
+      "type": "limit-found",
+      "title": "The comfort goal saturates, so cost cannot mark a form of last resort",
+      "question": "Can an author add a form for a tiny box by giving it a high cost?",
+      "change": "No. Comfort is one minus the summed cost of a candidate, capped at zero, so the most reduced designed form and a still smaller one end at the same value, and the other goals then favour the smaller form wherever both fit. On the page of the trial, with the reserve marks taken off its final contract, the engine chose another form at 69 of the 71 ordinary window sizes where it shows a reduced density, and at 1 of 18 common sizes. The first version of the check that a contract is not made of reserves only could also be passed by restricting an arrangement to a reserve option (review RV-004, round 2); that is repaired.",
+      "evidence": [
+        {
+          "ref": "file:research/sources/2026-12-07-edges-second-check.md"
+        },
+        {
+          "ref": "decision:D-022"
+        },
+        {
+          "ref": "review:RV-004"
+        },
+        {
+          "ref": "file:src/core/solve.js"
+        },
+        {
+          "ref": "check:CHK-engine-core"
+        }
+      ],
+      "uncertainty": "The figures are from one page and one contract, each size loaded once. Whether a goal that does not saturate would serve as well as a separate standing was not tried.",
+      "consequence": "Reserve is a standing beside the score, not a part of it. A study that compares forms at one size cannot use a reserve as a candidate; it is then a second condition (decision D-022).",
+      "next": "When the comfort goal is revisited, ask whether it should saturate at all."
     }
   ]
 }

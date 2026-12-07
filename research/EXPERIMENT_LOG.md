@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Experiment log
 
-Data evaluated 2026-12-07 18:13 UTC at code state `c36b2c0` with uncommitted changes.
+Data evaluated 2026-12-07 20:34 UTC at code state `04af9fe` with uncommitted changes.
 
 One entry per run, in order. A run is immutable; a new evaluation is a new run or a new version of a finding.
 
