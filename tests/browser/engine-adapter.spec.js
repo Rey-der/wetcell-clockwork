@@ -196,3 +196,54 @@ test.describe('scrollbar that comes and goes with the arrangement', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 });
+
+test.describe('alternative reading orders on the page', () => {
+  const component = (id, mandatory) => ({id, priority: 1, mandatory});
+  const base = {schema: 'cw/contract@1', id: 'orders', components: [component('a', true), component('b', false), component('c', true)], readingOrder: ['a', 'b', 'c'], spacing: {row: 16, column: 24}};
+  const html = `<section data-cw-section>${block('a', 60)}${block('b', 400)}${block('c', 50)}</section>`;
+  const domOrder = page => page.evaluate(() => [...document.querySelector('[data-cw-section]').children].map(e => e.getAttribute('data-cw')));
+
+  test('a part is shown before an earlier one where the contract permits that order, and the page is checked against it', async ({page}) => {
+    await open(page, {html, width: 1000, height: 300});
+    const contract = {...base, alternativeOrders: [['a', 'c', 'b']], arrangements: [{id: 'column', tree: {stack: ['a', 'b', 'c']}}, {id: 'c-first', cost: 0.6, tree: {stack: ['a', 'c', 'b']}}]};
+    const small = await start(page, contract);
+    expect(small.status).toBe('satisfiable');
+    expect(small.candidate.arrangement, 'in the declared order c lies below the visible box').toBe('c-first');
+    expect(small.geometry.order).toBe(1);
+    expect(small.check.ok).toBe(true);
+    expect(small.check.order).toEqual(['a', 'c', 'b']);
+    expect(small.check.inversions).toEqual([]);
+    const rects = await rendered(page);
+    expectAsPredicted(small, rects);
+    expect(rects.c.y).toBeLessThan(rects.b.y);
+    expect(await domOrder(page), 'the document keeps its order').toEqual(['a', 'b', 'c']);
+    // with room, the declared order is shown again
+    await page.setViewportSize({width: 1000, height: 900});
+    await settle(page);
+    const roomy = await page.evaluate(() => window.engine.result);
+    expect(roomy.candidate.arrangement).toBe('column');
+    expect(roomy.geometry.order).toBe(0);
+    expect(roomy.check.order).toEqual(['a', 'b', 'c']);
+    // off: nothing of the alternative stays
+    await page.evaluate(() => window.engine.off());
+    const after = await rendered(page);
+    expect(after.b.y).toBeLessThan(after.c.y);
+  });
+
+  test('the check of a rendered page knows the permitted orders: the same page passes with the alternative and fails without it', async ({page}) => {
+    // the page's own CSS shows c first
+    await open(page, {html, css: '[data-cw-section] { display: flex; flex-direction: column; } [data-cw="c"] { order: -1; }', width: 1000, height: 900});
+    const column = [{id: 'column', tree: {stack: ['a', 'b', 'c']}}];
+    const read = contract => page.evaluate(contract => { const engine = window.cw.mount({contract}); const picture = engine.inspect(); engine.destroy(); return picture; }, contract);
+    const strict = await read({...base, arrangements: column});
+    expect(strict.order).toEqual(['c', 'a', 'b']);
+    expect(strict.inversions.length).toBeGreaterThan(0);
+    expect(strict.ok).toBe(false);
+    const permitted = await read({...base, alternativeOrders: [['c', 'a', 'b']], arrangements: column});
+    expect(permitted.inversions).toEqual([]);
+    expect(permitted.ok).toBe(true);
+    const other = await read({...base, alternativeOrders: [['a', 'c', 'b']], arrangements: column});
+    expect(other.inversions, 'another alternative does not excuse this order').toEqual([['a', 'c']]);
+    expect(other.ok).toBe(false);
+  });
+});

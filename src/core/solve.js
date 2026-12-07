@@ -10,7 +10,8 @@
 // The hard rules, each with the tolerance EPS of geometry.js:
 //   inline      every cell is at least one pixel wide and as wide as its component's minimum; nothing overflows its cell
 //   visible     what must be shown of a mandatory component lies inside the visible box, on all four sides
-//   order       the parts, read from the geometry (bands, then columns), come in the declared reading order
+//   order       the parts, read from the geometry (bands, then columns), come in the declared reading order or,
+//               as a whole, in one of the alternative orders the contract permits (geometry.order says which)
 //   unmeasured  a need the layout depends on is missing or not a number
 // A relaxation can release "visible" for the components it names, and nothing else.
 //
@@ -24,8 +25,8 @@
 //
 // Coordinates are CSS pixels from the start and top edge of the section's border box.
 import {splits as allSplits} from './harmony.js';
-import {EPS, measureWidth, outside, overlapArea, readingOrder, inversions} from './geometry.js';
-import {leaves, rowNodes, allowedSplits, statesOf} from './contract.js';
+import {EPS, measureWidth, outside, overlapArea, readingOrder, nearestOrder} from './geometry.js';
+import {leaves, rowNodes, allowedSplits, statesOf, ordersOf} from './contract.js';
 import {GOALS} from './profile.js';
 
 const SPLIT = new Map(allSplits().map(s => [s.id, s]));
@@ -131,7 +132,7 @@ export function requests(contract, profile, environment) {
 export function solve(contract, profile, environment, needs, previous = null, options = {}) {
   const ctx = context(contract, profile, environment), all = candidates(contract, profile), exclude = options.exclude ?? new Set();
   const box = environment.box, weights = profile.weights, weightSum = GOALS.reduce((s, g) => s + weights[g], 0);
-  const order = contract.readingOrder ?? [];
+  const orders = ordersOf(contract);
   const evaluated = all.map(c => evaluate(c, false));
 
   let released = new Set(), relaxed = [];
@@ -213,7 +214,8 @@ export function solve(contract, profile, environment, needs, previous = null, op
     // Read the parts back from the geometry, as a reader would, and compare with the declared order. A part
     // without area has no place in the order.
     const shown = Object.fromEntries(root.items.filter(i => i.box.w > 0 && i.box.h > 0).map(i => [i.id, i.box]));
-    for (const [first, second] of inversions(order, readingOrder(shown))) violations.push({rule: 'order', component: second, before: first, by: 1});
+    const read = nearestOrder(orders, readingOrder(shown));
+    for (const [first, second] of read.inversions) violations.push({rule: 'order', component: second, before: first, by: 1});
 
     // soft goals, each 0..1
     let seen = 0, seenWeight = 0, area = 0; const measures = [], wraps = [];
@@ -239,7 +241,8 @@ export function solve(contract, profile, environment, needs, previous = null, op
 
     const items = {};
     for (const item of root.items) items[item.id] = {cell: round(item.cell), box: round(item.box), must: round(item.must)};
-    const geometry = {width: r2(box.w), height: r2(height), visible: {w: r2(box.w), h: r2(box.h)}, frame: {...frame}, items, grid: gridOf(root.items, frame, contentW, root.h)};
+    const geometry = {width: r2(box.w), height: r2(height), visible: {w: r2(box.w), h: r2(box.h)}, frame: {...frame}, items, grid: gridOf(root.items, frame, contentW, root.h),
+      order: read.index};   // 0: read in the declared order; n: in the n-th alternative order
     return {candidate, geometry, violations, score, goals};
 
     function lay(node, w) {

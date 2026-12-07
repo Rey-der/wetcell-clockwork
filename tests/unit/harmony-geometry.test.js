@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {CONSONANCES, splits, MAX_SPREAD, typeRatio, scaleStep} from '../../src/core/harmony.js';
-import {overlapArea, bounds, quantiseDown, readingOrder, inversions} from '../../src/core/geometry.js';
+import {overlapArea, bounds, quantiseDown, readingOrder, inversions, nearestOrder} from '../../src/core/geometry.js';
 
 test('the ratio set is small, ordered and made of simple integers', () => {
   assert.equal(CONSONANCES.length, 8);
@@ -61,4 +61,16 @@ test('inversions name the pairs that contradict the required order', () => {
   assert.deepEqual(inversions(['a', 'b', 'c'], ['a', 'b', 'c']), []);
   assert.deepEqual(inversions(['a', 'b', 'c'], ['b', 'a', 'c']), [['a', 'b']]);
   assert.deepEqual(inversions(['a', 'b', 'c'], ['c', 'a']), [['a', 'c']], 'ids missing on one side are ignored');
+});
+
+test('nearestOrder says which permitted order a sequence follows, and names what contradicts the nearest one otherwise', () => {
+  const declared = ['a', 'b', 'c'];
+  assert.deepEqual(nearestOrder([declared], ['a', 'b', 'c']), {index: 0, inversions: []});
+  assert.deepEqual(nearestOrder([declared], ['b', 'a', 'c']), {index: 0, inversions: [['a', 'b']]}, 'one order: the same as inversions');
+  assert.deepEqual(nearestOrder([declared, ['a', 'c', 'b']], ['a', 'c', 'b']), {index: 1, inversions: []});
+  assert.deepEqual(nearestOrder([declared, ['a', 'c', 'b']], ['a', 'b', 'c']), {index: 0, inversions: []}, 'the declared order comes first');
+  assert.deepEqual(nearestOrder([declared, ['a', 'c', 'b']], ['c', 'a', 'b']), {index: 1, inversions: [['a', 'c']]}, 'neither fits: the one contradicted least');
+  assert.deepEqual(nearestOrder([declared, ['b', 'c', 'a']], ['b', 'a', 'c']).index, 0, 'a tie goes to the earlier order');
+  assert.deepEqual(nearestOrder([declared, ['c', 'b', 'a']], ['c', 'a']), {index: 1, inversions: []}, 'ids that are not shown are ignored');
+  assert.deepEqual(nearestOrder([[]], ['a', 'b']), {index: 0, inversions: []}, 'no declared order: nothing to contradict');
 });

@@ -109,3 +109,19 @@ export function inversions(required, actual) {
   }
   return out;
 }
+
+/**
+ * Which of the permitted orders `actual` follows: the first one it does not contradict. If it contradicts every
+ * one, the order it contradicts least (the earlier one on a tie), with the pairs that contradict it.
+ * @param {string[][]} permitted the orders that are allowed, the declared one first
+ * @param {string[]} actual
+ * @returns {{index: number, inversions: [string, string][]}}
+ */
+export function nearestOrder(permitted, actual) {
+  let best = {index: 0, inversions: inversions(permitted[0] ?? [], actual)};
+  for (let index = 1; index < permitted.length && best.inversions.length; index++) {
+    const found = inversions(permitted[index], actual);
+    if (found.length < best.inversions.length) best = {index, inversions: found};
+  }
+  return best;
+}

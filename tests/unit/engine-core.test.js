@@ -301,3 +301,76 @@ test('a profile is rejected for a negative weight, an unknown goal, an unknown r
   assert.equal(p({lastLine: 0}).ok, false);
   assert.equal(p({ratios: ['1:1', '3:2']}).ok, true);
 });
+
+// ---- alternative reading orders ------------------------------------------------------------------------------
+
+const ACTION_FIRST = ['title', 'action', 'lead', 'facts'];
+const withAlternative = (change = () => {}) => {
+  const c = clone(CONTRACT);
+  c.alternativeOrders = [ACTION_FIRST];
+  c.arrangements.push({id: 'action-first', cost: 0.6, tree: {stack: ACTION_FIRST}});
+  change(c);
+  return c;
+};
+
+test('a contract may permit further reading orders: each lists the same components once, none twice, at most eight', () => {
+  assert.deepEqual(validateContract(withAlternative()), {ok: true, errors: []});
+  const cases = [
+    [c => { delete c.alternativeOrders; }, /action-first shows action before lead, against the reading order/],
+    [c => { c.alternativeOrders = 'title action lead facts'; }, /must be a list of orders/],
+    [c => { c.alternativeOrders = [['title', 'action', 'lead']]; }, /order 1 must list the components of readingOrder, each once/],
+    [c => { c.alternativeOrders = [['title', 'action', 'lead', 'lead']]; }, /order 1 must list the components/],
+    [c => { c.alternativeOrders = [['title', 'action', 'lead', 'extra']]; }, /order 1 must list the components/],
+    [c => { c.alternativeOrders = ['title']; }, /order 1 must list the components/],
+    [c => { c.alternativeOrders = [ACTION_FIRST, [...CONTRACT.readingOrder]]; }, /order 2 is the reading order or is listed twice/],
+    [c => { c.alternativeOrders = [ACTION_FIRST, ACTION_FIRST]; }, /order 2 is the reading order or is listed twice/],
+    [c => { c.alternativeOrders = [ACTION_FIRST, ...Array(8).fill(['facts', 'action', 'lead', 'title'])]; }, /at most 8 orders/],
+    // an arrangement follows one permitted order as a whole: this one contradicts both, the alternative least
+    [c => { c.arrangements.at(-1).tree = {stack: ['title', 'action', 'facts', 'lead']}; }, /action-first shows facts before lead, against every permitted reading order/],
+  ];
+  for (const [damage, expected] of cases) {
+    const c = withAlternative(damage), r = validateContract(c);
+    assert.equal(r.ok, false, String(expected));
+    assert.ok(r.errors.some(e => expected.test(e)), `${expected}: ${r.errors.join(' | ')}`);
+  }
+});
+
+test('an arrangement in an alternative order is taken where the declared order cannot show what is mandatory, and the result says which order is read', () => {
+  const contract = withAlternative();
+  // 380 wide: every row would squeeze a part below its minimum. 300 high: with the lead before it, the action is cut off.
+  assert.equal(run(380, 300).status, 'unsatisfiable', 'without the alternative nothing fits here');
+  const small = run(380, 300, {contract});
+  assert.equal(small.status, 'satisfiable');
+  assert.equal(small.candidate.arrangement, 'action-first');
+  assert.equal(small.geometry.order, 1, 'read in the first alternative order');
+  const rects = Object.fromEntries(Object.entries(small.geometry.items).map(([id, item]) => [id, item.box]));
+  assert.deepEqual(readingOrder(rects), ACTION_FIRST);
+  assert.deepEqual(small.violations, []);
+  // with room, the designed forms win: the alternative costs something and is not needed
+  const roomy = run(380, 1400, {contract});
+  assert.equal(roomy.candidate.arrangement, 'column');
+  assert.equal(roomy.geometry.order, 0, 'read in the declared order');
+  // a contract without alternatives reads every result in the declared order
+  assert.equal(run(1280, 420).geometry.order, 0);
+});
+
+test('a permitted order counts as a whole: a geometry that follows none is still refused, one that follows an alternative is accepted', () => {
+  // a short part beside a stack sits level with the first part of the stack and is read before the second: a, c, b
+  const make = alternativeOrders => ({schema: 'cw/contract@1', id: 't', components: ['a', 'b', 'c'].map(id => ({id, priority: 1, mandatory: false})),
+    readingOrder: ['a', 'b', 'c'], arrangements: [{id: 'x', tree: {row: [{stack: ['a', 'b']}, 'c'], splits: ['1:1']}}], ...(alternativeOrders ? {alternativeOrders} : {})});
+  const solveIt = contract => {
+    const env = {box: {w: 1000, h: 2000}, frames: {'-': {top: 0, right: 0, bottom: 0, left: 0}}};
+    const needs = Object.fromEntries(requests(contract, DEFAULT_PROFILE, env).map(r => [r.key, {w: r.width, h: {a: 100, b: 100, c: 50}[r.component]}]));
+    return solve(contract, DEFAULT_PROFILE, env, needs);
+  };
+  const strict = solveIt(make());
+  assert.equal(strict.status, 'unsatisfiable');
+  assert.deepEqual(strict.violations.filter(v => v.rule === 'order').map(v => [v.component, v.before]), [['c', 'b']]);
+  const other = solveIt(make([['c', 'a', 'b']]));
+  assert.equal(validateContract(make([['c', 'a', 'b']])).ok, true);
+  assert.equal(other.status, 'unsatisfiable', 'the alternative permits c first, not c between a and b');
+  assert.equal(other.violations.filter(v => v.rule === 'order').length, 1);
+  const permitted = solveIt(make([['c', 'a', 'b'], ['a', 'c', 'b']]));
+  assert.equal(permitted.status, 'satisfiable');
+  assert.equal(permitted.geometry.order, 2, 'the second alternative is the one the geometry follows');
+});

@@ -3,7 +3,8 @@
 // What it reads:  the viewport, the declared covers (fixed or sticky bars), the section's box, and the content
 //                 needs of the components, measured in hidden twins that never get painted.
 // What it writes: grid properties and data-cw-* attributes on the section and its components.
-// The DOM order is never changed and no element is added to or removed from the page that stays there.
+// The DOM order is never changed and no element is added to or removed from the page that stays there. Where a
+// contract permits an alternative reading order, the parts can be shown in another order than the document's.
 // off() takes every written property and attribute back, so the page's own CSS is in charge again.
 //
 // Its own writes can change what it reads: a section that becomes taller or shorter can make the page's
@@ -58,7 +59,7 @@
 //   measureOf (the descendant whose font defines the characters per line),
 //   lines: true or a selector (the line breaks of the component, or of that descendant, matter: the number of
 //   lines and the length of the last one are measured).
-import {validateContract, validateProfile, DEFAULT_PROFILE, RENDER_TOLERANCE, statesOf, requests, solve, partKey, overlapArea, outside, readingOrder, inversions} from '../core/index.js';
+import {validateContract, validateProfile, DEFAULT_PROFILE, RENDER_TOLERANCE, statesOf, ordersOf, requests, solve, partKey, overlapArea, outside, readingOrder, nearestOrder} from '../core/index.js';
 
 const round = v => Math.round(v * 100) / 100;
 
@@ -314,7 +315,7 @@ export function mount({contract, profile = DEFAULT_PROFILE, root = document, onR
     }
     const shown = Object.fromEntries(ids.filter(id => out.parts[id].rect.w > 0 && out.parts[id].rect.h > 0).map(id => [id, out.parts[id].rect]));
     out.order = readingOrder(shown, {rtl: view.getComputedStyle(section).direction === 'rtl'});
-    out.inversions = inversions(contract.readingOrder ?? [], out.order);
+    out.inversions = nearestOrder(ordersOf(contract), out.order).inversions;   // against the permitted order it follows best
     if (out.inversions.length) out.ok = false;
     return out;
   }

@@ -14,10 +14,17 @@
 // part beside a stack can sit level with the stack's first part and be read before its second. So the solver
 // checks the order again on the geometry of every candidate (rule "order").
 //
+// A contract may permit more than one order: alternativeOrders lists further orders of the same components
+// that the author accepts, for example the action before a long introduction where the box is very small.
+// An arrangement and a candidate then have to follow one of the permitted orders as a whole; a mixture of two
+// is not accepted. The DOM order still never changes: under an alternative the parts are shown in another order
+// than the document has them, and the order of focus and of assistive technology stays the document's. An
+// author who permits an alternative says that the section still reads meaningfully that way.
+//
 // A contract that passes validateContract is one the solver can handle: ids are plain, every number is finite
 // and inside LIMITS, and the number of candidates is bounded.
 import {splits as allSplits} from './harmony.js';
-import {inversions} from './geometry.js';
+import {nearestOrder} from './geometry.js';
 
 export const CONTRACT_SCHEMA = 'cw/contract@1';
 export const LIMITS = Object.freeze({
@@ -26,6 +33,7 @@ export const LIMITS = Object.freeze({
   depth: 64,            // nesting of a slicing tree
   nodes: 4096,          // leaves, stacks and rows of one slicing tree
   proportions: 256,     // per arrangement: the product of the split choices of its rows
+  orders: 8,            // per contract: alternative reading orders
   candidates: 2048,     // per contract: arrangements x proportions x variant states
   length: 100000,       // CSS pixels: the largest gap or minimum width
   characters: 10000,    // the largest number of characters per line in a measure
@@ -46,6 +54,11 @@ const num = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >= l
 export function leaves(tree) {
   if (isLeaf(tree)) return [tree];
   return (tree.stack ?? tree.row ?? []).flatMap(leaves);
+}
+
+/** The reading orders a contract permits: the declared one, then the alternatives. @returns {string[][]} */
+export function ordersOf(contract) {
+  return [contract.readingOrder ?? [], ...(contract.alternativeOrders ?? [])];
 }
 
 /** The row nodes of a tree in depth-first order: the order in which a candidate lists its splits. */
@@ -125,6 +138,18 @@ export function validateContract(contract) {
   if (new Set(order).size !== order.length) err('readingOrder: an id is listed twice');
   for (const id of order) if (!ids.has(id)) err(`readingOrder: ${id} is not a component`);
   for (const c of components) if (c?.id && !c.orderFree && !order.includes(c.id)) err(`readingOrder: ${c.id} is missing and not declared orderFree`);
+  const orders = [order];
+  if (contract.alternativeOrders != null && !Array.isArray(contract.alternativeOrders)) err('alternativeOrders: must be a list of orders');
+  else {
+    const alternatives = contract.alternativeOrders ?? [];
+    if (alternatives.length > LIMITS.orders) err(`alternativeOrders: at most ${LIMITS.orders} orders`);
+    for (const [i, alt] of alternatives.slice(0, LIMITS.orders).entries()) {
+      const same = Array.isArray(alt) && alt.length === order.length && new Set(alt).size === alt.length && alt.every(id => order.includes(id));
+      if (!same) err(`alternativeOrders: order ${i + 1} must list the components of readingOrder, each once`);
+      else if (orders.some(o => o.every((id, k) => id === alt[k]))) err(`alternativeOrders: order ${i + 1} is the reading order or is listed twice`);
+      else orders.push(alt);
+    }
+  }
 
   const dims = Array.isArray(contract.variants ?? []) ? contract.variants ?? [] : [], dimIds = new Set();
   const beforeVariants = errors.length;
@@ -166,7 +191,7 @@ export function validateContract(contract) {
       if (count !== 1) err(`arrangements: ${a.id} places ${id} ${count} times; every component is placed exactly once`);
     }
     for (const id of found) if (!ids.has(id)) err(`arrangements: ${a.id} places ${id}, which is not a component`);
-    for (const [first, second] of inversions(order, found)) err(`arrangements: ${a.id} shows ${second} before ${first}, against the reading order`);
+    for (const [first, second] of nearestOrder(orders, found).inversions) err(`arrangements: ${a.id} shows ${second} before ${first}, against ${orders.length > 1 ? 'every permitted reading order' : 'the reading order'}`);
     const proportions = rowNodes(a.tree).reduce((n, row) => n * allowedSplits(row).length, 1);
     if (proportions > LIMITS.proportions) err(`arrangements: ${a.id} has ${proportions} proportions; restrict the splits of its rows to at most ${LIMITS.proportions}`);
     let states = 1;
