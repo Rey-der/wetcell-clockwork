@@ -79,7 +79,7 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | ID | Package | Status | Depends on | Evidence or note |
 | --- | --- | --- | --- | --- |
 | P5.1 | Results report and integration decision | planned | X.1, X.6, X.7 | – |
-| W.1 | Website trial (outside the repository) | in progress | P0.2, P3.2 | a first local trial on one real section exists in the website's own workspace since 2026-12-07, with a switch between the page as it is and the engine. Its contract, its measurements and its pictures stay there; nothing of it is in this repository. Open: re-parking (P3.2) and the owner's judgement of the result |
+| W.1 | Website trial (outside the repository) | in progress | P0.2, P3.2 | a first local trial on one real section exists in the website's own workspace since 2026-12-07, with a switch between the page as it is and the engine. It was repeated with the repaired engine (commit b7592b1): at every window size of its sample the engine chose the same arrangement as before the repair. Its contract, its measurements and its pictures stay there; nothing of it is in this repository. Open: re-parking (P3.2) and the owner's judgement of the result |
 
 ## Quality
 
