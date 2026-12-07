@@ -10,8 +10,11 @@
 // may fall back on. The cost only enters the score, never the hard rules.
 // An arrangement or a variant option may be marked reserve: true. That is a form the author accepts only where no
 // other form keeps the rules, for example a very reduced one for a tiny box. A candidate that uses a reserve
-// form is considered only if no candidate without one is feasible; so adding a reserve form to a contract
-// changes nothing wherever the contract could already be met.
+// form is considered only if no candidate without one is feasible and still in the running; so adding a reserve
+// form to a contract changes nothing wherever a form that is not a reserve can be taken. "In the running" matters
+// on a page: a form the rendered page contradicted is excluded, and a reserve is then tried before the section
+// is left without a verified form. A contract needs at least one form that uses no reserve, counted over what
+// its arrangements can reach with their `with` restrictions. Reserve forms count towards LIMITS.candidates.
 //
 // Reading order is checked twice. Here, once per contract: the depth-first order of a tree must not contradict
 // the declared reading order, so the DOM order never has to change. That is necessary, not sufficient: a short
@@ -187,7 +190,7 @@ export function validateContract(contract) {
   if (!arrangements.length) err('arrangements: at least one arrangement is required');
   if (arrangements.length > LIMITS.arrangements) err(`arrangements: at most ${LIMITS.arrangements} arrangements`);
   const arrangementIds = new Set();
-  let total = 0, nodes = 0;
+  let total = 0, nodes = 0, counted = 0, designed = false;
   for (const a of arrangements) {
     if (!a || !isId(a.id) || arrangementIds.has(a.id)) { err(`arrangements: every arrangement needs its own id of letters, digits, "_", "." and "-" (${a?.id})`); continue; }
     arrangementIds.add(a.id);
@@ -216,9 +219,13 @@ export function validateContract(contract) {
     if (variantsOk && errors.length === before) {
       for (const dim of dims) states *= a.with?.[dim.id]?.length ?? dim.options.length;
       total += proportions * states;
+      counted++;
+      // a form without a reserve: the arrangement is none, and every variant leaves it an option that is none
+      if (a.reserve !== true && dims.every(dim => dim.options.some(o => o.reserve !== true && (a.with?.[dim.id]?.includes(o.id) ?? true)))) designed = true;
     }
   }
   if (arrangements.length && arrangements.every(a => a?.reserve === true)) err('arrangements: every arrangement is a reserve; at least one is not');
+  else if (counted && counted === arrangements.length && !designed) err('arrangements: every form of the contract uses a reserve; at least one arrangement must be usable without one');
   if (total > LIMITS.candidates) err(`arrangements: the contract has ${total} candidates (arrangements x proportions x variant states); at most ${LIMITS.candidates}. Restrict splits or variants`);
   const relaxationIds = new Set();
   if (contract.relaxations != null && !Array.isArray(contract.relaxations)) err('relaxations: must be a list');

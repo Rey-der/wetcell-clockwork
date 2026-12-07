@@ -4,11 +4,14 @@
 //   1. lays every candidate out from the measured needs of its components,
 //   2. removes every candidate that breaks a hard rule (feasibility is never traded for score),
 //   3. scores the rest with the profile and takes the best; ties go to the earlier candidate.
-// Candidates that use a form the contract marks as reserve are considered only if no other candidate is feasible.
+// Candidates that use a form the contract marks as reserve are considered only if no other candidate is feasible
+// and not excluded: a reserve also stands in for a form that failed verification (options.exclude).
 // If nothing is feasible, the relaxations the contract permits are tried in order. In every step the reserve
 // comes after the other forms and before the next relaxation: a kept rule counts for more than a preferred
 // form. If still nothing is feasible, the result is "unsatisfiable": the declared fallback is returned with its
-// violations named.
+// violations named. The fallback may itself be a reserve form; the result says so (candidate.reserve).
+// counts.candidates, laidOut and feasible include the reserve forms; ranking lists only the forms that were
+// ranked, which are the reserve forms only where no other was left.
 //
 // The hard rules, each with the tolerance EPS of geometry.js:
 //   inline      every cell is at least one pixel wide and as wide as its component's minimum; nothing overflows its cell

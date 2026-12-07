@@ -416,7 +416,11 @@ test('a reserve is marked on the forms that use it, and a contract needs a form 
     [c => { c.variants[0].options.at(-1).reserve = 1; }, /density.tiny reserve must be true or false/],
     [c => { for (const a of c.arrangements) a.reserve = true; }, /every arrangement is a reserve/],
     [c => { for (const o of c.variants[0].options) o.reserve = true; }, /density has only reserve options/],
+    // no flag says so, but what the arrangements can reach is reserve only
+    [c => { for (const a of c.arrangements) if (!a.reserve) a.with = {density: ['tiny']}; }, /every form of the contract uses a reserve/],
   ];
+  // one arrangement restricted to a reserve option is fine while another form is left
+  assert.deepEqual(validateContract(withReserve(c => { c.arrangements[1].with = {density: ['tiny']}; })), {ok: true, errors: []});
   for (const [damage, expected] of cases) {
     const r = validateContract(withReserve(damage));
     assert.equal(r.ok, false, String(expected));
@@ -426,7 +430,7 @@ test('a reserve is marked on the forms that use it, and a contract needs a form 
 
 test('a reserve changes nothing where the contract can be met without it, and is taken where nothing else keeps the rules', () => {
   const plain = clone(CONTRACT), contract = withReserve();
-  let same = 0, rescued = 0, wouldWin = 0;
+  let same = 0, rescued = 0, wouldWin = 0, stayed = 0, next = 0, stoodIn = 0;
   for (const w of [300, 380, 520, 700, 900, 1280, 1600]) for (const h of [120, 180, 250, 300, 420, 600, 900, 1400]) {
     const before = runReserve(w, h, plain), after = runReserve(w, h, contract), where = `${w}x${h}`;
     if (before.status === 'satisfiable') {
@@ -439,6 +443,25 @@ test('a reserve changes nothing where the contract can be met without it, and is
       // the reserve is feasible here too and would score higher: only its standing keeps it out
       const free = clone(contract); free.variants[0].options.at(-1).reserve = false; free.arrangements.at(-1).reserve = false;
       if (runReserve(w, h, free).candidate.key !== before.candidate.key) wouldWin++;
+      // the same with a form on the page that is to stay, in a box that has grown
+      const shown = {previous: before.candidate, options: {hold: before.candidate.key}};
+      const stayBefore = runReserve(w, h + 200, plain, shown), stayAfter = runReserve(w, h + 200, contract, shown);
+      if (stayBefore.status === 'satisfiable') {
+        stayed++;
+        assert.equal(stayAfter.candidate.key, stayBefore.candidate.key, `${where}: held`);
+        assert.equal(stayAfter.held, stayBefore.held, where);
+      }
+      // and after the chosen form failed on the page: the next designed form, or, where none is left, the reserve
+      const failed = {options: {exclude: new Set([before.candidate.key])}};
+      const nextBefore = runReserve(w, h, plain, failed), nextAfter = runReserve(w, h, contract, failed);
+      if (nextBefore.status === 'satisfiable') {
+        next++;
+        assert.equal(nextAfter.candidate.key, nextBefore.candidate.key, `${where}: after an exclusion`);
+      } else {
+        assert.equal(nextBefore.status, 'exhausted', where);
+        if (nextAfter.status === 'satisfiable') { stoodIn++; assert.equal(nextAfter.candidate.reserve, true, `${where}: a reserve stands in for the form that failed`); }
+        else assert.equal(nextAfter.status, 'exhausted', where);
+      }
     } else if (after.status === 'satisfiable') {
       rescued++;
       assert.equal(after.candidate.reserve, true, `${where}: only a reserve keeps the rules here`);
@@ -449,6 +472,9 @@ test('a reserve changes nothing where the contract can be met without it, and is
   assert.ok(same >= 10, `boxes the plain contract can meet: ${same}`);
   assert.ok(rescued >= 5, `boxes only the reserve can meet: ${rescued}`);
   assert.ok(wouldWin >= 5, `boxes where the reserve would have won on score: ${wouldWin}`);
+  assert.ok(stayed >= 10, `boxes with a held form: ${stayed}`);
+  assert.ok(next >= 5, `boxes with another designed form after an exclusion: ${next}`);
+  assert.ok(stoodIn >= 1, `boxes where a reserve stood in for an excluded form: ${stoodIn}`);
 });
 
 test('the reserve comes before a relaxation: a kept rule counts for more than a preferred form', () => {
@@ -473,6 +499,18 @@ test('the reserve comes before a relaxation: a kept rule counts for more than a 
   assert.equal(both.status, 'satisfiable-under-alternative-contract');
   assert.equal(both.candidate.reserve, false);
   assert.equal(both.candidate.options.density, 'tight');
+  // the premise: the reserve is feasible in that step and, as an ordinary form, would be the one taken
+  const ordinary = clone(noShortcut); ordinary.variants[0].options.at(-1).reserve = false;
+  assert.equal(runReserve(380, 150, ordinary).candidate.options.density, 'tiny');
+});
+
+test('a fallback may be a reserve form, and the result says so', () => {
+  const contract = withReserve(c => { c.fallback = {arrangement: 'action-first', options: {density: 'tiny'}}; });
+  assert.deepEqual(validateContract(contract), {ok: true, errors: []});
+  const forced = runReserve(380, 20, contract);
+  assert.equal(forced.status, 'unsatisfiable');
+  assert.equal(forced.candidate.arrangement, 'action-first');
+  assert.equal(forced.candidate.reserve, true);
 });
 
 test('a held reserve stays while it is feasible, and gives way to the other forms when the choice is free again', () => {
