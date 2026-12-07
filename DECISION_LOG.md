@@ -3,6 +3,42 @@
 
 Newest first. Each entry: what was decided, why, what it would take to revisit.
 
+## D-020 A contract is bounded and its numbers are checked; a run that cannot show a checked layout gives the page back (2026-12-07)
+
+A contract that passes the check has to be one the solver can handle, so the check now bounds what the solver can be given: ids of plain characters, every number finite and inside stated limits, the depth and size of a tree, and at most 2,048 candidates per contract. The limits are constants (LIMITS) chosen with room above the sections tried so far; they are not measured optima. The solver gained the status 'exhausted' for the case that every candidate that satisfies the rules was excluded by the caller, so that 'unsatisfiable' always names a violation. The adapter adds three statuses of its own, and in each of them the page's own CSS is in charge: 'unverified' (the rendered page contradicted every candidate), 'not-rendered' (the section has no width) and 'error' (a run failed). A result with a candidate always has a geometry.
+
+Revisit: when a real section needs more than a limit allows, or when the statuses become part of a published interface.
+
+## D-019 Reading order is read back from the geometry of every candidate, with the project's own instrument (2026-12-07)
+
+A second check showed that a tree whose depth-first order agrees with the declared reading order can still be shown in another order: a short part beside a stack sits level with the stack's first part and is read before the second. The tree check at validation stays, because it keeps the DOM order fixed, but it is necessary and not sufficient. The solver now reads every candidate's parts back from their places with the same procedure the measuring chain uses for any page (horizontal bands first, then columns; parts without area have no place in the order) and treats a contradiction as a broken hard rule named 'order', which no relaxation can release. The check of the rendered page applies the same procedure. The price: the rule is stricter than some readers would be, since two columns whose gaps line up are read as bands, so some arrangements an author drew are refused at some sizes.
+
+Revisit: when judgements by people exist about the order in which such layouts are read, or when the instrument gets a rule for columns that are visibly set apart.
+
+## D-018 Seven soft goals with weights set by hand; the forms an author designed cost nothing (2026-12-07)
+
+The first solver scores a feasible candidate by seven goals between 0 and 1: the visible share weighted by priority, how well the section fits the visible height, line length, the last line of a heading, the balance of the two sides of a row, the share of the area that is filled, and comfort (the cost of reduced variants and of arrangements the author did not design). The weights of the profiles are set by hand, on the demo section and in a private trial, by looking at results. That is calibration by the person who built the solver: it is no evidence that people prefer the chosen layouts, and no hypothesis is touched by it.
+
+Revisit: when the profile gets its parameters documented (task P1.1) and when judgements by people exist (hypothesis H3).
+
+## D-017 The engine gets its own contract file; the contract of the first comparison stays unchanged (2026-12-07)
+
+demo/data/contract.json is read by the measuring chain of protocol P-VIS-1 and by the test that recomputes its findings, so it is part of a fixed instrument and is not edited. The engine works from demo/data/engine-contract.json, which takes the components, the reading order and the mandatory set from it and adds what only the engine needs: arrangements, variants, relaxations, a fallback. The demo page gained a stylesheet and a module for the third architecture (?arch=a3); both are inert for A1 and A2, which a browser test checks. A comparison that includes A3 needs its own protocol version, fixed before its runs.
+
+Revisit: when a protocol that includes architecture A3 is fixed.
+
+## D-016 Mandatory means fully inside the reference box: the viewport minus the declared covers, judged where the reader lands (2026-12-07)
+
+A mandatory component, or the part of it the contract names, has to lie completely inside the reference box. The box is as wide as the section and reaches from the section's top edge to the lower edge of what is visible: the viewport minus fixed or sticky covers at its top and bottom. A section that starts on the first screen is judged at the top of the page; any other section is judged scrolled up to the covers. Tolerances are fixed in the code as named constants and are part of what the rule means: half a pixel in the solver (EPS), one pixel in the check of the rendered page (RENDER_TOLERANCE). The region is checked on all four sides with one measure that solver and check share. Limits that are known and not handled: a section that begins under a cover, covers at the sides, zoom, and a visual viewport that differs from the layout viewport.
+
+Revisit: when the reference box and the tolerances become declared fields of the contract (task P1.2), or when a section other than the first is put under the engine.
+
+## D-015 An arrangement is a slicing tree and is rendered as one CSS grid whose lines are the edges of its cells (2026-12-07)
+
+The solver lays a slicing tree out from measured content needs and hands the browser one grid: every cell edge is a grid line, the column tracks are the widths as fr values, the row tracks are the measured heights as minimums (minmax(h, auto)). Stacks that stand beside each other keep their own heights this way, which plain row tracks cannot give them, and no element is wrapped, moved or added, so the DOM order stays the document's. The reading order of a slicing tree was taken to be its depth-first order, so the order rule was decided once, when the contract is checked; a second check refuted that on the same day, and D-019 amends it. The price: the heights of the tracks come from a measurement, so the adapter checks the rendered result against the hard rules after every write and discards a candidate the page disagrees with.
+
+Revisit: if the check on the rendered page rejects predictions in practice, if a row needs more than two parts without nesting, or if a component has to stretch to the height of its row (the picture in a tall column).
+
 ## D-014 A quality track in the roadmap; a status in the standards register is a claim that needs evidence (2026-12-06)
 
 The standards brief adds reference standards, traceability, contribution records and open-science files. They join the one roadmap as a second track, Q1 to Q3 (introduced, checked, independently reviewed and improved), computed from evidence like M0 to M5; the criteria of M0 to M5 are unchanged. The register uses seven statuses. Above 'implementation planned' a status counts only with evidence that resolves; 'met' also needs an acceptance criterion, no open deviation and a standard whose wording was read, so no requirement of a paid ISO standard can be shown as met; 'independently reviewed' needs a review by a person who did not do the work, which a second AI assistant is not. No conformity, certification or independent validation is stated anywhere. External steps (ORCID, preregistration, archive deposit, authors' names) are prepared and wait for the owner's release.

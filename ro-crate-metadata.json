@@ -18,7 +18,7 @@
       "name": "wetCell Clockwork",
       "alternateName": "Kepler's Clockwork",
       "description": "From human aesthetic intent to deterministic mathematical systems. A layout computed from available width and height, measured content need, semantic relations and design rules, derived from an explicit design profile that a multimodal model proposes at development time and people calibrate. Mandatory content, grouping, operability and technical quality must survive. No model runs at runtime.",
-      "datePublished": "2026-12-06",
+      "datePublished": "2026-12-07",
       "license": {
         "@id": "https://spdx.org/licenses/MIT"
       },

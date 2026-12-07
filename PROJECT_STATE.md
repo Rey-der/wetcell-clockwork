@@ -1,8 +1,8 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Project state
 
-Data evaluated 2026-12-06 22:07 UTC at code state `bba3f70` with uncommitted changes.
-Last local commit `bba3f70` (2026-12-06T23:07:01+01:00). Remote `develop` checked 2026-12-06 22:07 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
+Data evaluated 2026-12-07 00:14 UTC at code state `7f6ceae` with uncommitted changes.
+Last local commit `7f6ceae` (2026-12-07T01:13:39+01:00). Remote `develop` checked 2026-12-07 00:14 UTC: does not match the local commit or was not reachable. A commit is not a proof of upload.
 
 Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
@@ -24,13 +24,13 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
 ### M2 First comparison performed: reached (3 of 3 criteria have evidence)
 
-- [x] A real, reproducible run with raw data exists: `run:R-0004`
+- [x] A real, reproducible run with raw data exists: `run:R-0004` (marked for a re-check)
 - [x] It is evaluated by the rule fixed in its protocol: `finding:F-002`
 - [x] A bounded finding states what the run shows and what it does not: `finding:F-002`
 
 ### M3 Counter-check performed: reached (3 of 3 criteria have evidence)
 
-- [x] A second method or an independent check has been run on the same quantity: `run:R-0005`
+- [x] A second method or an independent check has been run on the same quantity: `run:R-0005` (marked for a re-check)
 - [x] The evidence is labelled as repetition, counter-measurement or complementary perspective, with what was independent: `finding:F-003`
 - [x] Agreement or contradiction is documented: `finding:F-003`
 
@@ -51,14 +51,14 @@ Current milestone: **M4**. Next task: **PX.2** Scientific credits.
 
 - [x] The reference standards are recorded with verified version, source, scope and access, and with what was not verified: `file:data/standards.json`, `file:research/sources/2026-12-06-standards-verification.md`
 - [x] The register is part of the cockpit and shows, per requirement, the supported status, the evidence and the open deviations: `check:CHK-cockpit-browser`
-- [x] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, `check:CHK-open-science` (marked for a re-check)
-- [x] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, `file:ro-crate-metadata.json`, `file:open-science/README.md`, `check:CHK-open-science` (marked for a re-check)
+- [x] Human contributions and AI assistance are recorded separately: `file:data/contributions.json`, `check:CHK-open-science`
+- [x] A citation file and research object metadata exist; external registrations are listed as prepared, not as done: `file:CITATION.cff`, `file:ro-crate-metadata.json`, `file:open-science/README.md`, `check:CHK-open-science`
 
 ### Q2 Quality procedures checked: reached (4 of 4 criteria have evidence)
 
-- [x] References between questions, protocols, runs, findings, decisions, milestones, requirements and standards are checked automatically and none is broken: `check:CHK-traceability` (marked for a re-check)
+- [x] References between questions, protocols, runs, findings, decisions, milestones, requirements and standards are checked automatically and none is broken: `check:CHK-traceability`
 - [x] Every number of the findings is recomputed from the raw data by an automated test: `check:CHK-reproduce`
-- [x] No status in the register goes beyond its evidence: `check:CHK-traceability` (marked for a re-check)
+- [x] No status in the register goes beyond its evidence: `check:CHK-traceability`
 - [x] A second check of someone else's work is on record, with what was and what was not independent: `review:RV-001`
 
 ### Q3 Quality procedures independently reviewed and improved: open (0 of 4 criteria have evidence)
@@ -87,15 +87,18 @@ Runs: 7 (4 research runs, the rest control cases or pilots). Findings: 4.
 
 | Check | Result | Code state | When |
 | --- | --- | --- | --- |
-| CHK-unit Unit tests: engine core, status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene | passed | `f796901` | 2026-12-06 21:56 |
-| CHK-cockpit-browser Cockpit in the browser: real data in six views, roadmap with research and quality track agrees with the status logic, quality register shows the supported status, honest empty states, evidence links resolve | passed | `bba3f70` | 2026-12-06 22:07 |
-| CHK-open-science Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene | passed | `95a49d5` | 2026-12-06 21:55 |
-| CHK-traceability Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence | passed | `f796901` | 2026-12-06 21:56 |
-| CHK-reproduce Reproducibility: every number of the findings recomputed from the raw data of the runs | passed | `f796901` | 2026-12-06 21:56 |
+| CHK-unit Unit tests: engine core (ratios, geometry, contract, profile, solver, the findings of the second check), status logic, data integrity, measuring chain, reproducibility, traceability, open-science files, hygiene | passed | `7f6ceae` | 2026-12-07 00:14 |
+| CHK-cockpit-browser Cockpit in the browser: real data in six views, roadmap with research and quality track agrees with the status logic, quality register shows the supported status, honest empty states, evidence links resolve | passed | `7f6ceae` | 2026-12-07 00:14 |
+| CHK-open-science Open-science files and contribution records: consistent with each other, ORCID check digit, no AI tool as author, nothing claims a DOI or deposit; repository hygiene | passed | `7f6ceae` | 2026-12-07 00:14 |
+| CHK-traceability Traceability of the real data and status logic of the register: no broken reference, every gap named, no status beyond its evidence | passed | `7f6ceae` | 2026-12-07 00:14 |
+| CHK-reproduce Reproducibility: every number of the findings recomputed from the raw data of the runs | passed | `7f6ceae` | 2026-12-07 00:14 |
+| CHK-engine-core Engine core: contract and profile are checked and mistakes named; candidates in a fixed order; the same input gives the same result; feasibility before score; relaxations in order; fallback with named violations; the grid reproduces the cells | passed | `7f6ceae` | 2026-12-07 00:13 |
+| CHK-engine-review Engine core against the findings of the second check: one test per finding; 3,000 random valid contracts, every result checked against the rules as restated in the test and its status compared with a layout written separately from the solver | passed | `7f6ceae` | 2026-12-07 00:13 |
+| CHK-engine-browser Engine in the browser (Edge). Demo page: what the engine calls satisfiable is so on the rendered page; prediction and page agree; same window, same arrangement; no observer cycle; late fonts; baseline on failure; off restores the stylesheet; the baselines A1 and A2 are untouched. Fixture page: the points of the second check, among them a section without width, a failed run, the page's own status attribute, reading order on the page, and a scrollbar that comes and goes with the arrangement | passed | `7f6ceae` | 2026-12-07 00:14 |
 
 ## Quality
 
-16 reference standards with 36 requirements: 4 shown as met, 0 with a status the records do not support. Project requirements: 13 of 18 verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).
+16 reference standards with 36 requirements: 4 shown as met, 0 with a status the records do not support. Project requirements: 14 of 18 verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).
 
 ## Blockers
 
@@ -112,3 +115,5 @@ None.
 7. Who could review one area as a person who did not do the work (task QF.7)? Until then nothing can be shown as independently reviewed.
 8. Do you release the external steps, and when: preregistration of E1 to E9, an archive deposit with a DOI (it cannot be undone after 30 days)?
 9. Should a continuous-integration job run on GitHub? It needs an access token with the workflow scope; the example is in open-science/.
+10. The website trial: do the arrangements the engine chooses look right to you, and may the reduced forms (smaller heading, less room above it) be used on your page at all?
+11. May the research framework this project is the first application of be named and linked in this repository?

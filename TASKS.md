@@ -35,17 +35,17 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | P0.3 | Demo section and native CSS baseline A2 | done | – | `file:demo/index.html`; `file:baselines/a2-native.css`; `file:demo/data/contract.json`; A2 was written once, before any measurement, and is not tuned against results; the contract is partial until P1.2 |
 | B.1 | Breakpoint baseline A1 | done | P0.3 | `file:baselines/a1-breakpoints.css`; written by an assistant that did not see A2 or the measuring tools |
 | P1.3 | Harmonic ratios and type scale | done | – | `check:CHK-unit` |
-| P1.1 | Profile schema and provisional profile | ready | – | – |
-| P1.2 | Contracts and conflict policy | ready | – | – |
-| P2.1 | Core solver | planned | P1.1, P1.2, P1.3 | – |
+| P1.1 | Profile schema and provisional profile | in progress | – | `file:src/core/profile.js`; `file:demo/data/profile.json`; `check:CHK-engine-core`; a profile format (cw/profile@1) with seven weighted goals, a switch advantage, the allowed ratios and a measuring step exists and is validated; the weights are set by hand. Missing against the plan: origin, meaning, range, default, uncertainty and couplings written per parameter, and the separation of observed, interpreted and fixed values |
+| P1.2 | Contracts and conflict policy | in progress | – | `file:src/core/contract.js`; `file:demo/data/engine-contract.json`; `check:CHK-engine-core`; a contract format (cw/contract@1) exists and is validated: components with priority and a mandatory flag, reading order, arrangements as slicing trees, variants, permitted relaxations in order, a fallback; ids, numbers, depth and the number of candidates are bounded (D-020). Hard rules and style goals are separate (contract and profile). Missing against the plan: the reference box and the tolerances as declared fields of the contract (they are fixed in the code and described in D-016), and a written conflict policy |
+| P2.1 | Core solver | in review | P1.1, P1.2, P1.3 | `file:src/core/solve.js`; `check:CHK-engine-core`; `check:CHK-engine-review`; `review:RV-002`; first solver: candidates as arrangement, consonant split and variant; hard rules before score (inline, visible, order); relaxations; fallback with named violations. A second check by another AI assistant refuted six of nine claims about it (RV-002); the findings are repaired and each is a test, among them 3,000 random contracts compared with a second layout. In review because its inputs P1.1 and P1.2 are not complete and no person has reviewed it (task P4.4) |
 | P2.2 | Reference states and interpolation | planned | P2.1 | – |
-| P2.3 | Browser adapter | planned | P2.1 | – |
+| P2.3 | Browser adapter | in review | P2.1 | `file:src/dom/adapter.js`; `file:demo/engine.js`; `check:CHK-engine-browser`; `review:RV-002`; first adapter: needs measured in hidden copies, the answer written as grid lines, the rendered result checked with the solver's own measures, off() restores the stylesheet, a failed run gives the page back. Browser tests on the demo page cover the plan's four points (no observer cycle, late fonts, baseline on failure; results cannot go stale because one run is synchronous); tests on a fixture page cover the points of the second check (RV-002), among them a scrollbar that comes and goes with the arrangement. Not tested: other browsers than Edge, zoom, right-to-left, a section that is not the first on its page |
 | P2.4 | Development view with dials and diagnostics | planned | P2.3 | – |
 | P1.4 | Moodboard-to-profile procedure | planned | P1.1 | – |
-| P3.1 | Hysteresis and resize paths | planned | P2.1 | – |
+| P3.1 | Hysteresis and resize paths | planned | P2.1 | a first advantage for the arrangement that is shown exists in the solver (profile.switchPenalty) and is unit-tested; resize paths and slow oscillation are not tested, so the task is not started |
 | P3.2 | Accessible re-parking | planned | P2.3 | – |
 | P3.3 | Transitions | planned | P3.1 | – |
-| P4.4 | Independent review of the core | planned | P2.1 | – |
+| P4.4 | Independent review of the core | in progress | P2.1 | `review:RV-002`; `file:research/sources/2026-12-07-solver-second-check.md`; a second check by an AI assistant in a separate context is done and its findings are repaired (RV-002). That is not an independent review: same model family as the author, no person. Open: a review by a person who did not write the code |
 
 ## Cockpit
 
@@ -79,7 +79,7 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 | ID | Package | Status | Depends on | Evidence or note |
 | --- | --- | --- | --- | --- |
 | P5.1 | Results report and integration decision | planned | X.1, X.6, X.7 | – |
-| W.1 | Website trial (outside the repository) | planned | P0.2, P3.2 | – |
+| W.1 | Website trial (outside the repository) | in progress | P0.2, P3.2 | a first local trial on one real section exists in the website's own workspace since 2026-12-07, with a switch between the page as it is and the engine. Its contract, its measurements and its pictures stay there; nothing of it is in this repository. Open: re-parking (P3.2) and the owner's judgement of the result |
 
 ## Quality
 

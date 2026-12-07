@@ -518,6 +518,74 @@
       "uncertainty": "Some evidence predates later code changes and is marked for a re-check.",
       "consequence": "The next milestone becomes the current one.",
       "next": "Work on M4."
+    },
+    {
+      "id": "EV-0009",
+      "at": "2026-12-07T00:14:44.250Z",
+      "type": "progress",
+      "title": "A first engine exists: solver and browser adapter, running on the demo page as architecture A3",
+      "question": "Can the engine the plan describes be built so that the hard rules hold on the rendered page, without changing the DOM order?",
+      "change": "Contract and profile formats, a pure solver and a browser adapter are written (decisions D-015 to D-018). On the demo page the engine reports a status at ten window sizes; what it calls satisfiable is confirmed on the rendered page, and switching it off restores the native stylesheet. Tasks P2.1 and P2.3 are in review, P1.1 and P1.2 in progress.",
+      "evidence": [
+        {
+          "ref": "check:CHK-engine-core"
+        },
+        {
+          "ref": "check:CHK-engine-browser"
+        },
+        {
+          "ref": "decision:D-015"
+        },
+        {
+          "ref": "decision:D-016"
+        },
+        {
+          "ref": "decision:D-017"
+        },
+        {
+          "ref": "decision:D-018"
+        },
+        {
+          "ref": "file:src/core/solve.js"
+        },
+        {
+          "ref": "file:src/dom/adapter.js"
+        }
+      ],
+      "uncertainty": "One browser, one demo section. The weights are set by hand. Nothing is known yet about whether its layouts are better than the baselines: no run under a protocol includes architecture A3. Re-parking, reference states and the development view are not built.",
+      "consequence": "No milestone and no hypothesis changes. The third architecture of the plan now exists as a first version, so a comparison that includes it can be prepared.",
+      "next": "Fix a protocol version that includes A3 before any run with it; complete P1.1 and P1.2."
+    },
+    {
+      "id": "EV-0010",
+      "at": "2026-12-07T00:14:44.328Z",
+      "type": "failure",
+      "title": "A second check refuted six of nine claims about the first solver; the findings are repaired and each is a test",
+      "question": "Does the first solver do what its author claimed: feasibility before score, reading order kept, a grid that reproduces the cells, contracts it can handle?",
+      "change": "Another AI assistant in a separate context attacked nine claims with random contracts and hand-made cases (review RV-002). One claim held; six were refuted with reproductions. The most serious: a valid arrangement could be shown in an order that reads against the declared one, and a mandatory region left of or above the visible box counted as visible. All findings with a reproduction were repaired the same day; reading order is now a hard rule checked on the geometry of every candidate (D-019), and a contract is bounded (D-020). 14 unit tests, among them 3,000 random contracts compared with a second layout, and 10 browser tests were added.",
+      "evidence": [
+        {
+          "ref": "review:RV-002"
+        },
+        {
+          "ref": "file:research/sources/2026-12-07-solver-second-check.md"
+        },
+        {
+          "ref": "check:CHK-engine-review"
+        },
+        {
+          "ref": "check:CHK-engine-browser"
+        },
+        {
+          "ref": "decision:D-019"
+        },
+        {
+          "ref": "decision:D-020"
+        }
+      ],
+      "uncertainty": "The second check is not an independent review: same vendor's model family as the author, no person. The adapter was read by the reviewer, not run; its repairs are tested in one browser. The order rule is a geometric rule of thumb that has not been compared with how people read. Passing random tests does not show the absence of further defects.",
+      "consequence": "No milestone and no hypothesis changes. The first engine was wrong in ways its author's tests did not show; statements about it rest on the repaired state from commit b7592b1 on. The local website trial has to be repeated with the repaired engine before its numbers are quoted.",
+      "next": "A review by a person (P4.4); repeat the local trial with the repaired engine; fix a protocol version that includes A3."
     }
   ]
 }

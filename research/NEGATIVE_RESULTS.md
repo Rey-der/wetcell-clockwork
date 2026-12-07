@@ -34,3 +34,11 @@ Failed hypotheses, approaches that did not work, limits and things that could no
 - Evidence: `finding:F-004`, `run:R-0004`, `run:R-0005`
 - Uncertainty: Exploratory: seen after the run, no threshold fixed beforehand; one author's stylesheet.
 - Consequence: This is a concrete case the engine has to solve: priority before proportion in low windows.
+
+## A second check refuted six of nine claims about the first solver; the findings are repaired and each is a test (2026-12-07, failure)
+
+- Question: Does the first solver do what its author claimed: feasibility before score, reading order kept, a grid that reproduces the cells, contracts it can handle?
+- What happened: Another AI assistant in a separate context attacked nine claims with random contracts and hand-made cases (review RV-002). One claim held; six were refuted with reproductions. The most serious: a valid arrangement could be shown in an order that reads against the declared one, and a mandatory region left of or above the visible box counted as visible. All findings with a reproduction were repaired the same day; reading order is now a hard rule checked on the geometry of every candidate (D-019), and a contract is bounded (D-020). 14 unit tests, among them 3,000 random contracts compared with a second layout, and 10 browser tests were added.
+- Evidence: `review:RV-002`, `file:research/sources/2026-12-07-solver-second-check.md`, `check:CHK-engine-review`, `check:CHK-engine-browser`, `decision:D-019`, `decision:D-020`
+- Uncertainty: The second check is not an independent review: same vendor's model family as the author, no person. The adapter was read by the reviewer, not run; its repairs are tested in one browser. The order rule is a geometric rule of thumb that has not been compared with how people read. Passing random tests does not show the absence of further defects.
+- Consequence: No milestone and no hypothesis changes. The first engine was wrong in ways its author's tests did not show; statements about it rest on the repaired state from commit b7592b1 on. The local website trial has to be repeated with the repaired engine before its numbers are quoted.

@@ -1,7 +1,7 @@
 <!-- Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate. -->
 # Quality register
 
-Data evaluated 2026-12-06 22:07 UTC at code state `bba3f70` with uncommitted changes.
+Data evaluated 2026-12-07 00:14 UTC at code state `7f6ceae` with uncommitted changes.
 
 **No conformity with any standard, no certification and no independent validation is claimed.** The standards below are references the project orients itself by. A requirement is the project's own short statement of what a standard asks for. Its status is shown only as far as the records support it: above "implementation planned" it needs evidence that resolves, "met" also needs wording that was read and no open deviation, and "independently reviewed" needs a review by a person who did not do the work. Versions, sources and what was read: [research/sources/2026-12-06-standards-verification.md](research/sources/2026-12-06-standards-verification.md). The same register, with filters, is in the cockpit.
 
@@ -244,9 +244,9 @@ Verified means: every verification named for the requirement resolves. Open mean
 
 | ID | Requirement | Source | Verification | Status |
 | --- | --- | --- | --- | --- |
-| REQ-001 | The engine runs without a model, without a network and without a server once it is deployed. | research brief; layout brief |  | open: the engine is not built; experiment E5 will test it |
+| REQ-001 | The engine runs without a model, without a network and without a server once it is deployed. | research brief; layout brief |  | open: a first engine exists (src/core, src/dom) and contains no network or model call; no check proves it yet, experiment E5 will test it |
 | REQ-002 | The engine and the cockpit have no runtime dependency and no build step: plain ES modules. | initialization brief; layout brief | tests/unit/hygiene.test.js: package.json has no 'dependencies', and every import is a Node built-in, the test runner or a file inside the repository `check:CHK-unit` | verified |
-| REQ-003 | Hard rules are checked before any soft goal is scored; a conflict is reported by name and never traded away. | layout brief |  | open: the engine is not built; experiment E6 will test it |
+| REQ-003 | Hard rules are checked before any soft goal is scored; a conflict is reported by name and never traded away. | layout brief | tests/unit/engine-core.test.js: a candidate that hides a mandatory part loses to one that scores lower; relaxations are tried in the declared order and named; an unsatisfiable case returns the fallback with its violations. tests/unit/engine-review.test.js: for random valid contracts the status and the feasible candidates agree with a layout written separately from the solver `check:CHK-engine-core`, `check:CHK-engine-review` | verified |
 | REQ-004 | Every status fact has one source: the data files. Status documents are generated. | cockpit brief; initialization brief | tests/unit/data-integrity.test.js: generated documents carry the generator mark `check:CHK-unit`, `decision:D-010` | verified |
 | REQ-005 | A milestone is reached only by computation from evidence that resolves and is of an allowed kind. | cockpit brief | tests/unit/cockpit-logic.test.js, tests of risk 1 `check:CHK-unit` | verified |
 | REQ-006 | A synthetic control case or a pilot run cannot satisfy a research criterion or change a hypothesis. | cockpit brief | tests/unit/cockpit-logic.test.js, tests of risk 2 `check:CHK-unit` | verified |
@@ -258,8 +258,8 @@ Verified means: every verification named for the requirement resolves. Open mean
 | REQ-012 | A finding from a run says how it was checked (repetition, counter-measurement, complementary perspective or not at all) and what was independent. | cockpit brief | tests/unit/traceability.test.js: every finding has a check kind, an independence statement and limits `check:CHK-unit` | verified |
 | REQ-013 | No conformity with a standard, no certification and no independent validation is stated without the evidence for it. | standards brief | tests/unit/quality-logic.test.js: a status above 'implementation planned' without resolving evidence is downgraded and flagged; tests/unit/traceability.test.js: the real register has no unsupported status `check:CHK-unit` | verified |
 | REQ-014 | AI assistance is disclosed and recorded separately from human contributions, with model, task, inputs, outputs and the human decision. | standards brief | tests/unit/open-science.test.js `check:CHK-unit`, `file:data/contributions.json` | verified |
-| REQ-015 | Mandatory content stays reachable: what does not fit the first viewport is re-parked in an accessible way, never removed. | layout brief |  | open: the engine is not built (task P3.2) |
-| REQ-016 | One solve stays below 50 ms at the 95th percentile on a four-times throttled processor. | research brief (hypothesis H6) |  | open: the engine is not built; experiment E7 will test it |
+| REQ-015 | Mandatory content stays reachable: what does not fit the first viewport is re-parked in an accessible way, never removed. | layout brief |  | open: a first engine exists and never removes content, but what does not fit is only left below the first screen: re-parking is not built (task P3.2) |
+| REQ-016 | One solve stays below 50 ms at the 95th percentile on a four-times throttled processor. | research brief (hypothesis H6) |  | open: a first engine exists; its solve times were not measured under a throttled processor, experiment E7 will test it |
 | REQ-017 | A model is never the only judge of its own output; missing human judgements are not replaced by invented ones. | research brief |  | open: no preference experiment has run; the rule is stated in research/EXPERIMENTAL_PROTOCOL.md and has nothing to check yet |
 | REQ-018 | Nothing is registered or published outside the repository, and no application is submitted, without the owner's release. | standards brief; research brief | open-science/README.md lists what is prepared and what waits for release; this is a rule of conduct that no test can prove `file:open-science/README.md` | verified |
 
@@ -281,7 +281,7 @@ From each hypothesis and measurement question to its protocols, runs, counter-ch
 | MQ-operable Does the interface stay operable? |  |  |  |  |  |  |  |
 | MQ-stable Do arrangement and user state stay stable? |  | E8 |  |  |  |  |  |
 
-### Gaps (15)
+### Gaps (14)
 
 - H1: E2: no valid research run yet
 - H2: E1, E3, E8: no valid research run yet
@@ -293,10 +293,9 @@ From each hypothesis and measurement question to its protocols, runs, counter-ch
 - MQ-intent: E2, E3, E4, E9: no valid research run yet
 - MQ-operable: no protocol names it
 - MQ-stable: E8: no valid research run yet
-- REQ-001: the engine is not built; experiment E5 will test it
-- REQ-003: the engine is not built; experiment E6 will test it
-- REQ-015: the engine is not built (task P3.2)
-- REQ-016: the engine is not built; experiment E7 will test it
+- REQ-001: a first engine exists (src/core, src/dom) and contains no network or model call; no check proves it yet, experiment E5 will test it
+- REQ-015: a first engine exists and never removes content, but what does not fit is only left below the first screen: re-parking is not built (task P3.2)
+- REQ-016: a first engine exists; its solve times were not measured under a throttled processor, experiment E7 will test it
 - REQ-017: no preference experiment has run; the rule is stated in research/EXPERIMENTAL_PROTOCOL.md and has nothing to check yet
 
 ### References to records that do not exist (0)
@@ -332,6 +331,8 @@ Recorded separately. An AI tool is not a contributor in the sense of CRediT and 
 | AI-007 | Claude Sonnet (alias 'sonnet'); the exact version behind the alias was not logged | versions, sources, scope and access of the reference standards; spot check of 20 bibliography entries against primary records | research/sources/2026-12-06-standards-verification.md, research/sources/2026-12-06-bibliography-spot-check.md | none yet: not reviewed by a person |
 | AI-008 | Claude Sonnet (alias 'sonnet'); the exact version behind the alias was not logged | audit of the owner's website for a later trial; kept outside the repository | a private audit note outside the repository | none yet: not reviewed by a person |
 | AI-009 | Claude Sonnet (alias 'sonnet'); the exact version behind the alias was not logged | cockpit view 'Quality and standards', its demo data and its browser tests | cockpit/app.js, cockpit/cockpit.css, cockpit/index.html, cockpit/demo-data/, tests/browser/cockpit.spec.js | none yet: not reviewed by a person; the coordinating assistant reran the tests and looked at the view at two widths |
+| AI-010 | Claude Fable 5.2 (`claude-fable-5-2`); model identifier as reported by the tool | first engine: contract and profile formats, solver, browser adapter, the demo page as architecture A3, their unit and browser tests; a local trial on one section of the owner's website, outside the repository; repair of the findings of the second check (RV-002) and their tests | src/core/, src/dom/, src/index.js, demo/a3.css, demo/engine.js, demo/data/engine-contract.json, demo/data/profile.json, tests/unit/engine-core.test.js, tests/browser/engine-demo.spec.js, tests/unit/engine-review.test.js, tests/browser/engine-adapter.spec.js, tests/browser/fixtures/adapter.html, research/sources/2026-12-07-solver-second-check.md | none yet: not reviewed by a person |
+| AI-011 | Claude Opus (alias 'opus'); the exact version behind the alias was not logged | attempt to refute nine claims about the first solver and its adapter (review RV-002) | a report with reproductions; its scripts are not part of the repository | none yet: not reviewed by a person; the coordinating assistant reran the reproductions before and after the repair |
 
 | Part of the work | Kind | Validated |
 | --- | --- | --- |
@@ -340,3 +341,4 @@ Recorded separately. An AI tool is not a contributor in the sense of CRediT and 
 | Cockpit, measuring chain, demo section, baselines | implementation with AI assistance (AI-001, AI-005, AI-006) | automated tests only; not yet reviewed by a person |
 | Runs R-0001 to R-0007 and findings F-001 to F-004 | empirical validation by measurement, executed with AI assistance (AI-001) | reproducible from raw data by an automated test; counter-measured by a second method; not yet reviewed by a person |
 | State of the art, novelty analysis, bibliography, source records | AI-assisted literature work at abstract level (AI-002, AI-003, AI-004, AI-007) | 20 of 163 entries re-checked by a second assistant; not yet reviewed by a person |
+| Engine: contract and profile formats, solver, browser adapter, demo architecture A3 | implementation with AI assistance (AI-010, AI-011) | automated unit and browser tests; one second check by another AI assistant, whose findings were repaired (RV-002); weights set by hand by the assistant; not yet reviewed by a person |
