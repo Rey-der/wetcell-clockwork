@@ -4,7 +4,7 @@
   "description": "Deterministic adaptive layout engine: admissible arrangements, harmonic proportions, hard rules first.",
   "type": "module",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },

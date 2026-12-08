@@ -32,4 +32,4 @@ npm run test:browser
 
 ## Licence
 
-Proprietary, all rights reserved, see [LICENSE](LICENSE). The versions published from 6 to 8 December 2026 were under the MIT License. Third-party components and their licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT for the project's own code, see [LICENSE](LICENSE). Third-party components and their licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
