@@ -27,7 +27,7 @@ Do not copy a fact into a second file. Link to it.
 - No invented measurements, sources, attributions or results. An unverified source is listed as unverified.
 - Thresholds in research/HYPOTHESES.md and the splits in the protocol are not changed after a run without a decision-log entry.
 - Simulated preference data is labelled as simulated wherever it appears.
-- The repository is public (released by the owner on 6 Dec 2026): every push is published at once. Nothing from the owner's website, no private moodboard, no credential and no personal data enters it. Check each commit for such material before pushing.
+- The repository is private since 8 Dec 2026 (public from 6 to 8 Dec 2026) and the software is proprietary; making it public again needs the owner's word. Its history may become public again. Nothing from the owner's website, no private moodboard, no credential and no personal data enters it. Check each commit for such material before pushing.
 - No application to any programme is submitted by an agent.
 - A status in the standards register is a claim. Enter one only with the evidence that carries it; never write that the project conforms to a standard, is certified or was independently validated. A check by another AI assistant is recorded as a review that is not independent.
 - People are named only as they named themselves. AI assistance is recorded in `data/contributions.json` (model, tasks, inputs, outputs, human decision) and never as an author or a CRediT role.

@@ -23,15 +23,15 @@ function citation() {
 test('CITATION.cff has the four required keys of format 1.2.0 and agrees with the package', () => {
   const c = citation();
   for (const key of ['cff-version', 'message', 'title', 'authors']) assert.ok(c.keys.includes(key), `CITATION.cff lacks ${key}`);
-  assert.equal(c.value('cff-version'), '1.2.0'); assert.equal(c.value('license'), pkg.license); assert.equal(c.value('version'), pkg.version);
+  assert.equal(c.value('cff-version'), '1.2.0'); assert.ok(!c.keys.includes('license'), 'a proprietary work names no SPDX licence'); assert.equal(c.value('version'), pkg.version);
   assert.match(c.authors, /^\s+- (name|family-names|given-names|alias):/m, 'at least one author entry');
   assert.equal(c.value('repository-code'), json('data/project.json').repository);
 });
 
 test('the licence is the same everywhere it is named', () => {
-  assert.match(text('LICENSE'), /^MIT License/); assert.equal(pkg.license, 'MIT');
+  assert.match(text('LICENSE'), /All rights reserved/); assert.equal(pkg.license, 'UNLICENSED');
   const crate = json('ro-crate-metadata.json'), root = crate['@graph'].find(e => e['@id'] === './');
-  assert.equal(root.license['@id'], 'https://spdx.org/licenses/MIT');
+  assert.equal(root.license['@id'], 'LICENSE');
 });
 
 test('no AI tool is an author or a contributor; AI assistance is a list of its own', () => {

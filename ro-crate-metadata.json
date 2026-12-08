@@ -20,7 +20,7 @@
       "description": "From human aesthetic intent to deterministic mathematical systems. A layout computed from available width and height, measured content need, semantic relations and design rules, derived from an explicit design profile that a multimodal model proposes at development time and people calibrate. Mandatory content, grouping, operability and technical quality must survive. No model runs at runtime.",
       "datePublished": "2026-12-07",
       "license": {
-        "@id": "https://spdx.org/licenses/MIT"
+        "@id": "LICENSE"
       },
       "version": "0.1.0",
       "url": "https://github.com/Rey-der/wetcell-clockwork",
@@ -69,10 +69,9 @@
       ]
     },
     {
-      "@id": "https://spdx.org/licenses/MIT",
+      "@id": "LICENSE",
       "@type": "CreativeWork",
-      "name": "MIT License",
-      "identifier": "MIT"
+      "name": "Proprietary, all rights reserved"
     },
     {
       "@id": "https://orcid.org/0009-0003-8075-6720",
