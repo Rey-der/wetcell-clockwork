@@ -100,7 +100,7 @@ Runs: 7 (4 research runs, the rest control cases or pilots). Findings: 4.
 
 ## Quality
 
-16 reference standards with 36 requirements: 3 shown as met, 0 with a status the records do not support. Project requirements: 14 of 18 verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).
+16 reference standards with 36 requirements: 4 shown as met, 0 with a status the records do not support. Project requirements: 14 of 18 verified. No conformity is claimed. Details: [QUALITY.md](QUALITY.md).
 
 ## Blockers
 

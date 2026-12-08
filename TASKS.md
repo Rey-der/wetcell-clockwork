@@ -7,7 +7,7 @@ Status of every work package. Definitions and acceptance criteria: [IMPLEMENTATI
 
 | ID | Package | Status | Depends on | Evidence or note |
 | --- | --- | --- | --- | --- |
-| PX.1 | Repository, licence, state files | done | – | `file:LICENSE`; `decision:D-009`; repository public from 6 to 8 Dec 2026 and private since, branches main and develop, push verified with git ls-remote |
+| PX.1 | Repository, licence, state files | done | – | `file:LICENSE`; `decision:D-009`; public repository, branches main and develop, push verified with git ls-remote |
 | PX.2 | Scientific credits | in progress | R.1, P2.1 | `file:research/sources/2026-12-06-credits-verification.md`; sources verified; the credits file is written once the methods in the code are final |
 | PX.3 | Third-party notices | planned | P2.3 | – |
 

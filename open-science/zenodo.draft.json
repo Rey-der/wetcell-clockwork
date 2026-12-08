@@ -6,7 +6,8 @@
   "creators": [
     {"name": "TO BE NAMED BY THE OWNER", "orcid": "0009-0003-8075-6720"}
   ],
-  "access_right": "closed",
+  "license": "MIT",
+  "access_right": "open",
   "keywords": ["responsive layout", "deterministic layout engine", "design systems", "multimodal models", "research software"],
   "related_identifiers": [
     {"relation": "isSupplementTo", "identifier": "https://github.com/Rey-der/wetcell-clockwork", "resource_type": "software"}

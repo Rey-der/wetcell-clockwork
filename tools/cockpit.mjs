@@ -197,7 +197,7 @@ function docs() {
     '| Part of the work | Kind | Validated |', '| --- | --- | --- |', ...db.classification.map(c => `| ${esc(c.part)} | ${esc(c.kind)} (${c.by.join(', ')}) | ${esc(c.validated)} |`)].join('\n'));
 
   // ro-crate-metadata.json (RO-Crate 1.3): what the repository contains, generated so that it cannot drift from the data
-  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')), licence = 'LICENSE';
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')), licence = `https://spdx.org/licenses/${pkg.license}`;
   const part = (id, type, name, description) => ({'@id': id, '@type': type, name, description});
   const parts = [
     part('src/', 'Dataset', 'Layout engine', 'Source of the deterministic layout engine (in progress).'),
@@ -214,7 +214,7 @@ function docs() {
     {'@id': 'ro-crate-metadata.json', '@type': 'CreativeWork', conformsTo: {'@id': 'https://w3id.org/ro/crate/1.3'}, about: {'@id': './'}, description: 'Generated from data/ by `npm run docs`. Do not edit: change the data, then regenerate.'},
     {'@id': './', '@type': 'Dataset', name: db.project.name, alternateName: db.project.workingTitle, description: `${db.project.tagline}. ${db.project.goal}`, datePublished: (meta?.lastLocalCommit?.at || new Date().toISOString()).slice(0, 10),
       license: {'@id': licence}, version: pkg.version, url: db.project.repository, ...(authors.length ? {author: authors.map(a => ({'@id': a['@id']}))} : {}), hasPart: parts.map(x => ({'@id': x['@id']}))},
-    {'@id': licence, '@type': 'CreativeWork', name: 'Proprietary, all rights reserved'},
+    {'@id': licence, '@type': 'CreativeWork', name: `${pkg.license} License`, identifier: pkg.license},
     ...authors, ...parts]};
   writeFileSync(join(ROOT, 'ro-crate-metadata.json'), JSON.stringify(crate, null, 2) + '\n', 'utf8');
 
